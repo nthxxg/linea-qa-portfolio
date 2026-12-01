@@ -1,0 +1,15 @@
+# Sách tham khảo có bản quyền, chỉ để trên máy
+docs/references/
+
+# Secret, môi trường
+.env
+.env.*
+*.local
+*postman_environment*.json
+
+# Node / Playwright / báo cáo sinh tự động
+node_modules/
+test-results/
+playwright-report/
+newman/
+.DS_Store
