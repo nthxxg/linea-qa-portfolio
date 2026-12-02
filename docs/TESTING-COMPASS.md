@@ -1,6 +1,6 @@
-# TESTING COMPASS v2 — Dự án QA Linea Jewelry
+# TESTING COMPASS v3 — Dự án QA Linea Jewelry
 
-> **Phiên bản:** 2.0 · **Bắt đầu:** 01/12/2026 · **Kết thúc dự kiến:** 31/12/2026
+> **Phiên bản:** 3.0 (roadmap đổi ngày 02/12, xem §7) · **Bắt đầu:** 01/12/2026 · **Kết thúc dự kiến:** 31/12/2026
 > **Vai trò:** Senior Test Manager kiêm PO (Claude) · Intern Tester (Thong)
 > **Mục tiêu cuối:** Khuyến nghị **Go/No-Go** cho Linea v1.0 + portfolio QA đủ sức xin Intern Tester/QC.
 > **Nguồn kiến thức:** ISTQB CTFL v4.0.1 + *Full Stack Testing* (Gayathri Mohan, O'Reilly 2022) + *Git Thực Chiến* (MTikCode, 2026) + bài giảng 02–11 trong Project "Software Testing".
@@ -74,7 +74,7 @@ Lỗi ở các luồng này nghĩa là **mất tiền, mất hàng hoặc mất 
 | `bruno/` 23 collection | Tài liệu tham khảo request/body mẫu khi dựng **Postman collection** |
 | `docs/chapter-6-system-testing.md` (106 TC × 18 feature) | Bản nháp Test Plan và test case. Sẽ **nâng cấp**, không xoá |
 | `UML/` (use case, activity) | Test basis cho Use Case Testing |
-| Vitest đã cài | Unit test (D23) |
+| Vitest đã cài | (Ngoài phạm vi v3) |
 
 ### 2.3 Khoảng trống cần lấp: đây là phần bạn sẽ đưa vào CV
 Test case có kỹ thuật thiết kế · quản lý trên Qase · bug trên Jira · API test tự động · SQL kiểm tra dữ liệu · Playwright E2E · CI · performance/security cơ bản · Test Summary Report · portfolio trình bày chuyên nghiệp.
@@ -119,7 +119,7 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 | **Ch2** SDLC, test level/type | Ch3 Micro/Macro, Test Pyramid | Phân tầng unit/API/UI | Test Strategy |
 | **Ch3** Static testing | — | Review đặc tả API và business logic | Static Review Log |
 | **Ch4.2** EP, BVA, Decision Table, State Transition | (bài giảng 04–06, 08) | M1, M5, M8, M6/M9/M10 | Test case trên Qase |
-| **Ch4.3** White-box | Ch3 Unit tests | Logic tính tiền/voucher | Vitest + coverage |
+| **Ch4.3** White-box | Ch3 Unit tests | Chỉ ôn lý thuyết cho phỏng vấn | Statement vs branch coverage |
 | **Ch4.4** Experience-based | **Ch2** Exploratory (UI + API) | M6, M7 | Exploratory charter + ghi chép |
 | **Ch4.5** User story, AC, ATDD | Ch1 | AC cho Checkout | Given/When/Then |
 | **Ch5.1–5.2** Planning, Risk | Ch12 | §1.2, §3 | Test Plan, Risk Register |
@@ -130,10 +130,10 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 | (test type) | **Ch5** Data Testing | Order ↔ OrderItem ↔ Inventory ↔ Voucher | `sql/` |
 | (Ch5.4, Ch6) | **Ch4** Continuous Testing | GitHub Actions | CI pipeline + badge |
 | (non-functional) | **Ch8** Performance | k6 + Lighthouse | `perf/` + report |
-| (non-functional) | **Ch7** Security | IDOR, RBAC, ZAP | Security checklist |
+| (non-functional) | **Ch7** Security | IDOR, RBAC (Postman) | Security checklist |
 | (non-functional) | Ch9 Accessibility | Lighthouse/axe 3 trang | Mục phụ trong report |
 
-**Đọc kỹ:** ISTQB Ch1–6 · FST Ch1–5, 7, 8, 12 · **Đọc lướt:** FST Ch6, 9, 10 · **Bỏ qua:** FST Ch11, 13
+**Đọc gì, khi nào:** xem `FULLSTACK-TESTER-ROADMAP.md` §5 (mentor tóm tắt thành knowledge doc ≤ 15 phút).
 
 ---
 
@@ -145,13 +145,13 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 | Thiết kế test case (nháp) | **Google Sheets** | Decision table, BVA → import vào Qase · xuất `.csv` lên GitHub |
 | Quản lý test case, test run | **Qase** (gói Free) | Kết quả Playwright đẩy vào Qase qua reporter |
 | Quản lý bug, sprint | **Jira** (gói Free) | Scrum board, 4 sprint |
-| Làm quen tool phổ biến nhất | **TestRail** (dùng thử 30 ngày) | Kích hoạt ở **D25** để không hết hạn giữa chừng |
+| ~~Làm quen TestRail~~ | ~~TestRail trial~~ | Đã bỏ khỏi phạm vi (roadmap v3) |
 | API | **Postman** (chính) + **Newman** (chạy bằng dòng lệnh/CI) | Tool phổ biến nhất trong JD. Dùng Environment, Collection Variables, Pre-request Script, Tests (`pm.test`), Collection Runner + data file CSV/JSON |
 | SQL | **DBeaver** + PostgreSQL | |
 | UI E2E | **Playwright** (TypeScript) | |
-| Unit | Vitest | |
-| Performance | **k6** + Lighthouse | |
-| Security | OWASP ZAP + DevTools | |
+| Unit | ~~Vitest~~ | Đã bỏ khỏi phạm vi (roadmap v3): unit test là việc của Dev |
+| Performance | **k6** smoke + Lighthouse | Chỉ demo nửa ngày (D23) |
+| Security | Postman (RBAC/IDOR) + DevTools | ZAP đã bỏ (roadmap v3) |
 | CI / Portfolio | **GitHub Actions** + **GitHub Pages** | |
 
 ### 5.2 Quy ước đặt tên (một team thật luôn có phần này)
@@ -197,74 +197,84 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 
 ---
 
-## 7. Roadmap: 4 Sprint × 30 ngày
+## 7. Roadmap v3: 4 Sprint × 30 ngày (chốt 02/12/2026)
 
-> 📊 Biểu đồ Gantt, critical path, milestone và bảng Plan vs Actual: xem **`PROJECT-PLAN.md`**. Hướng dẫn từng bước cho D0: **`D0-ONBOARDING-GUIDE.md`**. Bàn giao khi mở chat mới: **`MENTOR-HANDOFF.md`**.
+> 🧭 **Lý do đổi hướng, mô hình tester full-stack, vòng lặp 9 bước mỗi module, cách dùng template:** xem **`FULLSTACK-TESTER-ROADMAP.md`** (đọc trước).
+> 📊 Gantt, critical path, Plan vs Actual: **`PROJECT-PLAN.md`** · Bàn giao khi mở chat mới: bản trong Project `linea-qa/MENTOR-HANDOFF.md`.
 
-Ký hiệu: 🧠 học · ✋ **Intern tự làm** (Manager chỉ review) · 🤖 làm cùng Claude Code (giải thích từng dòng)
+**Nguyên tắc v3:** black-box từ `requirement/` + `docs/api-specification/` (không đọc source code) · Mentor kiêm PO · Intern tự làm khoảng 70% · mỗi module đi đủ **vòng lặp 9 bước** (ROADMAP §3) · test case và bug viết bằng **tiếng Anh** · mỗi task = 1 thẻ Jira + 1 PR.
 
-### Sprint 0: Onboarding (D0)
-- [ ] **D0** Đọc file này · tạo tài khoản **Jira, Qase, GitHub** · tạo repo `linea-qa-portfolio` (public, có README trống) · tạo `learning-log.md` · bỏ 2 file `.md` tài liệu vào `docs/references/` (gitignore) · chạy được app local (FE 8080, BE 3001) · tạo DB `linea_test`
-  - 🔀 **Git (Ch1–3, 13):** cấu hình `user.name/email`, `init.defaultBranch main`, alias `lg`, **SSH key** · `.gitignore` · bật **branch protection** cho `main` · commit đầu tiên `chore: init qa portfolio repo`
+Ký hiệu: 🧠 knowledge doc ≤ 15' · ✋ **Intern tự làm** (mentor chỉ review, tối đa 1 ví dụ mẫu) · 🤖 làm cùng Claude Code (giải thích từng dòng) · 🎤 câu phỏng vấn
 
-### Sprint 1: Manual Foundation (D1–D9)
-**Sprint Goal:** *Có Test Plan được duyệt, test case cho M1/M5/M6/M8/M9/M10 trên Qase, bug đầu tiên trên Jira.*
-- [ ] **D1** 🧠 ISTQB Ch1 + FST Ch1 · ✋ 7 nguyên tắc testing, mỗi nguyên tắc kèm 1 ví dụ trên Linea · **thêm 1 sơ đồ STLC** áp vào dự án này
-  - 🔀 **Git (Ch4–6):** làm trên branch `docs/LQ-1-d1-testing-principles` → **PR đầu tiên** → squash merge · dùng `git log` trên **repo app** để tìm module nhiều commit `fix` nhất (bằng chứng cho nguyên tắc *Defects cluster together*)
-- [ ] **D2** 🧠 ISTQB Ch2 · ✋ Test Pyramid của Linea + bảng module × test level × test type
-  - 🔀 Git: luyện `git add -p` để tách 2 commit (sơ đồ / bảng)
-- [ ] **D3** 🧠 ISTQB Ch3 · ✋ Static review `api-specification/10-orders.md`, `13-vouchers.md`, `19-returns.md` → ít nhất 10 phát hiện
-  - 🔀 Git: mỗi phát hiện review là 1 commit nhỏ, message đúng chuẩn
-- [ ] **D4** 🧠 ISTQB Ch5.1–5.2 · 🤖 **Test Plan** (nâng cấp từ chapter-6) → **Manager duyệt** (mốc quan trọng)
-  - 🔀 Git: PR Test Plan dùng **PR template** (§12.4), Manager review **trên PR**
-- [ ] **D5** 🧠 ISTQB 4.2.1–4.2.2 (EP, BVA) · Setup Qase · ✋ test case M1 Auth + M5 Giỏ hàng
-- [ ] **D6** 🧠 ISTQB 4.2.3 (Decision Table) · ✋ M8 Voucher
-- [ ] **D7** 🧠 ISTQB 4.2.4 (State Transition) · ✋ M9 Order + M10 Return (cả chuyển trạng thái hợp lệ và **không hợp lệ**)
-- [ ] **D8** 🧠 ISTQB 5.5 · Setup Jira (Scrum, 4 sprint) · ✋ chạy **Test Run #1** trên Qase (M1, M5, M6, M8) · log bug lên Jira
-  - 🔀 Git: ghi **commit hash của repo app** vào mọi bug report (`git rev-parse --short HEAD`)
-- [ ] **D9** 🧠 ISTQB 4.4 + FST Ch2 · ✋ 2 session exploratory × 60 phút (M6 khách vãng lai, M7 VNPay huỷ giữa chừng) · **Sprint Review 1**
-  - 🔀 **Git (Ch10):** tạo **annotated tag `v0.1.0`** + GitHub Release ghi chú Sprint 1
+### Sprint 0: Onboarding (01/12) ✅
+- [x] **D0** Git, repo QA, Jira, Qase, DB `linea_test`, app chạy local (LQ-9, PR #1, #2)
 
-### Sprint 2: API & Data (D10–D16)
-**Sprint Goal:** *Test được backend không cần UI; dữ liệu khớp qua 3 lớp UI ↔ API ↔ DB.*
-- [ ] **D10** 🧠 HTTP, status code, JWT, cookie · Setup **Postman** (workspace, Environment `local-test`) · ✋ đọc `ERROR-CODES.md`, gọi tay 10 endpoint
-- [ ] **D11** 🤖 Dựng Postman collection M1 Auth, M5 Cart, M6 Orders (tham khảo `bruno/`) · login tự lưu token vào biến (Tests script) · assertion status + body + JSON schema
-  - 🔀 **Git (Ch9):** `fetch` vs `pull --rebase` · sửa 1 file trên GitHub web rồi pull về
-- [ ] **D12** ✋ 30+ request negative (thiếu field, sai kiểu, token hết hạn, sai vai trò) · **data-driven** bằng Collection Runner + file CSV
-  - 🔀 **Git drill: Conflict (Ch7)**: tự tạo conflict trên file CSV rồi giải quyết
-- [ ] **D13** 🧠 FST Ch7 (STRIDE) · ✋ Ma trận RBAC (vai trò × endpoint) + test IDOR
-- [ ] **D14** 🤖 Export collection + environment → chạy **Newman** bằng CLI · xuất HTML report (`newman-reporter-htmlextra`)
-- [ ] **D15** 🧠 SQL + FST Ch5 · ✋ SQL đối chiếu: tổng tiền đơn · tồn kho ↔ InventoryTransaction · `usedCount` ↔ VoucherUsage
-  - 🔀 **Git (Ch6):** `git log -S`, `git blame -L` trên repo app để tìm commit/đoạn code liên quan bug
-- [ ] **D16** ✋ Case study: 1 đơn hàng đối chiếu qua 3 lớp · **Sprint Review 2**
-  - 🔀 Git: tag `v0.2.0` + Release Sprint 2
+### Sprint 1: Manual cốt lõi (02–10/12) · tag `v0.1.0`
+**Sprint Goal:** *5 module quan trọng có user story, câu hỏi làm rõ, test case có case biên/âm trên Qase, Test Run #1 và bug thật trên Jira.*
 
-### Sprint 3: Automation & CI (D17–D24)
-**Sprint Goal:** *Framework Playwright có POM, luồng mua hàng chạy tự động trên CI, kết quả đẩy về Qase.*
-- [ ] **D17** 🧠 ISTQB Ch6 + FST Ch3 (antipattern) · 🤖 cài Playwright trong repo QA
-- [ ] **D18** 🤖 Page Object Model: `LoginPage`, `ProductPage`, `CartPage`, `CheckoutPage`
-  - 🔀 **Git (Ch8):** `rebase -i` gộp commit WIP trước khi mở PR · `push --force-with-lease`
-- [ ] **D19** 🤖 E2E đăng nhập + tìm kiếm
-- [ ] **D20** 🤖 E2E luồng mua hàng COD có voucher
-  - 🔀 **Git drill: Stash (Ch10)**: đang viết dở E2E, Manager báo bug gấp → `stash` → xử lý → `stash pop`
-- [ ] **D21** 🤖 Tạo test data qua API, fixtures, chạy song song · nối reporter **Qase**
-- [ ] **D22** ✋ Tự viết E2E Admin xử lý đơn
-  - 🔀 **Vai Dev (repo app):** bug do bạn tìm ra → sửa trên `bugfix/LQ-xx-...` → PR → bạn (vai Tester) **retest** đúng commit đó (Confirmation testing)
-- [ ] **D23** 🤖 Vitest cho logic tính tiền/voucher (trong **repo app**) + coverage
-- [ ] **D24** 🧠 FST Ch4 · 🤖 GitHub Actions: checkout 2 repo → dựng Postgres → seed → chạy app → Newman + Playwright → report · **Sprint Review 3**
-  - 🔀 **Git (Ch13):** bật **Require status checks**: CI phải xanh mới được merge · tag `v0.3.0`
+| Ngày | Việc | Kỹ thuật / kiến thức | Jira |
+|---|---|---|---|
+| [ ] **D1** 02/12 | 7 nguyên tắc + STLC (PR #3) · PR roadmap v3 · sửa Jira theo module · **M1 bước 1–2**: PO giao story/AC Đăng ký, Đăng nhập, Quên mật khẩu → ✋ câu hỏi làm rõ | ISTQB Ch1, Ch3, 4.5 | LQ-13, LQ-22, LQ-14 |
+| [ ] **D2** 03/12 | **M1 bước 3–5**: PO trả lời → ✋ test case → AI nháp → bảng gap | 🧠 EP, BVA, Error guessing (bài 04) | LQ-14 |
+| [ ] **D3** 04/12 | **M1 bước 6–7**: ✋ chạy test, log bug · **Test Plan 1–2 trang** (mentor nháp theo Test Plan Template, Intern review) | 🧠 Bug report, severity vs priority (ISTQB 5.5) | LQ-14, LQ-15 |
+| [ ] **D4** 05/12 | **M5 Giỏ hàng**: story → câu hỏi → ✋ test case → AI gap → chạy | BVA số lượng vs tồn kho | LQ-16 |
+| [ ] **D5** 06/12 | **M6 Checkout**: story → câu hỏi → ✋ test case | 🧠 Use Case testing (bài 07) + Pairwise: loại khách × thanh toán × voucher (bài 08) | LQ-17 |
+| [ ] **D6** 07/12 | **M6**: ✋ chạy test + bug · exploratory 60' theo charter (khách vãng lai) | 🧠 Exploratory testing (FST Ch2) | LQ-17 |
+| [ ] **D7** 08/12 | **M8 Voucher**: story → câu hỏi → ✋ decision table → test case → chạy | 🧠 Decision Table (bài 05) | LQ-18 |
+| [ ] **D8** 09/12 | **M9 Đơn hàng**: story → câu hỏi → ✋ chuyển trạng thái hợp lệ **và không hợp lệ** → chạy | 🧠 State Transition (bài 06) | LQ-19 |
+| [ ] **D9** 10/12 | ✋ Test Run #1 tổng hợp (regression 5 module) · Web GUI Checklist 3 trang · Test Summary Report S1 (template) · **Sprint Review 1** · tag `v0.1.0` | ISTQB 5.3 | LQ-20, LQ-21 |
 
-### Sprint 4: Non-functional, Release & Portfolio (D25–D30)
-**Sprint Goal:** *Đủ dữ liệu để khuyến nghị Go/No-Go; portfolio sẵn sàng gửi nhà tuyển dụng.*
-- [ ] **D25** 🧠 FST Ch8 · 🤖 k6 load test `GET /products` · kích hoạt **TestRail trial**, nhập lại 1 test run
-- [ ] **D26** 🤖 k6 race condition: 20 người cùng mua sản phẩm chỉ còn 1
-  - 🔀 **Git drill: Bisect (Ch14)** trên repo app: tìm commit đầu tiên gây ra 1 bug bằng `git bisect` (kỹ năng QA giá trị cao)
-- [ ] **D27** 🤖 Lighthouse 3 trang + OWASP ZAP baseline
-- [ ] **D28** ✋ Regression + retest toàn bộ bug đã fix (Test Run #final trên Qase)
-  - 🔀 **Git drill: Undo (Ch11)**: `revert` vs `reset` vs `reflog` trên branch thử nghiệm
-- [ ] **D29** 🧠 ISTQB 5.3 · ✋ **Test Summary Report + khuyến nghị Go/No-Go** → trình PO duyệt
-- [ ] **D30** ✋ GitHub Pages · quay **video demo 3–5 phút** · README · sửa CV · ôn câu hỏi phỏng vấn · **Sprint Review 4 + Retrospective**
-  - 🔀 **Git (Ch16):** release `v1.0.0` (annotated tag + Release notes) · drill **hotfix** từ `main` · dọn branch đã merge (`fetch --prune`)
+### Sprint 2: API + Data (11–17/12) · tag `v0.2.0`
+**Sprint Goal:** *Test được backend không cần UI; chứng minh dữ liệu đúng qua 3 lớp UI ↔ API ↔ DB.*
+
+| Ngày | Việc | Kiến thức |
+|---|---|---|
+| [ ] **D10** 11/12 | Postman workspace + Environment `local-test` · ✋ collection **M1 Auth**: login tự lưu token (Tests script), đối chiếu `02-auth.md` + `ERROR-CODES.md` | 🧠 HTTP, REST, status code, JWT |
+| [ ] **D11** 12/12 | ✋ API **M5 Cart + M6 Orders**: assert status + body + schema · ≥ 20 request negative (thiếu field, sai kiểu, token hết hạn, sai vai trò) | 🧠 Assertion, JSON schema |
+| [ ] **D12** 13/12 | ✋ Data-driven bằng Collection Runner + CSV · **RBAC/IDOR**: CUSTOMER A đọc đơn của B (security demo phần 1) | 🧠 STRIDE, IDOR (FST Ch7) |
+| [ ] **D13** 14/12 | 🤖 Newman CLI + `htmlextra` report · ✋ log bug API lên Jira | 🧠 Chạy test bằng dòng lệnh |
+| [ ] **D14** 15/12 | ✋ SQL 1 trên DBeaver: SELECT, WHERE, JOIN, GROUP BY, 10 bài trên dữ liệu Linea | 🧠 SQL cho tester |
+| [ ] **D15** 16/12 | ✋ SQL 2 (data testing): đặt hàng → tồn kho giảm đúng · `usedCount` voucher · tổng tiền = tổng item − giảm giá | 🧠 FST Ch5 |
+| [ ] **D16** 17/12 | ✋ Case study 1 đơn qua 3 lớp · **Sprint Review 2** · tag `v0.2.0` | — |
+
+### Sprint 3: Playwright + CI + AI-assisted (18–25/12) · tag `v0.3.0`
+**Sprint Goal:** *5–8 luồng chính chạy tự động bằng Playwright trên CI; quy trình AI-assisted có ghi chép.*
+
+| Ngày | Việc | Kiến thức |
+|---|---|---|
+| [ ] **D17** 18/12 | 🤖 Cài Playwright (TypeScript) · codegen · locator `getByRole` · assertion | 🧠 Test Pyramid, ISTQB Ch6 |
+| [ ] **D18** 19/12 | 🤖→✋ Page Object Model + test đăng nhập (dữ liệu lấy từ test case M1) | 🧠 POM, antipatterns (FST Ch3) |
+| [ ] **D19** 20/12 | ✋ E2E thêm vào giỏ + checkout COD | — |
+| [ ] **D20** 21/12 | ✋ E2E voucher + case âm · tạo test data qua API (fixture) · **không** dùng `waitForTimeout` | 🧠 Test data, flaky test |
+| [ ] **D21** 22/12 | 🤖 GitHub Actions: Postgres service → seed → chạy app → Newman + Playwright → upload report · badge | 🧠 CI (FST Ch4) |
+| [ ] **D22** 23/12 | ✋ **AI-assisted automation**: AI sinh script từ test case → review, sửa locator, ghi "AI sai gì" · xử lý 1 test flaky | 🧠 AI trong testing |
+| [ ] **D23** 24/12 | **Non-functional demo (nửa ngày):** Lighthouse 3 trang (performance + accessibility) + k6 smoke `GET /products` (đặt KPI **trước**) · nửa còn lại: ✋ retest bug đã fix | 🧠 KPI, Lighthouse |
+| [ ] **D24** 25/12 | **Sprint Review 3** · tag `v0.3.0` | — |
+
+### Sprint 4: Portfolio + Mock interview (26–31/12) · tag `v1.0.0`
+**Sprint Goal:** *Portfolio gửi được nhà tuyển dụng; trả lời trôi chảy 3 dạng câu hỏi phỏng vấn kinh điển.*
+
+| Ngày | Việc |
+|---|---|
+| [ ] **D25** 26/12 | ✋ Regression Test Run final · **Test Summary Report** (template) + khuyến nghị Go/No-Go |
+| [ ] **D26** 27/12 | ✋ README "30 giây" · viết 3 bug **đáng kể** thành `bug-reports/BUG-*.md` theo STAR |
+| [ ] **D27** 28/12 | ✋ GitHub Pages · quay video demo 3–5 phút (Jira → Qase → 1 bug → CI) |
+| [ ] **D28** 29/12 | ✋ Sửa CV · tự chấm checklist ROADMAP §8 · 🎤 **Mock interview 1**: viết test case login tại chỗ (20'), severity vs priority |
+| [ ] **D29** 30/12 | 🎤 **Mock interview 2**: kể 1 bug (STAR), Postman live, SQL live, đọc code Playwright |
+| [ ] **D30** 31/12 | Retrospective 30 ngày · release `v1.0.0` · ứng tuyển 5 tin đầu tiên |
+
+### Thẻ Jira Sprint 1 (sửa từ thẻ D2–D9 cũ)
+| Thẻ | Tiêu đề mới |
+|---|---|
+| LQ-14 | `[M1] Auth – story review, test design, execution` |
+| LQ-15 | `Test Plan v1 (1–2 pages)` |
+| LQ-16 | `[M5] Cart – story review, test design, execution` |
+| LQ-17 | `[M6] Checkout – story review, test design, execution + exploratory` |
+| LQ-18 | `[M8] Voucher – decision table, test design, execution` |
+| LQ-19 | `[M9] Order status – state transition, test design, execution` |
+| LQ-20 | `Test Run #1 + Web GUI checklist` |
+| LQ-21 | `Sprint Review 1 + Test Summary Report S1` |
+| LQ-22 *(mới)* | `docs: roadmap v3 full-stack tester` |
 
 ---
 
@@ -295,7 +305,7 @@ Ký hiệu: 🧠 học · ✋ **Intern tự làm** (Manager chỉ review) · �
 | **Phỏng vấn** | Mở Jira/Qase thật, chia sẻ màn hình | Tài khoản thật |
 
 Bằng chứng từ tool private: xuất CSV/PDF và chụp màn hình đưa vào `evidence/`.
-**Ghi CV trung thực:** *Test management: Qase, Jira · Familiar with TestRail*.
+**Ghi CV trung thực:** *Test management: Qase, Jira* (chỉ ghi tool đã thực sự dùng).
 
 ---
 
@@ -324,7 +334,7 @@ linea-qa-portfolio/
 ├── perf/
 └── .github/workflows/test.yml
 ```
-Unit test (Vitest) nằm ở **repo app**. Khi làm việc trong Claude Code, mở repo QA rồi gõ `/add-dir ../linea-accessorize-jewelry`.
+Khi làm việc trong Claude Code, mở repo QA rồi gõ `/add-dir ../linea-accessorize-jewelry`.
 
 ---
 
