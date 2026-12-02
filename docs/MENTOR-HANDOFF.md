@@ -33,7 +33,7 @@ Hôm nay: D<x> – <tên task>. Trạng thái hôm qua: <dán Daily Report gần
 | 1 | 01/12 | Sản phẩm được test: repo app `nthxxg/linea-accessorize-jewelry` (React+Vite `frontend/` :8080 · Express+Prisma `backend/` :3001/api · PostgreSQL) |
 | 2 | 01/12 | Nguồn kiến thức: ISTQB CTFL v4.0.1 · Full Stack Testing (O'Reilly 2022) · Git Thực Chiến (MTikCode) · bài giảng 02–11 |
 | 3 | 01/12 | **Repo QA riêng, public** `linea-qa-portfolio` (black-box tests); Vitest unit test để lại repo app |
-| 4 | 01/12 | Công cụ: Sheets → **Qase** (test case) · **Jira** (key `LQA`, Scrum, 4 sprint) · **Postman + Newman** (API, chính) · DBeaver (SQL) · **Playwright** TS · k6 · Lighthouse · OWASP ZAP · GitHub Actions/Pages · TestRail dùng thử từ D25 |
+| 4 | 01/12 | Công cụ: Sheets → **Qase** (test case) · **Jira** (key `LQ`, Scrum, 4 sprint) · **Postman + Newman** (API, chính) · DBeaver (SQL) · **Playwright** TS · k6 · Lighthouse · OWASP ZAP · GitHub Actions/Pages · TestRail dùng thử từ D25 |
 | 5 | 01/12 | Git: **GitHub Flow** + squash merge + branch protection + 1 annotated tag mỗi Sprint (`v0.1.0` → `v1.0.0`); Git Flow học qua hotfix drill D30 |
 | 6 | 01/12 | Môi trường: DB local `linea_test`; `backend/.env.test.local` / `.env.neon.local`; **cấm** chạy automation/perf/security lên Neon |
 | 7 | 01/12 | Kế hoạch: **Gantt (Mermaid) = Master Plan** trong `PROJECT-PLAN.md`; **Jira board = Kanban** hằng ngày |

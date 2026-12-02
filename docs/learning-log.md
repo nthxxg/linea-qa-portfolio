@@ -18,3 +18,15 @@
   cp .env.neon.local .env      # chỉ khi thật sự cần database Neon
   ```
 - ➡️ **Tiếp theo:** D1 (LQ-13): 7 nguyên tắc kiểm thử + STLC
+## 📅 D1 – Testing fundamentals (02/12/2026) · Jira LQ-13
+- ✅ **Đã xong:** Đóng D0 (PR #1, #2) · đổi key `LQA` → `LQ` trong docs · tài liệu `docs/d1-testing-fundamentals.md` (7 nguyên tắc, STLC, defect clustering áp vào Linea)
+- 🧪 **Phát hiện thực tế:** repo app chỉ có 1 file test placeholder; cụm lỗi tập trung ở logic tiền (giá, checkout, voucher, doanh thu)
+- 🧠 **Học được:**
+  - Error → Defect → Failure → Root cause; tester báo *failure*, không đoán dòng code
+  - Không bao giờ nói "không có bug", mà nói "trong phạm vi X chưa phát hiện lỗi S1/S2"
+  - Số liệu là tín hiệu: phải làm sạch dữ liệu (loại 9 commit chỉ dịch thông báo) và ghi rõ giới hạn
+  - Tester làm việc từ **SRS / user story / acceptance criteria**, không từ source code
+- 🔀 **Git:** không commit trên `main` · cẩn thận `commit -am` và phím ↑ · sau squash merge dùng `git reset --hard origin/main` hoặc `git pull --ff-only` · đặt `--title` cho PR nhiều commit · `git rebase --abort` để thoát rebase dở dang
+- 🚧 **Vướng mắc:** commit nhầm "test: protection" lên main → PR #1 dính dòng `test` → dọn bằng PR #2
+- 🔄 **Đổi hướng:** khảo sát tin tuyển intern/fresher VN → chuyển sang học thực chiến: black-box từ user story, test case biên/âm, bug report, Postman + SQL, Playwright cơ bản, AI-assisted testing, luyện phỏng vấn
+- ➡️ **Tiếp theo:** 03/12 · PO giao user story + AC cho M1 Auth → gửi câu hỏi làm rõ → viết test case

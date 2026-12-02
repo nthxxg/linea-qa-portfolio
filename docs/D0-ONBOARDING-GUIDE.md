@@ -112,7 +112,7 @@ Rồi chép thủ công 3 file `.md` tài liệu (ISTQB, Full Stack Testing, Git
 ```bash
 cat > .github/pull_request_template.md <<'EOF'
 ## Mục đích
-D<x> – <tên task> · Jira: LQA-<số>
+D<x> – <tên task> · Jira: LQ-<số>
 
 ## Thay đổi
 -
@@ -175,13 +175,13 @@ git reset --hard HEAD~1
 
 ### Jira: quản lý công việc và bug
 - [ ] **D1.** 🌐 Vào atlassian.com → *Get it free* → Jira → tạo site (ví dụ `thong-qa.atlassian.net`).
-- [ ] **D2.** Tạo project: template **Scrum** · tên `Linea QA` · key **`LQA`**.
+- [ ] **D2.** Tạo project: template **Scrum** · tên `Linea QA` · key **`LQ`**.
 - [ ] **D3.** Board settings → Columns: `To Do` → `In Progress` → **`In Review`** (thêm cột này) → `Done`.
 - [ ] **D4.** Tạo **4 Epic**: `Sprint 1 – Manual Foundation` · `Sprint 2 – API & Data` · `Sprint 3 – Automation & CI` · `Sprint 4 – Release & Portfolio`.
 - [ ] **D5.** Backlog → tạo Task `D0 – Onboarding` (dùng số của nó cho PR ở F2) → tạo tiếp Task cho D1 → D9 (tiêu đề: `D1 – Testing principles + STLC`…), gắn vào Epic Sprint 1.
 - [ ] **D6.** *Create sprint* → `Sprint 1` · 02/12 → 10/12 · Sprint Goal: *"Test Plan approved; test cases cho M1/M5/M6/M8/M9/M10 trên Qase; bug đầu tiên trên Jira"* → kéo 9 task vào → **Start sprint**.
 
-> 💡 Jira sẽ tự đánh số (`LQA-1`, `LQA-2`…). **Dùng đúng số Jira cấp** trong tên branch và commit. Đó là sợi dây truy vết **task ↔ branch ↔ PR ↔ commit**.
+> 💡 Jira sẽ tự đánh số (`LQ-1`, `LQ-2`…). **Dùng đúng số Jira cấp** trong tên branch và commit. Đó là sợi dây truy vết **task ↔ branch ↔ PR ↔ commit**.
 > 💡 Cột `In Review` ứng với lúc PR đang chờ Manager review. Bảng Jira và GitHub sẽ khớp nhau.
 
 ### Qase: quản lý test case
@@ -277,7 +277,7 @@ cp .env.neon.local .env      # chỉ khi thật sự cần database Neon
 - [ ] **F2.** Commit learning log theo **đúng quy trình**, vì branch protection đã bật:
 ```bash
 cd ~/src/linea-qa-portfolio
-git switch -c docs/LQA-<số của task D0>-learning-log-d0
+git switch -c docs/LQ-<số của task D0>-learning-log-d0
 git add docs/learning-log.md
 git commit -m "docs: add d0 learning log"
 git push -u origin HEAD
