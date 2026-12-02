@@ -1,6 +1,6 @@
 # PROJECT PLAN — Linea QA (01/12 → 31/12/2026)
 
-> Tài liệu lập kế hoạch và truy vết tiến độ. Nội dung chi tiết từng ngày nằm ở `TESTING-COMPASS.md` §7.
+> Tài liệu lập kế hoạch và truy vết tiến độ. Nội dung chi tiết từng ngày nằm ở `TESTING-COMPASS.md` §7 (roadmap v3). Lý do đổi hướng: `FULLSTACK-TESTER-ROADMAP.md`.
 > **Cập nhật:** đánh dấu `done` / `active` trong Gantt ở mỗi Sprint Review; cập nhật bảng Plan vs Actual (§5) mỗi ngày.
 
 ---
@@ -25,80 +25,73 @@
 
 ---
 
-## 2. Master Plan (Gantt)
+## 2. Master Plan (Gantt) — roadmap v3, chốt 02/12/2026
+
+> Đổi hướng ngày 02/12: black-box từ SRS/AC, Mentor kiêm PO, ưu tiên theo JD intern/fresher VN. Lý do và phần bị cắt: `FULLSTACK-TESTER-ROADMAP.md` §6.
 
 ```mermaid
 gantt
-    title Linea QA – Master Plan 30 ngày
+    title Linea QA – Master Plan v3 (tester full-stack)
     dateFormat YYYY-MM-DD
     axisFormat %d/%m
     tickInterval 1week
     weekday monday
 
     section Sprint 0 · Onboarding
-    D0 Git, repo QA, Jira, Qase, DB test         :active, d0, 2026-12-01, 1d
+    D0 Git, repo, Jira, Qase, DB test             :done, d0, 2026-12-01, 1d
 
-    section Sprint 1 · Manual Foundation
-    D1 Fundamentals + STLC                        :d1, after d0, 1d
-    D2 Test levels, types, Pyramid                :d2, after d1, 1d
-    D3 Static review đặc tả                       :d3, after d2, 1d
-    D4 Test Plan                                  :crit, d4, after d3, 1d
-    D5 TC M1 + M5 (EP, BVA)                       :crit, d5, after d4, 1d
-    D6 TC M8 Voucher (Decision Table)             :crit, d6, after d5, 1d
-    D7 TC M9 + M10 (State Transition)             :crit, d7, after d6, 1d
-    D8 Test Run 1 + bug Jira                      :crit, d8, after d7, 1d
-    D9 Exploratory + Sprint Review 1              :d9, after d8, 1d
+    section Sprint 1 · Manual cốt lõi
+    D1 Fundamentals + roadmap v3 + M1 story       :active, d1, after d0, 1d
+    D2 M1 Auth test design + AI gap               :crit, d2, after d1, 1d
+    D3 M1 chạy + bug · Test Plan                  :crit, d3, after d2, 1d
+    D4 M5 Giỏ hàng                                :d4, after d3, 1d
+    D5 M6 Checkout test design                    :crit, d5, after d4, 1d
+    D6 M6 chạy + exploratory                      :crit, d6, after d5, 1d
+    D7 M8 Voucher (Decision Table)                :crit, d7, after d6, 1d
+    D8 M9 Đơn hàng (State Transition)             :d8, after d7, 1d
+    D9 Test Run #1 + GUI checklist + Review 1     :crit, d9, after d8, 1d
 
-    section Sprint 2 · API & Data
-    D10 HTTP + Postman setup                      :d10, after d9, 1d
-    D11 Collection + assertion                    :crit, d11, after d10, 1d
-    D12 Negative + data-driven                    :d12, after d11, 1d
-    D13 RBAC + IDOR                               :d13, after d12, 1d
-    D14 Newman CLI + report                       :crit, d14, after d13, 1d
-    D15 SQL data testing                          :d15, after d14, 1d
+    section Sprint 2 · API + Data
+    D10 Postman setup + M1 Auth API               :d10, after d9, 1d
+    D11 M5/M6 API + negative                      :crit, d11, after d10, 1d
+    D12 Data-driven + RBAC/IDOR                   :d12, after d11, 1d
+    D13 Newman CLI + report                       :crit, d13, after d12, 1d
+    D14 SQL cơ bản                                :d14, after d13, 1d
+    D15 SQL data testing                          :crit, d15, after d14, 1d
     D16 Case study 3 lớp + Review 2               :d16, after d15, 1d
 
-    section Sprint 3 · Automation & CI
-    D17 Playwright setup                          :d17, after d16, 1d
-    D18 Page Object Model                         :crit, d18, after d17, 1d
-    D19 E2E login + search                        :d19, after d18, 1d
-    D20 E2E checkout COD + voucher                :crit, d20, after d19, 1d
-    D21 Test data API + Qase reporter             :d21, after d20, 1d
-    D22 E2E Admin + vai Dev fix bug               :d22, after d21, 1d
-    D23 Vitest unit + coverage                    :d23, after d22, 1d
-    D24 GitHub Actions CI + Review 3              :crit, d24, after d23, 1d
+    section Sprint 3 · Playwright + CI + AI
+    D17 Playwright setup + locator                :d17, after d16, 1d
+    D18 POM + login                               :crit, d18, after d17, 1d
+    D19 E2E giỏ + checkout COD                    :crit, d19, after d18, 1d
+    D20 E2E voucher + test data                   :d20, after d19, 1d
+    D21 GitHub Actions CI                         :crit, d21, after d20, 1d
+    D22 AI-assisted automation + flaky            :d22, after d21, 1d
+    D23 Lighthouse + k6 smoke (½) + retest        :d23, after d22, 1d
+    D24 Sprint Review 3                           :d24, after d23, 1d
 
-    section Sprint 4 · Release & Portfolio
-    D25 k6 load + TestRail trial                  :d25, after d24, 1d
-    D26 k6 race condition                         :d26, after d25, 1d
-    D27 Lighthouse + ZAP                          :d27, after d26, 1d
-    D28 Regression + retest                       :crit, d28, after d27, 1d
-    D29 Test Summary + Go/No-Go                   :crit, d29, after d28, 1d
-    D30 Pages + video + CV + Retro                :d30, after d29, 1d
-
-    section Git track (song song)
-    GitHub Flow – mỗi Dx = 1 PR                   :g0, 2026-12-02, 30d
-    Drill conflict                                :g1, 2026-12-13, 1d
-    Drill rebase -i                               :g2, 2026-12-19, 1d
-    Drill stash                                   :g3, 2026-12-21, 1d
-    Drill bisect                                  :g4, 2026-12-27, 1d
-    Drill undo + hotfix                           :g5, 2026-12-29, 3d
+    section Sprint 4 · Portfolio + Mock interview
+    D25 Regression final + Summary Report         :crit, d25, after d24, 1d
+    D26 README + 3 bug đáng kể                    :d26, after d25, 1d
+    D27 GitHub Pages + video                      :d27, after d26, 1d
+    D28 CV + Mock interview 1                     :crit, d28, after d27, 1d
+    D29 Mock interview 2                          :d29, after d28, 1d
+    D30 Retro + v1.0.0 + ứng tuyển                :crit, d30, after d29, 1d
 
     section Milestones
     Môi trường sẵn sàng                           :milestone, m0, 2026-12-01, 0d
-    Test Plan approved                            :milestone, m1, 2026-12-05, 0d
+    Test Plan approved                            :milestone, m1, 2026-12-04, 0d
     v0.1.0 Sprint 1                               :milestone, m2, 2026-12-10, 0d
     v0.2.0 Sprint 2                               :milestone, m3, 2026-12-17, 0d
     CI xanh · v0.3.0                              :milestone, m4, 2026-12-25, 0d
-    Go/No-Go                                      :milestone, m5, 2026-12-30, 0d
+    Go/No-Go                                      :milestone, m5, 2026-12-26, 0d
     v1.0.0 Portfolio                              :milestone, m6, 2026-12-31, 0d
 ```
 
 **Cách đọc biểu đồ**
-- Thanh **đỏ** (`crit`) = **critical path**, chuỗi việc mà trễ 1 ngày thì cả dự án trễ 1 ngày. Ví dụ: không có Test Plan (D4) thì không viết test case → không có Test Run → không có dữ liệu cho Go/No-Go (D29).
-- Thanh **xanh đậm** (`active`) = việc đang làm hôm nay.
+- Thanh **đỏ** (`crit`) = **critical path**: trễ 1 ngày thì cả dự án trễ 1 ngày. Ví dụ: không có test case M1 → không có dữ liệu cho POM login (D18) → không có E2E trên CI (D21).
+- Thanh **xanh đậm** (`active`) = việc đang làm hôm nay · `done` = đã xong.
 - **Hình thoi** = milestone: mốc kiểm tra, không có độ dài.
-- Section *Git track* chạy **song song**: kỹ năng được luyện xen kẽ trong các task chính, không chiếm ngày riêng.
 
 ---
 
@@ -109,11 +102,11 @@ gantt
 | Bước | Làm gì | Áp dụng trong plan này |
 |---|---|---|
 | **1. Xác định mục tiêu và đầu ra** | Kết thúc dự án phải bàn giao cái gì? | Khuyến nghị Go/No-Go + portfolio (Compass §1.2) |
-| **2. Phân rã công việc (WBS)** | Chia mục tiêu thành gói việc nhỏ, mỗi gói khoảng 1 ngày, có đầu ra kiểm chứng được | 31 gói D0–D30, mỗi gói có sản phẩm cụ thể (§7, §8) |
+| **2. Phân rã công việc (WBS)** | Chia mục tiêu thành gói việc nhỏ, mỗi gói khoảng 1 ngày, có đầu ra kiểm chứng được | 31 gói D0–D30; S1 chia theo **module** (mỗi module = vòng lặp 9 bước) |
 | **3. Sắp thứ tự theo rủi ro** | Domain e-commerce: **tiền > kho > dữ liệu cá nhân > giao diện** | Checkout, VNPay, Voucher, Đơn hàng, Trả hàng được test trước (Compass §3) |
 | **4. Xác định phụ thuộc** | Việc nào cần đầu ra của việc khác? | Test Plan → Test case → Test Run; POM → E2E; E2E → CI |
 | **5. Tìm critical path và mốc** | Chuỗi phụ thuộc dài nhất quyết định ngày kết thúc | Thanh đỏ + 7 milestone |
-| **6. Dự phòng (buffer)** | Kế hoạch không có dự phòng là kế hoạch sẽ trễ | Sprint Review ở D9/D16/D24 vừa là buổi review, vừa là ngày đệm |
+| **6. Dự phòng (buffer)** | Kế hoạch không có dự phòng là kế hoạch sẽ trễ | Sprint Review ở D9/D16/D24 vừa là buổi review, vừa là ngày đệm. **Ví dụ thật:** ngày 02/12 đổi hướng và cắt Vitest, TestRail, k6 race, ZAP (giảm phạm vi) |
 | **7. Theo dõi Plan vs Actual** | So sánh kế hoạch với thực tế mỗi ngày, trễ thì **lập lại kế hoạch**, đừng giấu | Bảng §5 + Jira burndown chart |
 
 > 💡 **Insight về domain e-commerce:** ước lượng (estimation) thường trễ nhất ở các phần **tích hợp bên ngoài** (VNPay, email, upload ảnh), vì chúng phụ thuộc thứ bạn không kiểm soát (sandbox chậm, ngrok đổi URL). Vì vậy M7 VNPay được làm bằng **exploratory testing** ở D9, chứ không viết automation sớm.
@@ -160,18 +153,18 @@ kanban
 
 ## 5. Plan vs Actual (cập nhật mỗi ngày)
 
-| Ngày | Kế hoạch | Thực tế | Trạng thái | Ghi chú / lý do lệch |
+| Ngày | Kế hoạch (v3) | Thực tế | Trạng thái | Ghi chú / lý do lệch |
 |---|---|---|---|---|
-| 01/12 | D0 Onboarding | | ⏳ | |
-| 02/12 | D1 Fundamentals + STLC | | | |
-| 03/12 | D2 Test levels, Pyramid | | | |
-| 04/12 | D3 Static review | | | |
-| 05/12 | D4 Test Plan 🔺 | | | |
-| 06/12 | D5 TC M1 + M5 | | | |
-| 07/12 | D6 TC M8 | | | |
-| 08/12 | D7 TC M9 + M10 | | | |
-| 09/12 | D8 Test Run 1 | | | |
-| 10/12 | D9 Exploratory + Review 1 🔺 | | | |
+| 01/12 | D0 Onboarding | D0 xong, PR #1, #2 | ✅ | |
+| 02/12 | D1 Fundamentals + roadmap v3 + M1 story | PR #3 (D1) | ⏳ | Đổi roadmap sang v3 trong ngày |
+| 03/12 | D2 M1 test design + AI gap | | | |
+| 04/12 | D3 M1 chạy + bug · Test Plan 🔺 | | | |
+| 05/12 | D4 M5 Giỏ hàng | | | |
+| 06/12 | D5 M6 Checkout test design | | | |
+| 07/12 | D6 M6 chạy + exploratory | | | |
+| 08/12 | D7 M8 Voucher | | | |
+| 09/12 | D8 M9 Đơn hàng | | | |
+| 10/12 | D9 Test Run #1 + Review 1 🔺 | | | |
 | … | (thêm dòng khi bắt đầu Sprint mới) | | | |
 
 Trạng thái: ✅ đúng hạn · ⚠️ trễ ≤ 1 ngày · 🔴 trễ > 1 ngày (báo Manager ngay) · ⏳ đang làm
