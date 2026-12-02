@@ -146,13 +146,13 @@ config:
 ---
 kanban
   todo[To Do]
-    t9[D9 Exploratory M6 + M7]@{ ticket: 'LQA-10', priority: 'High' }
+    t9[D9 Exploratory M6 + M7]@{ ticket: 'LQ-10', priority: 'High' }
   doing[In Progress]
-    t8[D8 Test Run 1]@{ ticket: 'LQA-9', assigned: 'Thong', priority: 'Very High' }
+    t8[D8 Test Run 1]@{ ticket: 'LQ-9', assigned: 'Thong', priority: 'Very High' }
   review[In Review]
-    t7[D7 TC M9 + M10]@{ ticket: 'LQA-8', assigned: 'Thong' }
+    t7[D7 TC M9 + M10]@{ ticket: 'LQ-8', assigned: 'Thong' }
   done[Done]
-    t0[D0 Onboarding]@{ ticket: 'LQA-1' }
+    t0[D0 Onboarding]@{ ticket: 'LQ-1' }
 ```
 > Ghi chú: Kanban của Mermaid là loại biểu đồ khá mới, nên một số trình xem (kể cả GitHub, tuỳ phiên bản) có thể chưa hiển thị được. Nếu không hiện, chụp ảnh board Jira đưa vào `evidence/`.
 

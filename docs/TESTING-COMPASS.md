@@ -157,14 +157,14 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 ### 5.2 Quy ước đặt tên (một team thật luôn có phần này)
 | Đối tượng | Quy ước | Ví dụ |
 |---|---|---|
-| Jira project | key `LQA` | `LQA-12` |
+| Jira project | key `LQ` | `LQ-12` |
 | Jira Epic | 1 Epic / Sprint | `Sprint 1 – Manual Foundation` |
 | Qase project | `LINEA`, mỗi suite là 1 module | Suite `M8 Voucher` |
 | Test case ID | `TC-<module>-<số>` | `TC-M8-007` |
 | Bug title | `[Module] Hành vi sai khi điều kiện` | `[M8] Voucher hết hạn vẫn áp dụng được khi checkout` |
 | Postman collection | `Linea API – <module>` · folder theo route | `Linea API – M6 Orders` |
-| Branch QA repo | `<type>/LQA-<số>-<mô-tả>` (xem §13.4) | `test/LQA-21-m1-login-e2e` |
-| Commit | Conventional Commits + Jira key | `test(e2e): add login negative cases (LQA-21)` |
+| Branch QA repo | `<type>/LQ-<số>-<mô-tả>` (xem §13.4) | `test/LQ-21-m1-login-e2e` |
+| Commit | Conventional Commits + Jira key | `test(e2e): add login negative cases (LQ-21)` |
 | Tag release | SemVer, 1 tag / Sprint | `v0.1.0` (Sprint 1) … `v0.3.0` (Sprint 3) · `v1.0.0` (Sprint 4) |
 
 ### 5.3 Thang Severity và Priority
@@ -210,7 +210,7 @@ Ký hiệu: 🧠 học · ✋ **Intern tự làm** (Manager chỉ review) · �
 ### Sprint 1: Manual Foundation (D1–D9)
 **Sprint Goal:** *Có Test Plan được duyệt, test case cho M1/M5/M6/M8/M9/M10 trên Qase, bug đầu tiên trên Jira.*
 - [ ] **D1** 🧠 ISTQB Ch1 + FST Ch1 · ✋ 7 nguyên tắc testing, mỗi nguyên tắc kèm 1 ví dụ trên Linea · **thêm 1 sơ đồ STLC** áp vào dự án này
-  - 🔀 **Git (Ch4–6):** làm trên branch `docs/LQA-1-d1-testing-principles` → **PR đầu tiên** → squash merge · dùng `git log` trên **repo app** để tìm module nhiều commit `fix` nhất (bằng chứng cho nguyên tắc *Defects cluster together*)
+  - 🔀 **Git (Ch4–6):** làm trên branch `docs/LQ-1-d1-testing-principles` → **PR đầu tiên** → squash merge · dùng `git log` trên **repo app** để tìm module nhiều commit `fix` nhất (bằng chứng cho nguyên tắc *Defects cluster together*)
 - [ ] **D2** 🧠 ISTQB Ch2 · ✋ Test Pyramid của Linea + bảng module × test level × test type
   - 🔀 Git: luyện `git add -p` để tách 2 commit (sơ đồ / bảng)
 - [ ] **D3** 🧠 ISTQB Ch3 · ✋ Static review `api-specification/10-orders.md`, `13-vouchers.md`, `19-returns.md` → ít nhất 10 phát hiện
@@ -249,7 +249,7 @@ Ký hiệu: 🧠 học · ✋ **Intern tự làm** (Manager chỉ review) · �
   - 🔀 **Git drill: Stash (Ch10)**: đang viết dở E2E, Manager báo bug gấp → `stash` → xử lý → `stash pop`
 - [ ] **D21** 🤖 Tạo test data qua API, fixtures, chạy song song · nối reporter **Qase**
 - [ ] **D22** ✋ Tự viết E2E Admin xử lý đơn
-  - 🔀 **Vai Dev (repo app):** bug do bạn tìm ra → sửa trên `bugfix/LQA-xx-...` → PR → bạn (vai Tester) **retest** đúng commit đó (Confirmation testing)
+  - 🔀 **Vai Dev (repo app):** bug do bạn tìm ra → sửa trên `bugfix/LQ-xx-...` → PR → bạn (vai Tester) **retest** đúng commit đó (Confirmation testing)
 - [ ] **D23** 🤖 Vitest cho logic tính tiền/voucher (trong **repo app**) + coverage
 - [ ] **D24** 🧠 FST Ch4 · 🤖 GitHub Actions: checkout 2 repo → dựng Postgres → seed → chạy app → Newman + Playwright → report · **Sprint Review 3**
   - 🔀 **Git (Ch13):** bật **Require status checks**: CI phải xanh mới được merge · tag `v0.3.0`
@@ -381,7 +381,7 @@ Câu hỏi:  ...
 ### 12.4 Pull Request template (`.github/pull_request_template.md`)
 ```
 ## Mục đích
-D<x> – <tên task> · Jira: LQA-<số>
+D<x> – <tên task> · Jira: LQ-<số>
 
 ## Thay đổi
 - ...
@@ -428,12 +428,12 @@ brew install gh && gh auth login                  # GitHub CLI
 ### 13.3 Vòng lặp mỗi task (Git Thực Chiến Ch15, áp vào QA)
 ```bash
 git switch main && git pull                       # 1. lấy bản mới nhất
-git switch -c test/LQA-21-m1-login-e2e            # 2. branch cho đúng 1 task Dx
+git switch -c test/LQ-21-m1-login-e2e            # 2. branch cho đúng 1 task Dx
 # ... làm việc ...
 git status && git diff                            # 3. xem trước khi add
 git add -p                                        # 4. stage có chọn lọc
-git commit -m "test(e2e): add login negative cases (LQA-21)"
-git push -u origin test/LQA-21-m1-login-e2e       # 5. push
+git commit -m "test(e2e): add login negative cases (LQ-21)"
+git push -u origin test/LQ-21-m1-login-e2e       # 5. push
 gh pr create --fill                               # 6. mở PR (template tự hiện)
 # Manager review → sửa → push tiếp
 gh pr merge --squash --delete-branch              # 7. merge sau khi được duyệt
@@ -441,19 +441,19 @@ git switch main && git pull && git fetch --prune  # 8. dọn dẹp
 ```
 
 ### 13.4 Quy ước
-**Branch:** `<type>/LQA-<số>-<mô-tả-ngắn>`
+**Branch:** `<type>/LQ-<số>-<mô-tả-ngắn>`
 | type | Dùng cho | Ví dụ |
 |---|---|---|
-| `docs/` | Test plan, report, review log, test case CSV | `docs/LQA-4-test-plan` |
-| `test/` | Script Playwright, Postman, SQL, k6 | `test/LQA-30-checkout-e2e` |
-| `ci/` | GitHub Actions | `ci/LQA-40-newman-playwright` |
-| `fix/` | Sửa script test bị sai | `fix/LQA-33-flaky-cart-locator` |
-| `chore/` | Cấu hình, dependency | `chore/LQA-2-init-playwright` |
-| `bugfix/` | (**repo app**, vai Dev) sửa bug app | `bugfix/LQA-15-expired-voucher` |
+| `docs/` | Test plan, report, review log, test case CSV | `docs/LQ-4-test-plan` |
+| `test/` | Script Playwright, Postman, SQL, k6 | `test/LQ-30-checkout-e2e` |
+| `ci/` | GitHub Actions | `ci/LQ-40-newman-playwright` |
+| `fix/` | Sửa script test bị sai | `fix/LQ-33-flaky-cart-locator` |
+| `chore/` | Cấu hình, dependency | `chore/LQ-2-init-playwright` |
+| `bugfix/` | (**repo app**, vai Dev) sửa bug app | `bugfix/LQ-15-expired-voucher` |
 
 **Commit type cho QA:** `test` · `docs` · `ci` · `fix` · `refactor` (ví dụ tách POM) · `chore`. Tiêu đề ≤ 72 ký tự, viết thường, không có dấu chấm cuối; body giải thích **vì sao**.
 
-**Liên kết Jira:** đặt key `LQA-xx` trong tên branch và commit. Nếu cài app *GitHub for Jira*, issue sẽ tự hiện branch/PR liên quan.
+**Liên kết Jira:** đặt key `LQ-xx` trong tên branch và commit. Nếu cài app *GitHub for Jira*, issue sẽ tự hiện branch/PR liên quan.
 
 ### 13.5 Release theo Sprint (Git Thực Chiến Ch10, Ch16)
 ```bash
