@@ -1,0 +1,448 @@
+| **Linea Jewelry** | Version: **1.0.1** |
+|---|---|
+| **Master Test Plan** | Date: **02/Dec/26** |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: 🟡 Draft → chờ Tester review |
+
+# Linea Jewelry — Master Test Plan
+
+> Built on **Test Plan Template.docx** (RUP Iteration/Master Test Plan, Project "Software Testing" → `templates/`).
+> Section numbering follows the template exactly. Sections that do not apply are kept and marked **N/A + reason**: a reviewer can see they were considered, not forgotten.
+> **Living document:** updated at every Sprint Review (see §13.4). History in *Revision History*.
+
+## Revision History
+
+| Date | Version | Description | Author |
+|---|---|---|---|
+| 02/Dec/26 | 1.0 | First baseline for roadmap v3 (4 sprints, 02–31/12/2026) | Test Manager / PO (Mentor) |
+| 02/Dec/26 | 1.0.1 | Tabular artefacts in .csv only; Qase (test cases, runs) and Jira (defects) are the masters, the repo keeps their CSV exports | Test Manager / PO (Mentor) |
+| | | *Next: v1.1 at Sprint Review 1 (10/Dec/26)* | |
+
+## Table of Contents
+1. Introduction · 2. Evaluation Mission and Test Motivation · 3. Target Test Items · 4. Outline of Planned Tests · 5. Test Approach · 6. Entry and Exit Criteria · 7. Deliverables · 8. Testing Workflow · 9. Environmental Needs · 10. Responsibilities, Staffing and Training Needs · 11. Iteration Milestones · 12. Risks, Dependencies, Assumptions and Constraints · 13. Management Process and Procedures
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+This Master Test Plan gathers the information needed to plan and control testing of **Linea Jewelry v1.0** from 02/12 to 31/12/2026. It:
+- identifies the items and features targeted by the tests (§3, §4);
+- explains why these areas are tested first, based on business risk (§2.3);
+- describes the test approach, techniques and tools (§5, §9);
+- defines entry/exit criteria and the deliverables used to measure success (§6, §7).
+
+## 1.2 Scope
+| Dimension | In scope |
+|---|---|
+| **Test levels** | System testing (UI + API), system integration with database; acceptance testing against user story AC |
+| **Test types** | Functional (main focus) · Data integrity (SQL) · Security/access control (RBAC, IDOR) · UI/usability checklist · Regression (manual + automated) · Performance and accessibility (**smoke demo only**) |
+| **Approach** | **Black-box**: test basis = user stories + AC (written by PO), `docs/api-specification/`, design docs. Source code is **not** used to design tests |
+| **Not in scope** (summary) | Unit testing, mobile apps, load/stress at scale, payment gateway production. Details in §4.3 |
+
+## 1.3 Intended Audience
+- **Test Manager / PO** (Mentor): approve scope, priorities, exit criteria.
+- **Tester** (Thong): daily reference for what to test, how, and when.
+- **Recruiters / interviewers** (portfolio readers): evidence of how the tester plans work in a real Agile project.
+
+## 1.4 Document Terminology and Acronyms
+| Term | Meaning |
+|---|---|
+| AC | Acceptance Criteria (Given/When/Then) of a user story |
+| BR | Business Rule inside a user story |
+| M1…M13 | Module IDs (Compass §3), e.g. M1 Auth, M6 Checkout |
+| S1–S4 / P1–P4 | Severity / Priority scales (Compass §5.3) |
+| EP, BVA, DT, ST, UC | Equivalence Partitioning, Boundary Value Analysis, Decision Table, State Transition, Use Case testing |
+| RBAC, IDOR | Role-Based Access Control; Insecure Direct Object Reference |
+| Test Run | One execution cycle of a set of test cases in Qase |
+
+## 1.5 References
+| # | Document | Location |
+|---|---|---|
+| R1 | User stories + AC per module (PO) | `docs/stories/M*.md` |
+| R2 | API specification (20 files), `ERROR-CODES.md`, `ENDPOINT-TO-UC.md` | App repo `docs/api-specification/` |
+| R3 | Auth design document | App repo `docs/auth-system.md` |
+| R4 | Thesis requirement brief A08 | App repo `requirement/A08_VuVanVinh.pdf` |
+| R5 | Testing Compass v3 (risk map, conventions, DoD) | `docs/TESTING-COMPASS.md` |
+| R6 | Full-stack tester roadmap v3 | `docs/FULLSTACK-TESTER-ROADMAP.md` |
+| R7 | Project plan (Gantt, Plan vs Actual) | `docs/PROJECT-PLAN.md` |
+| R8 | ISTQB CTFL Syllabus v4.0.1 · *Full Stack Testing* (O'Reilly 2022) | Project "Software Testing" |
+
+## 1.6 Document Structure
+Same as the Table of Contents above (template numbering kept).
+
+---
+
+# 2. Evaluation Mission and Test Motivation
+
+## 2.1 Background
+Linea is a B2C web store selling jewelry (React + Vite frontend, Express + Prisma API, PostgreSQL). It supports guest and registered customers, COD and VNPay payment, vouchers, order tracking, returns, and an admin back-office (products, inventory, GRN, reports). The product is preparing for **v1.0**. Before this plan only one placeholder automated test existed and no structured test design had been done.
+
+## 2.2 Evaluation Mission
+1. **Find important problems** in the flows where a failure means **lost money, lost stock or lost trust**.
+2. **Verify the specification**: user story AC and API spec. Report every gap or contradiction found during review.
+3. **Advise about product quality**: deliver a Go/No-Go recommendation backed by data (§7.1).
+
+## 2.3 Test Motivators
+| Motivator | Example in Linea |
+|---|---|
+| **Business risk** (primary) | Wrong total, stock going negative, voucher reused beyond limit, customer seeing another customer's order |
+| Functional requirements | User story AC per module |
+| Ambiguous / contradictory specs | Several documents describe the same feature (story, API spec, design doc); every story is reviewed before test design |
+| Security | Authentication, role permissions, user enumeration |
+| Change risk | Code changes between builds → regression |
+
+---
+
+# 3. Target Test Items
+
+| Category | Item | Importance |
+|---|---|---|
+| Web application | Storefront UI `localhost:8080` (Chrome latest) | High |
+| Web application | Admin UI (orders, products, vouchers) | High |
+| Service | REST API `localhost:3001/api` (~159 endpoints) | High |
+| Data | PostgreSQL database `linea_test` (orders, inventory, vouchers) | High |
+| Third-party | VNPay **sandbox** (return URL + IPN) | Medium, exploratory only |
+| Third-party | Email delivery (verification, reset password, order) | Medium |
+| Build/CI | GitHub Actions pipeline of the QA repo | Medium (Sprint 3) |
+
+---
+
+# 4. Outline of Planned Tests
+
+## 4.1 Outline of Test Inclusions
+Ordered by risk (Compass §3):
+
+| Sprint | Module / area | Test types | Main technique |
+|---|---|---|---|
+| S1 | **M1 Auth** (register, login/logout, forgot/reset password) | Functional, security (enumeration, rate limit) | EP, BVA, Error guessing |
+| S1 | **M5 Cart** | Functional | BVA quantity vs stock |
+| S1 | **M6 Checkout** (guest + member, COD, voucher) | Functional, business cycle | Use Case, Pairwise |
+| S1 | **M8 Voucher** | Functional | Decision Table |
+| S1 | **M9 Order status** (admin) | Functional | State Transition (valid + invalid) |
+| S1 | Home, Category, Product detail pages | UI / usability | Web GUI Checklist |
+| S2 | API for M1, M5, M6 + RBAC/IDOR | API functional, security | EP/BVA on payloads, role × endpoint matrix |
+| S2 | Data integrity after order / voucher use | Data & DB integrity | SQL reconciliation |
+| S3 | 5–8 critical E2E flows | Automated regression (Playwright) + CI | Derived from S1 test cases |
+| S3 | Product list page | Performance + accessibility **smoke** | Lighthouse, k6 smoke with pre-set KPI |
+
+## 4.2 Outline of Other Candidates for Potential Inclusion
+- **M10 Returns & refunds** and **M7 VNPay callbacks**: high risk; included only if S1 finishes early, otherwise exploratory sessions in S3.
+- **M11 Inventory / GRN** and **M12 Reports**: SQL reconciliation in S2 if time allows.
+- Cross-browser check (Firefox, Safari) on checkout.
+
+## 4.3 Outline of Test Exclusions
+| Excluded | Justification |
+|---|---|
+| Unit testing (Vitest) | Done by developers; not part of the tester's mission in this plan |
+| Load, stress, volume, race-condition testing | Insufficient resources and time; only a smoke performance check is done |
+| Full security penetration testing (OWASP ZAP) | Out of skill scope for this phase; RBAC/IDOR checks cover the main access risks |
+| Mobile app / native testing | Product has no mobile app; responsive check only via GUI checklist |
+| VNPay production, real payments | Forbidden by environment policy (§9.4) |
+| Low-risk modules (M13: blog, banner, wishlist, reviews…) | Smoke only if time allows; low business impact |
+
+---
+
+# 5. Test Approach
+
+Black-box, risk-based. Each module follows the **9-step module loop** (Roadmap §3): PO story → tester review & clarifying questions → short knowledge doc → test design → AI-assisted gap analysis → execution → defect logging → review → interview question.
+
+## 5.1 Initial Test-Idea Catalogs and Other Reference Sources
+- **Web GUI Checklist** (Project template) → `test-cases/gui-checklist.csv`
+- K1 review checklist (7 defect types in requirements) → `docs/knowledge/K1-review-user-story.md`
+- `ERROR-CODES.md` (expected error codes and frontend handling)
+- Error-guessing ideas from *Full Stack Testing* Ch2 (exploratory heuristics)
+
+## 5.2 Testing Techniques and Types
+
+### 5.2.1 Data and Database Integrity Testing
+| | |
+|---|---|
+| **Technique Objective** | Verify that business actions leave the database consistent, independently of the UI |
+| **Technique** | After each key action (place order, apply voucher, cancel, return), run SQL queries on `linea_test` to compare expected vs stored data |
+| **Oracles** | Business rules: order total = Σ(item price × qty) − discount + shipping · stock never negative · voucher `usedCount` = number of usage rows |
+| **Required Tools** | DBeaver / psql, PostgreSQL 16, `npx prisma migrate reset` for a known state |
+| **Success Criteria** | Every SQL check has a comment naming the rule it verifies; all S2 checks executed |
+| **Special Considerations** | Local DB only; reset + seed before each cycle so results are repeatable |
+
+### 5.2.2 Function Testing
+| | |
+|---|---|
+| **Technique Objective** | Verify each user story AC and business rule through the UI and API |
+| **Technique** | Test cases designed with EP, BVA, DT, ST, UC, Pairwise and Error guessing; positive cases first, then negative and boundary (ISTQB 4.5.3) |
+| **Oracles** | AC + PO decisions recorded in `docs/clarifications/`; API spec status codes and error codes |
+| **Required Tools** | Qase (test cases, runs), Chrome DevTools, Postman (S2) |
+| **Success Criteria** | Every AC covered by ≥ 1 test case (traceability §13.5); each case names its technique |
+| **Special Considerations** | Test cases and defects written in **English** |
+
+### 5.2.3 Business Cycle Testing
+| | |
+|---|---|
+| **Technique Objective** | Exercise end-to-end business flows across roles |
+| **Technique** | Customer registers → buys with voucher → admin moves order through statuses → (S3) return/refund; one full "order life" case study through UI ↔ API ↔ DB in S2 |
+| **Oracles** | Order state machine (Compass §3), stock and voucher counters |
+| **Required Tools** | Qase, DBeaver |
+| **Success Criteria** | All 5 critical business flows (Compass §1.1) executed at least once |
+| **Special Considerations** | Time-based rules (voucher validity dates, token expiry) tested by preparing data, not by waiting |
+
+### 5.2.4 User Interface Testing
+| | |
+|---|---|
+| **Technique Objective** | Check navigation, layout, forms and messages on key pages |
+| **Technique** | Web GUI Checklist on Home, Category, Product detail (+ forms of M1, M6) |
+| **Oracles** | Checklist items; consistency between pages |
+| **Required Tools** | Chrome, DevTools device toolbar (responsive) |
+| **Success Criteria** | Checklist completed for 3 pages; each "No" either logged as a defect or marked N/A with reason |
+| **Special Considerations** | Cosmetic issues are logged as S4; priority decided by PO |
+
+### 5.2.5 Performance Profiling
+| | |
+|---|---|
+| **Technique Objective** | Get a baseline for the product list page and API |
+| **Technique** | Lighthouse on 3 pages; k6 smoke on `GET /api/products` |
+| **Oracles** | KPI set **before** the run: p95 < 500 ms at 10 virtual users (PO assumption, to be reviewed) |
+| **Required Tools** | Lighthouse, k6 |
+| **Success Criteria** | Report compares results with KPI |
+| **Special Considerations** | Half-day demo (D23), local environment only |
+
+### 5.2.6 Load Testing — **N/A**
+Excluded (§4.3): no resources for realistic workload modelling in this phase.
+
+### 5.2.7 Stress Testing — **N/A**
+Excluded (§4.3).
+
+### 5.2.8 Volume Testing — **N/A**
+Excluded (§4.3). Seed data is small by design (fast reset).
+
+### 5.2.9 Security and Access Control Testing
+| | |
+|---|---|
+| **Technique Objective** | Each role can only use its own functions and data |
+| **Technique** | **Application level:** matrix role (Guest, CUSTOMER, STAFF, ADMIN) × endpoint; IDOR (customer A requests order of B). **Auth:** no user enumeration, rate limits, token expiry |
+| **Oracles** | Expected 401/403/404 per spec; identical error message for wrong username vs wrong password |
+| **Required Tools** | Postman (environments per role), DevTools |
+| **Success Criteria** | Every cell of the RBAC matrix tested for M5, M6, M9 endpoints |
+| **Special Considerations** | Rate-limit cases need `RATE_LIMIT_ENABLED=true`; never run against Neon |
+
+### 5.2.10 Failover and Recovery Testing — **N/A**
+Single local environment, no infrastructure redundancy to test. One related check is kept as an exploratory idea: VNPay callback arriving twice.
+
+### 5.2.11 Configuration Testing
+Limited: Chrome latest (primary), one responsive width (375 px) via DevTools. Other browsers are candidates (§4.2).
+
+### 5.2.12 Installation Testing — **N/A**
+Web application, no installation by end users. Environment setup is covered by `D0-ONBOARDING-GUIDE.md`.
+
+---
+
+# 6. Entry and Exit Criteria
+
+## 6.1 Test Plan
+
+### 6.1.1 Test Plan Entry Criteria
+- Test environment runs locally (FE 8080, API 3001, DB `linea_test` seeded) — ✅ met 01/12.
+- Jira project `LQ`, Qase project `LINEA`, QA repo with branch protection — ✅ met 01/12.
+- This plan reviewed by the Tester and approved by the PO.
+
+### 6.1.2 Test Plan Exit Criteria
+- 100% of **P1** test cases executed; pass rate ≥ 95%.
+- **0 open S1/S2 defects** in the 5 critical flows.
+- API collection and E2E suite green on CI.
+- Test Summary Report with Go/No-Go recommendation approved by PO (26/12).
+
+### 6.1.3 Suspension and Resumption Criteria
+| Suspend when | Resume when |
+|---|---|
+| App cannot start or login/checkout is fully blocked (S1 blocker) | Blocker fixed and smoke test passes |
+| Test database corrupted or not resettable | `prisma migrate reset` + seed succeeds |
+| > 30% of test cases in a run blocked by the same defect | Defect fixed or workaround agreed with PO |
+
+## 6.2 Test Cycles
+One **Test Run** in Qase = one cycle. Planned: Run #1 (S1, manual), Run #2 (S2, API), Run #3 (S3, automated regression), Run #final (S4, regression + retest).
+
+### 6.2.1 Test Cycle Entry Criteria
+- Build identified by app **commit hash**, recorded in the Qase run description.
+- Smoke check passes: home page loads, a seeded customer can log in.
+- Test cases for the cycle reviewed (status *Ready*).
+
+### 6.2.2 Test Cycle Exit Criteria
+- All planned cases have a final status (Passed / Failed / Blocked / Skipped with reason).
+- Every *Failed* case is linked to a Jira defect.
+- Run exported to `evidence/` (CSV) and summarized in the Test Summary Report.
+
+### 6.2.3 Test Cycle Abnormal Termination
+Stop the cycle if the build under test changes mid-run (new commit deployed) or the suspension criteria in §6.1.3 occur. Restart the cycle on the new build.
+
+---
+
+# 7. Deliverables
+
+## 7.1 Test Evaluation Summaries
+**Test Summary Report** (template *Test Summary Report*): per module tested/passed/failed/blocked/skipped/not-yet-tested, coverage formulas, defect severity distribution. Produced at each Sprint Review → `docs/reports/S<n>_test-summary.csv` + `docs/reports/S<n>_defect-severity.csv` (one pair per sprint) + short Markdown summary for GitHub readers.
+
+## 7.2 Reporting on Test Coverage
+- **Requirements coverage:** % of AC with ≥ 1 test case (traceability matrix §7.6.4).
+- **Execution coverage:** Tested / Total, from Qase and the Summary Report formula.
+Reported at every Sprint Review.
+
+## 7.3 Perceived Quality Reports
+Defect counts by severity and module (defect clustering), open vs closed trend from Jira, at every Sprint Review.
+
+## 7.4 Incident Logs and Change Requests
+- **Defects:** Jira project `LQ`, issue type *Bug*, workflow in PROJECT-PLAN §4.2. Mandatory fields follow the extended bug template (`docs/TEMPLATES.md` §2.2). Jira is the master; a CSV export is saved to `bug-reports/jira-export_S<n>.csv` at each Sprint Review. Notable bugs also written up as `bug-reports/BUG-xxx.md`.
+- **Change requests:** spec changes decided by PO are recorded in `docs/clarifications/M*.md` and the story version is bumped (v1.0 → v1.1).
+
+## 7.5 Smoke Test Suite and Supporting Test Scripts
+Smoke suite (≤ 10 cases, tag `smoke` in Qase): open home, search, view product, add to cart, guest checkout COD, register, login, admin login, admin confirms order. Automated in Playwright in S3.
+
+## 7.6 Additional Work Products
+
+### 7.6.1 Detailed Test Results
+Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs exported to `evidence/S<n>/` (CSV/PDF) at each Sprint Review.
+
+### 7.6.2 Additional Automated Functional Test Scripts
+`api/` (Postman collection + Newman report), `e2e/` (Playwright, POM), `sql/` (reconciliation queries).
+
+### 7.6.3 Test Guidelines
+`docs/knowledge/K*.md` (short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
+
+### 7.6.4 Traceability Matrices
+Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase export at the end of each module → `test-cases/<module>_traceability.csv`.
+
+---
+
+# 8. Testing Workflow
+
+```
+PO story v1.0 ─► Tester review ─► Clarification log ─► Story v1.1 (baseline)
+      ─► Test design (Qase) ─► AI draft + gap table ─► Test Run ─► Defects (Jira)
+      ─► Retest / regression ─► Sprint Review: Summary Report + plan update
+```
+Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This plan intentionally holds no daily schedule, to avoid two copies going out of sync.
+
+---
+
+# 9. Environmental Needs
+
+## 9.1 Base System Hardware
+| Resource | Quantity | Name and Type |
+|---|---|---|
+| Test machine (also runs app + DB) | 1 | macOS laptop of the Tester |
+| Database server | 1 | Local PostgreSQL, DB `linea_test` |
+| Test repository | 1 | GitHub `nthxxg/linea-qa-portfolio` (public) |
+| CI runner | 1 | GitHub Actions `ubuntu-latest` (S3) |
+
+## 9.2 Base Software Elements in the Test Environment
+| Software Element | Version | Notes |
+|---|---|---|
+| macOS | current | Tester OS |
+| Google Chrome | latest | Primary browser |
+| Node.js | per app repo | Runs FE + API |
+| PostgreSQL | 16.x | Local test DB |
+| Linea app | commit hash per run | `nthxxg/linea-accessorize-jewelry` |
+
+## 9.3 Productivity and Support Tools
+| Tool Category | Tool | Vendor | Version |
+|---|---|---|---|
+| Test Management | Qase | Qase (Free) | SaaS |
+| Defect Tracking / Project Management | Jira Software | Atlassian (Free) | SaaS |
+| API testing | Postman + Newman | Postman | latest |
+| Functional automation | Playwright (TypeScript) | Microsoft | latest |
+| Performance | k6, Lighthouse | Grafana Labs, Google | latest |
+| DBMS tools | DBeaver, psql | DBeaver / PostgreSQL | latest |
+| Version control / CI | Git, GitHub, GitHub Actions | GitHub | — |
+
+## 9.4 Test Environment Configurations
+| Configuration | Description | Implemented in |
+|---|---|---|
+| **local-test** (default) | FE + API + DB `linea_test`, resettable, seed accounts `@linea.test` | Tester laptop (`.env.test.local`) |
+| **demo** | Neon cloud DB, kept clean for demos | **No automation / performance / security runs allowed** |
+| **ci** | Postgres service container + seed, rate limit off | GitHub Actions (S3) |
+| Responsive | 375 px width via DevTools | Tester laptop |
+
+---
+
+# 10. Responsibilities, Staffing, and Training Needs
+
+## 10.1 People and Roles
+| Role | Resources | Responsibilities |
+|---|---|---|
+| **Test Manager + Product Owner** | Mentor (Claude), part-time | Writes user stories, AC, this plan, knowledge docs; answers clarifying questions with business decisions; reviews all test work; approves exit and Go/No-Go |
+| **Test Analyst / Test Designer / Tester** | Thong, full-time | Reviews stories, designs and executes tests, logs defects, builds API/SQL/E2E assets, writes Test Summary Report and Go/No-Go recommendation |
+| Test System Administrator / DBA | Thong | Keeps local environment and `linea_test` resettable |
+| Developer | Thong (in "Dev role", S3 only) | Fixes selected defects in a `bugfix/` branch for confirmation testing practice |
+
+## 10.2 Staffing and Training Needs
+Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`docs/knowledge/`), mapped to ISTQB CTFL v4.0.1, *Full Stack Testing* and course lectures 02–11 (Roadmap §5).
+
+---
+
+# 11. Iteration Milestones
+
+| Milestone | Planned Start | Actual Start | Planned End | Actual End |
+|---|---|---|---|---|
+| Environment ready (Sprint 0) | 01/12 | 01/12 | 01/12 | 01/12 |
+| Test Plan v1.0 approved | 02/12 | 02/12 | 04/12 | |
+| M1 story baselined (v1.1) | 02/12 | 02/12 | 03/12 | |
+| Sprint 1 — Manual core · `v0.1.0` | 02/12 | 02/12 | 10/12 | |
+| Test Run #1 finishes | 10/12 | | 10/12 | |
+| Sprint 2 — API + Data · `v0.2.0` | 11/12 | | 17/12 | |
+| Sprint 3 — Playwright + CI · `v0.3.0` | 18/12 | | 25/12 | |
+| Go/No-Go recommendation | 26/12 | | 26/12 | |
+| Sprint 4 — Portfolio · `v1.0.0` | 26/12 | | 31/12 | |
+
+---
+
+# 12. Risks, Dependencies, Assumptions, and Constraints
+
+| Risk | L / I | Mitigation Strategy | Contingency |
+|---|---|---|---|
+| Specs ambiguous or contradictory | H / H | Review every story before test design; PO decides and records answers | Test against PO decision; log spec defect |
+| Single tester, fixed 30 days | H / M | Risk-based order; reduce scope early (PROJECT-PLAN §3) | Drop §4.2 candidates first |
+| Test data inadequate or DB dirty | M / M | Reset + seed before each cycle; dedicated `@linea.test` accounts | Restore DB, rerun the cycle |
+| Email/VNPay sandbox unavailable | M / M | Read tokens from DB for verify/reset flows; VNPay exploratory only | Mark cases *Blocked* with reason |
+| Qase trial ends (~15/12) | H / L | Export CSV each sprint | Continue on Free plan |
+| Tester forgets steps / context | M / M | Handoff file, daily report, step-by-step guides | Re-read handoff at day start |
+
+| Dependency between | Potential Impact | Owners |
+|---|---|---|
+| Story baseline (v1.1) → test design | Test cases built on unclear AC must be reworked | PO, Tester |
+| Test cases S1 → Playwright S3 | E2E scripts reuse S1 cases and data | Tester |
+| Seed data → all cycles | Missing roles/products block tests | Tester (DBA role) |
+
+| Assumption to be proven | Impact if incorrect | Owners |
+|---|---|---|
+| Local environment is representative of production behaviour | Env-specific defects missed | Tester |
+| Seed provides ADMIN, STAFF, CUSTOMER accounts and products with stock | Extra data-prep time | Tester |
+
+| Constraint on | Impact on test effort | Owners |
+|---|---|---|
+| Black-box only (no source code reading) | Some defects need more exploration to isolate | Tester |
+| No real payments, no production DB | Payment tested in sandbox only | PO |
+| Free tool tiers | Limited reports/integrations | Test Manager |
+
+---
+
+# 13. Management Process and Procedures
+
+## 13.1 Measuring and Assessing the Extent of Testing
+Metrics: AC coverage, execution coverage, pass rate, defects by severity/module, defect status trend. Source: Qase + Jira, consolidated in the Test Summary Report.
+
+## 13.2 Assessing the Deliverables of this Test Plan
+Every deliverable goes through a Pull Request reviewed against **Definition of Done** (Compass §8) before squash merge into `main`.
+
+## 13.3 Problem Reporting, Escalation, and Issue Resolution
+- Blocked > 45 minutes → ask the Test Manager immediately.
+- Spec unclear → clarifying question in `docs/clarifications/`, never guess the expected result.
+- S1/S2 defect → notify PO the same day; PO sets priority.
+
+## 13.4 Managing Test Cycles
+Each cycle: confirm entry criteria (§6.2.1) → run in Qase → log defects → exit criteria (§6.2.2) → Sprint Review. At every Sprint Review the Test Manager updates **this plan** (Revision History, §11 Actual dates, §12 risks) and the **Test Summary Report**.
+
+## 13.5 Traceability Strategies
+Story (`US-M1-02`) → AC (`AC2`) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`) → Qase run → Jira bug (links Qase case ID + commit hash). Coverage gaps are visible in the generated `test-cases/<module>_traceability.csv` (column *Covered*).
+
+## 13.6 Approval and Signoff
+| Role | Name | Decision | Date |
+|---|---|---|---|
+| Test Manager / PO | Mentor | ☐ Approved | |
+| Tester (reviewer) | Thong | ☐ Reviewed, comments sent | |

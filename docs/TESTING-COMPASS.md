@@ -160,7 +160,7 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 | Jira project | key `LQ` | `LQ-12` |
 | Jira Epic | 1 Epic / Sprint | `Sprint 1 – Manual Foundation` |
 | Qase project | `LINEA`, mỗi suite là 1 module | Suite `M8 Voucher` |
-| Test case ID | `TC-<module>-<số>` | `TC-M8-007` |
+| Test case ID | ID tự sinh của Qase + tag kỹ thuật và AC (`TEMPLATES.md` §2.1) | `LINEA-12` · tag `tech-dt`, `US-M8-01-AC3` |
 | Bug title | `[Module] Hành vi sai khi điều kiện` | `[M8] Voucher hết hạn vẫn áp dụng được khi checkout` |
 | Postman collection | `Linea API – <module>` · folder theo route | `Linea API – M6 Orders` |
 | Branch QA repo | `<type>/LQ-<số>-<mô-tả>` (xem §13.4) | `test/LQ-21-m1-login-e2e` |
@@ -375,7 +375,7 @@ Steps:      1. ... 2. ... 3. ...
 Expected:   Hiện lỗi "Voucher đã hết hạn", không giảm giá
 Actual:     Giảm 10%, đặt hàng thành công
 Evidence:   ảnh/video + response API + câu SQL
-Linked TC:  TC-M8-007
+Linked TC:  LINEA-12
 ```
 
 ### 12.3 Exploratory Charter (FST Ch2)

@@ -96,7 +96,7 @@ Mỗi module M1, M5, M6, M8, M9 đi đúng 9 bước này. Đây là **phần qu
 | Template (Project → `Template/`) | Dùng ở | Điều chỉnh cho giống công ty |
 |---|---|---|
 | **Test Plan Template.docx** (RUP) | `docs/01-test-plan.md`, ngày D3 | Bản gốc khoảng 35 trang, thực tế Agile chỉ cần **1–2 trang**. Giữ các mục: 1.2 Scope · 3 Target Test Items · 4 Inclusions/Exclusions · 5 Test Approach · 6 Entry/Exit · 7 Deliverables · 9 Environment · 12 Risks |
-| **Test Cases template-v1.1.xlsx** | Bước 4 (Qase) | Giữ cột của template (Feature ID, Test case ID, Description, Steps, Expected, Actual, Status, Tester, Date, Remark). **Thêm:** `Pre-condition`, `Test Data`, `Technique`, `Priority`, `AC ref`. ID theo quy ước `TC-M1-001` |
+| **Test Cases template-v1.1.xlsx** | Bước 4 (Qase) | Giữ cột của template (Feature ID, Test case ID, Description, Steps, Expected, Actual, Status, Tester, Date, Remark). Làm trên **Qase**, các cột bổ sung (Technique, AC Ref) đưa vào **tag**; repo chỉ lưu CSV export. Chi tiết: `docs/TEMPLATES.md` §2.1 |
 | **Test Report template-v1.1.xlsx** (sheet *Bug report*) | Bước 7 | Template chỉ có Title, Description, Severity High/Low. Ở công ty, bug **thiếu bước tái hiện sẽ bị Dev trả lại**. **Thêm:** `Steps to Reproduce`, `Expected`, `Actual`, `Priority`, `Environment + build (commit hash)`, `Evidence` |
 | **Test Summary Report template.xlsx** | Sprint Review 1 (D9) và báo cáo cuối (D25) | Giữ công thức Coverage. Map severity: Fatal = S1 · Serious = S2 · Medium = S3 · Cosmetic = S4 |
 | **Web GUI Checklist template.xlsx** | D9: checklist 3 trang (Trang chủ · Danh mục · Chi tiết sản phẩm) | Bỏ checkpoint không áp dụng được (ví dụ "màu nền tối"), ghi N/A + lý do |
