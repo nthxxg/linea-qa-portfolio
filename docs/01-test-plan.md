@@ -306,7 +306,7 @@ Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module 
 `docs/knowledge/K*.md` (short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
 
 ### 7.6.4 Traceability Matrices
-Each Qase test case carries an AC tag (e.g. `US-M1-02/AC2`). Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase export at the end of each module → `test-cases/<module>_traceability.csv`.
+Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase export at the end of each module → `test-cases/<module>_traceability.csv`.
 
 ---
 
@@ -439,7 +439,7 @@ Every deliverable goes through a Pull Request reviewed against **Definition of D
 Each cycle: confirm entry criteria (§6.2.1) → run in Qase → log defects → exit criteria (§6.2.2) → Sprint Review. At every Sprint Review the Test Manager updates **this plan** (Revision History, §11 Actual dates, §12 risks) and the **Test Summary Report**.
 
 ## 13.5 Traceability Strategies
-`Story (US-M1-02) → AC (AC2) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`) → Qase run → Jira bug (links Qase case ID + commit hash)`. Coverage gaps are visible in the generated `test-cases/<module>_traceability.csv` (column *Covered*).
+Story (`US-M1-02`) → AC (`AC2`) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`) → Qase run → Jira bug (links Qase case ID + commit hash). Coverage gaps are visible in the generated `test-cases/<module>_traceability.csv` (column *Covered*).
 
 ## 13.6 Approval and Signoff
 | Role | Name | Decision | Date |
