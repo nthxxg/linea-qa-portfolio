@@ -18,10 +18,10 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
 - Per-module flow: `docs/stories/<module>.md` (PO user stories + AC) → `docs/clarifications/<module>.md` (tester questions, PO answers) → test cases. `docs/knowledge/K*.md` are short lessons.
 - `docs/references/` is gitignored (copyrighted books): read only the specific chapter needed.
 
-## Rules (from Compass §11 and roadmap v3)
+## Rules (from Compass §11 and roadmap v4)
 
 1. One session = one Dx task from Compass §7.
-2. Tasks marked ✋: **do not do them for the intern**. Explain, give one example, wait, then review against Compass §8 with specific findings (no generic praise).
+2. **Working model v4 (AI-first, `docs/FULLSTACK-TESTER-ROADMAP.md` §0):** Claude produces the artifacts (stories, clarifications, test cases as Qase-import CSV, Postman, SQL, Playwright, reports). The intern reviews, runs tests on the real app, confirms bugs and decides severity. Every artifact ships with a walkthrough in `docs/walkthroughs/W<n>-<topic>.md`: context → steps (commands/prompts) → why → real-project insight → what the intern must check → one interview question. Never log a bug the intern has not reproduced.
 3. Tasks marked 🤖: explain *why* before writing code, comment each block, end with 3 things to remember.
 4. Always name the matching ISTQB CTFL v4.0.1 chapter. Reply in Vietnamese; write terms as `English (Tiếng Việt)`. Test cases and bug reports themselves are written in **English**.
 5. **Black-box only:** design tests from the app's `requirement/` and `docs/api-specification/` and the stories here, never from app source code. The app repo is only for running the environment.
