@@ -1,8 +1,59 @@
-# LỘ TRÌNH TESTER FULL-STACK — Linea QA (v3)
+# LỘ TRÌNH TESTER FULL-STACK — Linea QA (v4 · AI-first)
 
-> **Phiên bản:** 3.0 · **Chốt:** 02/12/2026 · **Thay thế:** roadmap v2 (D0–D30 cũ)
+> **Phiên bản:** 4.0 · **Chốt:** 03/12/2026 · v4 đổi **cách chia việc** (§0); nội dung kỹ thuật §1–§8 giữ nguyên từ v3
 > **Lịch từng ngày:** `TESTING-COMPASS.md` §7 · **Gantt + Plan vs Actual:** `PROJECT-PLAN.md`
 > **Thời gian đọc:** khoảng 15 phút. Đọc 1 lần, sau đó chỉ tra §3 (vòng lặp module) và §4 (template).
+
+---
+
+## 0. Mô hình làm việc v4: AI-first (chốt 03/12/2026)
+
+### 0.1 Vì sao đổi
+Ở dự án thật năm 2026, AI (harness + skill + agent) đã làm phần lớn việc **soạn**: story, test case, script, báo cáo. Một dự án e-commerce cỡ Linea có thể chỉ cần 1–2 tester. Thứ AI **chưa thay được**, và là lý do công ty vẫn trả lương cho tester:
+1. **Kiểm chứng** output của AI: thiếu case, sai spec, "bịa" dữ liệu.
+2. **Quan sát app thật**: chạy, nhìn, nghi ngờ, tái hiện bug.
+3. **Quyết định**: severity/priority, rủi ro nào chấp nhận, Go/No-Go.
+4. **Điều phối AI**: viết yêu cầu rõ, dựng harness (CLAUDE.md, skill, agent).
+
+→ Mục tiêu 30 ngày: trở thành **"QA điều phối AI" có nền tảng vững**. Tuy vậy, phỏng vấn ở VN vẫn kiểm tra tay (viết test case tại chỗ, severity vs priority), nên luôn giữ **20% luyện tay không AI**.
+
+### 0.2 Chia việc
+| Việc | Claude (Mentor + AI engineer) | Thong (QA điều phối AI) |
+|---|---|---|
+| Story, AC, câu hỏi làm rõ, trả lời PO | ✅ soạn hết | Đọc walkthrough, **giải thích lại** 2 điểm |
+| Test case (Qase CSV import), kỹ thuật EP/BVA/DT/ST | ✅ soạn hết | **Review** theo checklist, ghi ≥ 3 phát hiện, import Qase |
+| Chạy test trên app, quan sát | Hướng dẫn từng bước | ✅ **tự chạy**, chụp bằng chứng |
+| Bug report | Nháp từ ghi chú/ảnh của Thong | ✅ **xác nhận tái hiện**, chốt severity, log Jira |
+| Postman, SQL, Playwright, CI | ✅ viết hết, có comment | **Chạy, đọc hiểu, sửa 1 lỗi** mỗi bài |
+| Test Plan, Summary Report, Go/No-Go | ✅ soạn | Duyệt số liệu, **ký quyết định** |
+| AI QA harness (`.claude/` skill + agent) | ✅ dựng cùng (Sprint 3) | Dùng thật, ghi "AI sai ở đâu" |
+| Luyện phỏng vấn | Ra đề, chấm | ✅ **làm tay, không AI** |
+
+### 0.3 Vòng lặp mỗi module (thay §3 cũ)
+| # | Bước | Ai | Đầu ra |
+|---|---|---|---|
+| 1 | Story + AC + clarification + PO trả lời → story baseline | Claude | `docs/stories/`, `docs/clarifications/` |
+| 2 | Test case kèm kỹ thuật + traceability | Claude | CSV để **import Qase** |
+| 3 | Review test case theo checklist | **Thong** | ≥ 3 phát hiện trong walkthrough |
+| 4 | Chạy test trên app thật | **Thong** | Qase run + ảnh bằng chứng |
+| 5 | Bug: Claude nháp → Thong xác nhận, chốt severity | Cả hai | Jira |
+| 6 | Walkthrough: bối cảnh → các bước → vì sao → insight thật → câu phỏng vấn | Claude viết, **Thong đọc và trả lời** | `docs/walkthroughs/W<n>-*.md` |
+
+### 0.4 Một ngày của Thong (~6 giờ)
+| Tỉ lệ | Việc |
+|---|---|
+| 20% | Đọc walkthrough (học trước) |
+| 30% | Review output của AI, ra quyết định |
+| 30% | Chạy test trên app, log bug |
+| 20% | Luyện tay không AI: 1 bài nhỏ / ngày (ví dụ viết 5 case tại chỗ) |
+
+### 0.5 Thay đổi theo Sprint
+| Sprint | Giữ (như Compass §7) | Thêm / đổi |
+|---|---|---|
+| S1 · 02–10/12 | M1 → M5 → M6 → M8 → M9, Test Run #1 | Claude soạn test case; Thong review + chạy. Còn dư giờ thì thêm **M10 Trả hàng** |
+| S2 · 11–17/12 | Postman + Newman, SQL | Claude viết collection + SQL; Thong chạy, đối chiếu DB |
+| S3 · 18–25/12 | Playwright + CI | **AI QA harness**: skill `story-review`, `testcase-from-ac`, `bug-report` + agent reviewer trong `.claude/`: điểm nhấn CV |
+| S4 · 26–31/12 | Summary, Go/No-Go, README, video, mock interview | README có mục **"How I run QA with AI"** + bảng "AI sai ở đâu" |
 
 ---
 
@@ -63,7 +114,7 @@ Tổng hợp từ tin tuyển intern/fresher/junior tester năm 2026 (ITviec, To
 
 ---
 
-## 3. Vòng lặp mỗi module (= 1 user story trong sprint ở công ty)
+## 3. Vòng lặp mỗi module (v3 – đã thay bằng §0.3)
 
 Mỗi module M1, M5, M6, M8, M9 đi đúng 9 bước này. Đây là **phần quan trọng nhất** của tài liệu.
 
