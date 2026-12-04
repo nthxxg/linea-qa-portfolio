@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in */docs/01-test-plan.md|docs/01-test-plan.md) ;; *) exit 0;; esac; cd \"$CLAUDE_PROJECT_DIR\" || exit 2; out=$(python3 tools/build-test-plan-docx.py 2>&1 && python3 tools/build-test-plan-docx.py --check 2>&1) || { printf 'docx rebuild/--check FAILED:\\n%s\\n' \"$out\" >&2; exit 2; }; jq -n --arg m \"01-test-plan.docx rebuilt, --check: $(printf '%s' \"$out\" | grep 'checked' | tail -1)\" '{systemMessage:$m}'",
+            "timeout": 120,
+            "statusMessage": "Rebuilding docs/01-test-plan.docx + --check"
+          }
+        ]
+      }
+    ]
+  }
+}
