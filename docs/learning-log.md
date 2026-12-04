@@ -30,3 +30,10 @@
 - 🚧 **Vướng mắc:** commit nhầm "test: protection" lên main → PR #1 dính dòng `test` → dọn bằng PR #2
 - 🔄 **Đổi hướng:** khảo sát tin tuyển intern/fresher VN → chuyển sang học thực chiến: black-box từ user story, test case biên/âm, bug report, Postman + SQL, Playwright cơ bản, AI-assisted testing, luyện phỏng vấn
 - ➡️ **Tiếp theo:** 03/12 · PO giao user story + AC cho M1 Auth → gửi câu hỏi làm rõ → viết test case
+
+## D2 · 03/12/2026
+- Done: LQ-15 Test Plan v1.0.1 + templates (PR #5) · LQ-14 M1 static review, story v1.1 (PR #6) · LQ-23 working model v4 (PR #7) · Jira re-plan Sprint 1
+- In progress: LQ-14 M1 test design – 62 cases drafted (W1), not yet reviewed/imported
+- Learned: 6 câu thần chú đặt câu hỏi làm rõ · 1 nguồn sự thật (Qase/Jira) · CSV import vs export · stash trước khi tạo branch
+- Blockers: none
+- Tomorrow: review + import M1 into Qase, Run #1

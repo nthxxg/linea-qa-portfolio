@@ -13,3 +13,6 @@ test-results/
 playwright-report/
 newman/
 .DS_Store
+
+# Qase import files (Qase is the master; repo keeps only exports)
+qase-import/
