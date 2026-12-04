@@ -1,15 +1,16 @@
-# M1 · Auth — User Stories & Acceptance Criteria (v1.1, baselined)
+# M1 · Auth — User Stories & Acceptance Criteria (v1.2, baselined)
 
 > **Tác giả:** PO Linea (Mentor) · **Jira:** LQ-14 · **Trạng thái:** 🟢 *Baselined, sẵn sàng thiết kế test*
 > **Test basis:** `docs/api-specification/02-auth.md` (chính thức) · `ERROR-CODES.md` §2 · `docs/auth-system.md` (thiết kế, đang chờ cập nhật theo quyết định PO)
 > **Use case:** UC01 Đăng ký tài khoản · UC02 Đăng nhập (`ENDPOINT-TO-UC.md`)
-> **Quyết định của PO:** `docs/clarifications/M1-auth.md` (Q0–Q11). Mỗi chỗ thay đổi ghi `[Qn]`.
+> **Quyết định của PO:** `docs/clarifications/M1-auth.md` (Q0–Q11) và `docs/walkthroughs/W1-m1-test-design.md` §6 (O1–O3). Mỗi chỗ thay đổi ghi `[Qn]` / `[On]`.
 
 ## Lịch sử thay đổi
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | 1.0 | 02/12/2026 | Bản nháp của PO, chờ tester review |
 | 1.1 | 03/12/2026 | Áp dụng 12 câu trả lời làm rõ (Q0–Q11): chốt con số rate limit, thời hạn link, mã lỗi, quy tắc từng trường; thêm BR-16 → BR-19, AC3b |
+| 1.2 | 03/12/2026 | 3 câu hỏi phát sinh khi thiết kế test (W1 §6, O1–O3): BR-07 không phân biệt hoa/thường, BR-11 chuẩn hoá email, US-M1-02 AC8 form trống |
 
 ---
 
@@ -74,7 +75,7 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
 **Business rules**
 | ID | Quy tắc |
 |---|---|
-| BR-07 | Đăng nhập bằng username + mật khẩu |
+| BR-07 | Đăng nhập bằng username + mật khẩu; username **không phân biệt hoa/thường** [O1] |
 | BR-08 | Sai username hay sai mật khẩu đều trả về **cùng một** thông báo, không tiết lộ username có tồn tại hay không |
 | BR-09 | Giới hạn đăng nhập **5 lần/1 phút/IP** [Q1] |
 | BR-10 | Phiên đăng nhập: access token 15 phút, refresh token 7 ngày; hệ thống tự gia hạn, người dùng không phải đăng nhập lại trong 7 ngày nếu vẫn hoạt động **trên cùng thiết bị** [Q8] |
@@ -113,6 +114,10 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
   *Given* tôi đang đăng nhập ở trình duyệt A
   *When* tôi đăng nhập cùng tài khoản ở trình duyệt B, rồi quay lại trình duyệt A và thao tác
   *Then* trình duyệt A bị đưa về trang đăng nhập; giỏ hàng vẫn còn sau khi đăng nhập lại.
+- **AC8 · Bỏ trống thông tin đăng nhập** [O3]
+  *Given* tôi ở trang Đăng nhập
+  *When* tôi để trống username và/hoặc mật khẩu rồi bấm "Đăng nhập"
+  *Then* lỗi "bắt buộc" hiện tại ô trống, **không gửi request** (không tính vào giới hạn BR-09).
 
 ---
 
@@ -122,7 +127,7 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
 **Business rules**
 | ID | Quy tắc |
 |---|---|
-| BR-11 | Người dùng nhập email để yêu cầu đặt lại mật khẩu |
+| BR-11 | Người dùng nhập email để yêu cầu đặt lại mật khẩu; email được xử lý như BR-03 (bỏ khoảng trắng đầu/cuối, không phân biệt hoa/thường) [O2] |
 | BR-12 | Hệ thống **luôn** báo "đã gửi email" dù email có tồn tại hay không (chống dò email) |
 | BR-13 | Link đặt lại có hiệu lực **1 giờ** và chỉ dùng được **1 lần**. Yêu cầu link mới → **mọi link cũ chưa dùng hết hiệu lực** [Q2] |
 | BR-14 | Giới hạn yêu cầu đặt lại **3 lần/1 giờ/IP** [Q3] |
