@@ -291,6 +291,7 @@ Ký hiệu: 🧠 knowledge doc ≤ 15' · ✋ **Intern tự làm** (mentor chỉ
 | Performance | Đặt KPI **trước** khi chạy · báo cáo so sánh kết quả với KPI |
 | Test Summary Report | Số liệu · phân tích · rủi ro còn lại · khuyến nghị Go/No-Go có lý do |
 | Daily report | Gửi đúng mẫu §12.1 |
+| Tài liệu có bản `.docx` | `.docx` được build lại + `--check` pass trong cùng commit với `.md`; PR sửa `.md` mà thiếu `.docx` là **chưa Done** |
 | Git / PR | Mỗi Dx = 1 branch + 1 PR · commit đúng Conventional Commits có Jira key · PR có mô tả theo template · không commit secret · `main` luôn xanh |
 
 ---
@@ -349,6 +350,7 @@ Khi làm việc trong Claude Code, mở repo QA rồi gõ `/add-dir ../linea-acc
 7. Cấm chạy test vào database production (§6).
 8. **Git:** không commit thẳng vào `main`. Mỗi task: tạo branch theo §13.4 → commit nhỏ → push → mở PR (`gh pr create`). Claude **giải thích từng lệnh git trước khi chạy**. Lệnh nguy hiểm (`reset --hard`, `push --force`, `clean -f`, `branch -D`) phải hỏi Intern trước.
 9. Hết session: tick `[x]` + nhắc viết learning log và daily report.
+10. **File `.md` có bản `.docx` đi kèm** (vd. `docs/01-test-plan.md`): mỗi lần sửa `.md` phải build lại `.docx` (`python3 tools/build-test-plan-docx.py`) và chạy `--check` pass, **trong cùng commit**.
 
 ---
 
@@ -404,6 +406,7 @@ D<x> – <tên task> · Jira: LQ-<số>
 - [ ] Commit đúng Conventional Commits, có Jira key
 - [ ] Không có secret (mật khẩu, token, email thật)
 - [ ] CI xanh
+- [ ] .docx rebuilt + --check passed (if a .md with a .docx twin changed)
 ```
 
 ---
