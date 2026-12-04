@@ -112,11 +112,15 @@ Tạo Test Run **"Run #1 – M1 Auth"**, ghi commit hash của repo app vào mô
 - **Đoán bug trước khi chạy:** các case rate limit (S07–S09, F09) và thời hạn link (F06) dễ **fail** nhất, vì tài liệu thiết kế ghi con số khác với API spec (Q1–Q3).
 
 ## 9. Phát hiện review của Thong (điền ở đây)
+> 04/12: Mentor chỉ ra, Thong đọc và xác nhận. Đã sửa trong file CSV import.
+
 | # | Case (Ref) | Phát hiện | Đề xuất sửa |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | R04–R26 (23 case đăng ký) | Step 1 điền sẵn giá trị hợp lệ cho chính trường đang test, step 2 lại nhập giá trị cần test → tester dễ quên xoá, chạy sai dữ liệu | Step 1 để trống trường đang test: `(leave empty, filled in step 2)` |
+| 2 | 15 case có `HTTP 4xx` trong Expected (S03, S05…) | Tester chạy trên giao diện không thấy mã HTTP → không chấm Pass/Fail được phần đó | Thêm precondition: mở DevTools > Network |
+| 3 | Tất cả 62 case | Cột description ghi story **v1.1**, story đã lên **v1.2** → truy vết sai phiên bản | Đổi thành v1.2 |
+| 4 | R12 | Title hứa "stored trimmed" nhưng Expected chỉ kiểm email gửi tới; data `'  ' + {new_email}` là cú pháp lập trình | Thêm step 4 đăng ký lại cùng email không khoảng trắng → mong đợi 409; data viết thành "2 spaces + {new_email} + 2 spaces" |
+| ✔ | S07 / S08 | Đã kiểm: BR-09 "5 lần/phút" → lần 5 được xử lý, lần 6 bị chặn (429). **Đúng**, không sửa | — |
 
 🎤 **Câu phỏng vấn:** *"Bộ 62 case do AI viết, bạn review trong 45 phút. Bạn ưu tiên soi những case nào trước, vì sao?"*
 Gợi ý: P1, case phụ thuộc cách hiểu spec, và case khó chạy trên môi trường.
