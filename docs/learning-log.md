@@ -37,3 +37,15 @@
 - Learned: 6 câu thần chú đặt câu hỏi làm rõ · 1 nguồn sự thật (Qase/Jira) · CSV import vs export · stash trước khi tạo branch
 - Blockers: none
 - Tomorrow: review + import M1 into Qase, Run #1
+
+## D3 · 04/12/2026
+- Done: Run #1 M1 Auth P1 – 15/23 executed (US-M1-01 Register, US-M1-02 Sign in/out)
+- Findings: 3 bug candidates (B1 403 vs 401 EMAIL_NOT_VERIFIED · B2 FE wrong message for disabled account · B3 stack trace in API error) – pending confirmation; 71/73 to retest (possible data issue)
+- Learned: test data placeholder vs env var · end-to-end via UI (FE/BE layer via Network) · Gmail +alias, no DB delete mid-run · 1 expected point off = Failed
+- Blockers: none
+- Tomorrow: clean test data, retest, run US-M1-03 (6 cases), log bugs in Jira, complete Run #1
+
+## D4 · 05/12/2026
+- Done: Run #1 M1 Auth P1 – 23/23 (14 Passed, 9 Failed); 6 bugs in Jira LQ-25..LQ-30, linked to Qase defects
+- Learned: Retest ≠ result; 1 bug = many failed cases; Jira bug vs Qase defect; labels for severity
+- Tomorrow: export M1 CSV + PR (LQ-20), start M5 Cart
