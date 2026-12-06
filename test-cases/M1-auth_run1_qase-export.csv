@@ -1,0 +1,368 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+63,"Verify registration succeeds with all required fields valid and phone empty","US-M1-01 Register",10,"Nguyen Thong",8521574,Passed,"2026-12-04 10:55:18","1. Fill the sign-up form
+2. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty)
+2. 
+","1. 
+2. Account is created; user is NOT signed in; message asks to check email; a verification email arrives at {new_email}
+","1. Passed
+2. Passed
+","1. Tạo tài khoản thành công website chuyển sang trang với URL /xac-thuc-email
+2. Tạo tài khoản thành công website chuyển sang trang với URL /xac-thuc-email và hiển thị giao diện thông báo yêu cầu ""Kiểm tra email của bạn""",,,High,Critical,"To be automated",Functional,"US-M1-01-AC1,BR-01,tech-ep,positive",false,
+63,"Verify registration succeeds with all required fields valid and phone empty","US-M1-01 Register",10,"Nguyen Thong",0,Retest,"2026-12-04 10:55:55","1. Fill the sign-up form
+2. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty)
+2. 
+","1. 
+2. Account is created; user is NOT signed in; message asks to check email; a verification email arrives at {new_email}
+",,,,,High,Critical,"To be automated",Functional,"US-M1-01-AC1,BR-01,tech-ep,positive",false,
+63,"Verify registration succeeds with all required fields valid and phone empty","US-M1-01 Register",10,"Nguyen Thong",93909,Passed,"2026-12-04 10:57:37","1. Fill the sign-up form
+2. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: {new\_email}; Password: Abc123;
+2. 
+","1. 
+2. Account is created; user is NOT signed in; message asks to check email; a verification email arrives at {new_email}
+","1. Passed
+2. Passed
+","1. 
+2. ",,,High,Critical,"To be automated",Functional,"US-M1-01-AC1,BR-01,tech-ep,positive",false,
+65,"Verify email verification activates the account with a valid link","US-M1-01 Register",10,"Nguyen Thong",753521,Passed,"2026-12-04 11:09:49","1. Open the verification link from the email
+2. Wait for the verification page to finish
+3. Sign in with the account credentials
+","1. 
+2. 
+3. 
+","1. 
+2. Success message; account is activated
+3. Sign-in succeeds
+","1. Passed
+2. Passed
+3. Passed
+","1. Mở email, nhận được link xác thực từ Linea.
+2. Xác thực thành công, giao diện hiển thị thông báo thành công
+3. Tài khoản đã được xác thực và đăng nhập thành công",,,High,Critical,"To be automated",Functional,"US-M1-01-AC4,BR-06,tech-uc,positive",false,
+71,"Verify username differing only in letter case from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",1009000,Failed,"2026-12-04 11:28:08","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username} in UPPER CASE
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+","1. Passed
+2. Passed
+3. Failed
+","1. Giao diện hiển thị thông báo ""Tên đăng nhập phải có ít nhất 3 ký tự""
+2. Điền username đã tạo trước đó nhưng UPPER CASE ""QA\_A""
+3. ","Tạo tài khoản mới với username đã tạo trước đó nhưng UPPER CASE ""QA\_A"" vẫn tạo được thành công như thường",,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-error-guessing,negative",false,
+71,"Verify username differing only in letter case from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",0,Retest,"2026-12-04 11:51:22","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username} in UPPER CASE
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+",,,,,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-error-guessing,negative",false,
+71,"Verify username differing only in letter case from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",5731000,Failed,"2026-12-05 10:46:46","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username} in UPPER CASE
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+","1. Passed
+2. Passed
+3. Failed
+","1. Giao diện hiển thị thông báo ở textbox ""Tên đăng nhập phải có ít nhất 3 ký tự""
+2. Nhập được thông tin như input data
+3. Giao diện thông báo ""Tên đăng nhập đã tồn tại"" và HTTP status trả về là 400 thay vì HTTP 409","Hệ thống vẫn chấp nhận tài khoản với username đã tồn tại với UPPER CASE",,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-error-guessing,negative",false,
+73,"Verify email differing only in case and surrounding spaces from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",371000,Failed,"2026-12-04 11:41:41","1. Fill the sign-up form with valid data except the field under test
+2. Enter Email
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: (leave empty, filled in step 2); Password: Abc123;
+2. '  ' + {existing_email} in UPPER CASE + '  '
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Email đã được sử dụng' under Email; no account created
+","1. Passed
+2. Passed
+3. Failed
+","1. Giao diện hiển thị thông báo như sau: ""Địa chỉ email không hợp lệ""
+2. Nhập vào textbox Email với '{redacted_email}
+3. ","Với email đã tồn tại ,tạo một tài khoản mới với emai đó nhưng UPPER CASE '{customer_b_email_UPPERCASE}' vẫn tạo được thành công với HTTP code là 201",,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-03,tech-error-guessing,negative",false,
+73,"Verify email differing only in case and surrounding spaces from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",0,Retest,"2026-12-04 12:23:51","1. Fill the sign-up form with valid data except the field under test
+2. Enter Email
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: (leave empty, filled in step 2); Password: Abc123;
+2. '  ' + {existing_email} in UPPER CASE + '  '
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Email đã được sử dụng' under Email; no account created
+",,,,,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-03,tech-error-guessing,negative",false,
+73,"Verify email differing only in case and surrounding spaces from an existing one is rejected as duplicate","US-M1-01 Register",10,"Nguyen Thong",362000,Failed,"2026-12-05 10:48:22","1. Fill the sign-up form with valid data except the field under test
+2. Enter Email
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: (leave empty, filled in step 2); Password: Abc123;
+2. '  ' + {existing_email} in UPPER CASE + '  '
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Email đã được sử dụng' under Email; no account created
+","1. Passed
+2. Passed
+3. Passed
+","1. Giao diện thông báo lỗi ""Địa chỉ email không hợp lệ""
+2. Input đúng theo input data ' '{customer_b_email_UPPERCASE}' '
+3. Giao diện thông báo ""Email đã được đăng ký"" và HTTP code trả về là 400 thay vì 409","Actual result hệ thống trả HTTP response code khác với mô tả của Expected Result",,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-03,tech-error-guessing,negative",false,
+77,"Verify password of 5 characters is rejected","US-M1-01 Register",10,"Nguyen Thong",2584123,Passed,"2026-12-04 12:54:37","1. Fill the sign-up form with valid data except the field under test
+2. Enter Password
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: {new\_email}; Password: (leave empty, filled in step 2)
+2. Abc12 (5 characters)
+3. 
+","1. 
+2. 
+3. Error shown under Password; no account created
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. Giao diện thông báo ""Mật khẩu phải có ít nhất 6 ký tự""",,,High,Critical,"To be automated",Functional,"US-M1-01-AC6,BR-04,tech-bva,negative",false,
+78,"Verify password of 6 characters is accepted","US-M1-01 Register",10,"Nguyen Thong",148929,Passed,"2026-12-04 12:57:18","1. Fill the sign-up form with valid data except the field under test
+2. Enter Password
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: {new\_username}; Email: {new\_email}; Password: (leave empty, filled in step 2)
+2. Abc123 (6 characters)
+3. 
+","1. 
+2. 
+3. Account is created
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. Giao diện hiển thị đăng ký tài khoản thành công HTTP code trả về 201",,,High,Critical,"To be automated",Functional,"US-M1-01-AC6,BR-04,tech-bva,positive",false,
+88,"Verify registration with an existing username shows the duplicate message under Username","US-M1-01 Register",10,"Nguyen Thong",283890,Passed,"2026-12-04 13:02:16","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username}
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. Giao diện thông báo ""Tên đăng nhập đã tồn tại"" và HTTP code trả về là 400",,,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-ep,negative",false,
+88,"Verify registration with an existing username shows the duplicate message under Username","US-M1-01 Register",10,"Nguyen Thong",0,Retest,"2026-12-04 13:10:49","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username}
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+",,,,,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-ep,negative",false,
+88,"Verify registration with an existing username shows the duplicate message under Username","US-M1-01 Register",10,"Nguyen Thong",5000,Failed,"2026-12-04 13:11:41","1. Fill the sign-up form with valid data except the field under test
+2. Enter Username
+3. Click 'Đăng ký'
+","1. First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new\_email}; Password: Abc123;
+2. {existing_username}
+3. 
+","1. 
+2. 
+3. HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+","1. Untested
+2. Untested
+3. Untested
+","1. 
+2. 
+3. ","Expected Result là 409 nhưng Actual result lại là 401",,High,Critical,"To be automated",Functional,"US-M1-01-AC2,BR-02,tech-ep,negative",false,
+90,"Verify unverified account with a still-valid link cannot sign in and no new email is sent","US-M1-01 Register",10,"Nguyen Thong",372000,Failed,"2026-12-04 13:09:58","1. Sign in with correct username and password
+2. Check the mailbox
+","1. {unverified_user}
+2. 
+","1. HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email
+2. No new verification email received
+","1. Failed
+2. Passed
+","1. Giao diện hiển thị thông báo ""Email chưa được xác minh. Vui lòng kiểm tra hộp thư của bạn."" HTTP code trả về 403
+2. ","Với Expected Result HTTP code là 401 nhưng Actual Result lại là 403",,High,Critical,"To be automated",Functional,"US-M1-01-AC3,tech-st,negative",false,
+91,"Verify unverified account with only expired links gets a new verification email on sign-in","US-M1-01 Register",10,"Nguyen Thong",294000,Failed,"2026-12-04 13:17:39","1. Sign in with correct username and password
+2. Check the mailbox
+","1. {unverified_user}
+2. 
+","1. HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email; message 'Email xác thực mới đã được gửi tới' with masked email (e.g. m***@...)
+2. Exactly one new verification email received
+","1. Failed
+2. Untested
+","1. 
+2. ","HTTP code Expected result là 401 nhưng actual result là 400",,High,Critical,"To be automated",Functional,"US-M1-01-AC3,BR-06,tech-st,negative",false,
+91,"Verify unverified account with only expired links gets a new verification email on sign-in","US-M1-01 Register",10,"Nguyen Thong",0,Retest,"2026-12-04 13:19:51","1. Sign in with correct username and password
+2. Check the mailbox
+","1. {unverified_user}
+2. 
+","1. HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email; message 'Email xác thực mới đã được gửi tới' with masked email (e.g. m***@...)
+2. Exactly one new verification email received
+",,,,,High,Critical,"To be automated",Functional,"US-M1-01-AC3,BR-06,tech-st,negative",false,
+91,"Verify unverified account with only expired links gets a new verification email on sign-in","US-M1-01 Register",10,"Nguyen Thong",8000,Failed,"2026-12-04 13:20:36","1. Sign in with correct username and password
+2. Check the mailbox
+","1. {unverified_user}
+2. 
+","1. HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email; message 'Email xác thực mới đã được gửi tới' with masked email (e.g. m***@...)
+2. Exactly one new verification email received
+","1. Failed
+2. Untested
+","1. 
+2. ","HTTP Expected Result là 401 nhưng Actual result là 403",,High,Critical,"To be automated",Functional,"US-M1-01-AC3,BR-06,tech-st,negative",false,
+94,"Verify verification link that is replaced by a newer link is rejected","US-M1-01 Register",10,"Nguyen Thong",194313,Passed,"2026-12-04 13:23:55","1. Open the link (the OLDER one)
+2. Observe the verification page
+","1. 
+2. 
+","1. 
+2. 'Link không hợp lệ' message; button to resend verification email is shown; account stays unverified
+","1. Passed
+2. Passed
+","1. 
+2. Giao diện thông báo ""Mã xác minh không hợp lệ hoặc đã hết hạn""![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/00c16a84e74ca11a1699df17eeba3af685670fbc/image.png)",,,High,Critical,"To be automated",Functional,"US-M1-01-AC5,BR-06,tech-error-guessing,negative",false,
+99,"Verify sign-in succeeds from the sign-in page and lands on Home","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",80597,Passed,"2026-12-04 13:25:39","1. Sign in with correct username and password
+","1. {customer_a}
+","1. Signed in; header shows the customer name; current page is Home
+","1. Passed
+","1. Đăng nhập thành công với tài khoản đã được xác thực email và giao diện hiện thị trang thông tin",,,High,Critical,"To be automated",Functional,"US-M1-02-AC1,BR-07,tech-ep,positive",false,
+100,"Verify protected page redirects to sign-in and returns to that page after sign-in","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",214000,Failed,"2026-12-04 13:32:58","1. Open the 'My orders' URL directly
+2. Sign in with correct credentials
+","1. 
+2. {customer_a}
+","1. Redirected to the sign-in page
+2. Returned to 'My orders' page, not Home
+","1. Passed
+2. Failed
+","1. 
+2. Trở về trang home mà không phải trở về trang 'My orders'![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/6d1ca2438fdb35733a1f419239e610e202385c39/image.png)rang 'My orders'","Trở về trang 'home' thay vì trở về trang 'My order'",,High,Critical,"To be automated",Functional,"US-M1-02-AC1,US-M1-02-AC6,tech-uc,positive",false,
+101,"Verify sign-in with wrong password shows the generic error","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",172832,Passed,"2026-12-04 13:35:58","1. Sign in with correct username and wrong password
+","1. {customer_a} / WrongPass1
+","1. HTTP 401 INVALID_CREDENTIALS; inline 'Thông tin đăng nhập không chính xác'; stays on sign-in page
+","1. Passed
+","1. Giao diện thông báo ""Thông tin tài khoản không chính xác"" và HTTP code trả về là 401",,,High,Critical,"To be automated",Functional,"US-M1-02-AC2,BR-08,tech-ep,negative",false,
+102,"Verify sign-in with a non-existent username shows the same generic error","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",81994,Passed,"2026-12-04 13:37:21","1. Sign in
+","1. {unknown_username} / Abc123
+","1. Same response as wrong password: HTTP 401, same message text; nothing reveals that the username does not exist
+","1. Passed
+","1. Giao diện hiển thị thông báo ""Thông tin tài khoản không chính xác' và HTTP code trả về là 401",,,High,Critical,"To be automated",Security,"US-M1-02-AC2,BR-08,tech-error-guessing,negative",false,
+103,"Verify disabled account with correct password shows the locked dialog","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",214000,Failed,"2026-12-04 13:41:50","1. Sign in with correct credentials
+","1. {disabled_user}
+","1. HTTP 403 ACCOUNT_DISABLED; dialog 'Tài khoản bị khoá, liên hệ admin'; not signed in
+","1. Failed
+","1. ","Giao diện hiển thị sai thông tin cho người dùng dù backend trả message đúng",,High,Critical,"To be automated",Functional,"US-M1-02-AC3,tech-st,negative",false,
+104,"Verify disabled account with wrong password does not reveal it is locked","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",67000,Failed,"2026-12-04 13:45:45","1. Sign in with wrong password
+","1. {disabled_user} / WrongPass1
+","1. HTTP 401 INVALID_CREDENTIALS; inline 'Thông tin đăng nhập không chính xác'; no locked dialog
+","1. Failed
+","1. ","Trước đó tài khoản đã bị admin khóa và dù đã cố thử đăng nhập lại với trường việc nhập sai mật khẩu nhưng HTTP response lại hiển thị message ""Tài khoản bị khóa""nhập sai mật khẩu nhưng HTTP response lại hiển thị message ""Tài khoản bị khóa""",,High,Critical,"To be automated",Security,"US-M1-02-AC3b,tech-error-guessing,negative",false,
+108,"Verify sign-out returns to guest state and blocks protected pages","US-M1-02 Sign in and Sign out",11,"Nguyen Thong",209668,Passed,"2026-12-04 13:49:19","1. Click 'Đăng xuất'
+2. Open the 'My orders' URL directly
+","1. 
+2. 
+","1. Header shows guest state (sign-in link)
+2. Redirected to the sign-in page
+","1. Passed
+2. Passed
+","1. 
+2. Giao diện chuyển hướng với tài khoản chưa đăng nhập về trang đăng nhập",,,High,Critical,"To be automated",Functional,"US-M1-02-AC5,tech-st,positive",false,
+114,"Verify reset request for a registered email shows confirmation and sends the email","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",1066991,Passed,"2026-12-05 08:17:38","1. Enter the registered email and click 'Gửi'
+","1. {customer_a_email}
+","1. Confirmation message shown; a reset email arrives at {customer_a_email}
+","1. Passed
+","1. Giao diện hiển thị thông báo ""Kiểm tra email của bạn"" vào Gmail và đã nhận được email với link kèm token thông báo khôi phục",,,High,Critical,"To be automated",Functional,"US-M1-03-AC1,BR-11,tech-ep,positive",false,
+115,"Verify reset request for an unregistered email shows the same confirmation and sends nothing","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",131000,Passed,"2026-12-05 08:23:27","1. Enter the unregistered email and click 'Gửi'
+","1. {unknown_email}
+","1. HTTP 200; exactly the same message as F01; no email sent
+","1. Passed
+","1. Giao diện hiển thị thông báo ""Kiểm tra email của bạn"" nhưng kiểm tra Network trên devtools đôi khi hiện HTTP 200 đôi khi không hiển thị một response nào cả",,,High,Critical,"To be automated",Security,"US-M1-03-AC2,BR-12,tech-ep,negative",false,
+116,"Verify password reset with a valid link changes the password","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",1160000,Blocked,"2026-12-05 08:44:37","1. Open the reset link
+2. Enter new password and the same confirmation, click 'Lưu'
+3. Sign in with the new password
+4. Sign out, then sign in with the old password
+","1. 
+2. NewPass123 / NewPass123
+3. {customer_a} / NewPass123
+4. {customer_a} / old password
+","1. 
+2. Success; redirected to sign-in page
+3. Signed in
+4. Rejected with 'Thông tin đăng nhập không chính xác'
+","1. Passed
+2. Passed
+3. Failed
+4. Blocked
+","1. Giao diện hiển thị đúng theo yêu cầu
+2. Giao diện hiển thị đúng theo yêu cầu nhưng khi lấy link và dán vào trình duyệt (Chrome) thì phần Load: 644ms khá chậm
+3. Giao diện hiển thị trang đăng nhập, tiến hành đăng nhập với mật khẩu mới nhưng thất bại và giao diện hiển thị thông báo ""Thông tin tài khoản không chính xác""
+4. ","Vì bước ở trên không thể đăng nhập nên không thể làm được bước cuối này",,High,Critical,"To be automated",Functional,"US-M1-03-AC3,tech-uc,positive",false,
+116,"Verify password reset with a valid link changes the password","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",0,Retest,"2026-12-05 09:03:49","1. Open the reset link
+2. Enter new password and the same confirmation, click 'Lưu'
+3. Sign in with the new password
+4. Sign out, then sign in with the old password
+","1. 
+2. NewPass123 / NewPass123
+3. {customer_a} / NewPass123
+4. {customer_a} / old password
+","1. 
+2. Success; redirected to sign-in page
+3. Signed in
+4. Rejected with 'Thông tin đăng nhập không chính xác'
+",,,,,High,Critical,"To be automated",Functional,"US-M1-03-AC3,tech-uc,positive",false,
+116,"Verify password reset with a valid link changes the password","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",105614,Passed,"2026-12-05 09:05:36","1. Open the reset link
+2. Enter new password and the same confirmation, click 'Lưu'
+3. Sign in with the new password
+4. Sign out, then sign in with the old password
+","1. 
+2. NewPass123 / NewPass123
+3. {customer_a} / NewPass123
+4. {customer_a} / old password
+","1. 
+2. Success; redirected to sign-in page
+3. Signed in
+4. Rejected with 'Thông tin đăng nhập không chính xác'
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. Giao diện hiển thị thông báo ""Thông tin đăng nhập không chính xác""",,,High,Critical,"To be automated",Functional,"US-M1-03-AC3,tech-uc,positive",false,
+120,"Verify reset link that is already used is rejected","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",1208048,Passed,"2026-12-05 09:08:08","1. Open the link and try to save a new password
+","1. NewPass123 / NewPass123
+","1. 'Link không hợp lệ' message; button to request a new link; password not changed
+","1. Passed
+","1. Giao diện hiển thị sonner thông báo ""Mã đặt lại không hợp lệ hoặc đã hết hạn""",,,High,Critical,"To be automated",Security,"US-M1-03-AC4,BR-13,tech-st,negative",false,
+121,"Verify reset link that is replaced by a newer request is rejected","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",208758,Passed,"2026-12-05 09:11:39","1. Open the link and try to save a new password
+","1. NewPass123 / NewPass123
+","1. 'Link không hợp lệ' message; button to request a new link; password not changed
+","1. Passed
+","1. Giao diện hiển thị sonner thông báo ""Mã đặt lại không hợp lệ hoặc đã hết hạn""",,,High,Critical,"To be automated",Security,"US-M1-03-AC4,BR-13,tech-st,negative",false,
+123,"Verify a successful reset signs out other devices","US-M1-03 Forgot and Reset password",12,"Nguyen Thong",639000,Failed,"2026-12-05 09:23:54","1. In browser B, reset the password
+2. In browser A, open any page that needs sign-in
+","1. NewPass123 / NewPass123
+2. 
+","1. 
+2. Browser A is redirected to the sign-in page
+","1. Passed
+2. Failed
+","1. 
+2. ","Dù đã đăng nhập trước ở brower A rồi ở brower B tiến hành reset password mới nhưng khi quay lại brower A thì load vẫn bình thường mà không có yêu cầu đăng nhập lại từ giao diện lẫn hệ thống",,High,Critical,"To be automated",Security,"BR-15,tech-st,negative",false,
