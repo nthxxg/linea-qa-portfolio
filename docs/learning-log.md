@@ -49,3 +49,8 @@
 - Done: Run #1 M1 Auth P1 – 23/23 (14 Passed, 9 Failed); 6 bugs in Jira LQ-25..LQ-30, linked to Qase defects
 - Learned: Retest ≠ result; 1 bug = many failed cases; Jira bug vs Qase defect; labels for severity
 - Tomorrow: export M1 CSV + PR (LQ-20), start M5 Cart
+
+## D5 · 06/12/2026
+- Done: M1 exports + PR #10 merged, LQ-14 Done; M5 risk review (R1–R7); story LQ-31 "Add product to cart" (7 AC)
+- Learned: docs are only one test oracle; Scrum story template (As a / I want / so that + Given/When/Then); ask before writing AC
+- Tomorrow: stories US-M5-02 (change qty/remove), US-M5-03 (cart across sign-in); test cases for LQ-31
