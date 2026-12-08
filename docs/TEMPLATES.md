@@ -39,7 +39,7 @@
 | Actual Result · Status · Tester · Tested Date | Nằm trong **Test Run**, không nằm trong case | Một case chạy nhiều lần qua nhiều run |
 | Remark | **Description** | |
 
-**Xuất CSV:** Repository → chọn suite → **Export** → CSV → lưu thành `test-cases/<module>_qase-export.csv`. Mỗi lần xuất lại thì **ghi đè** file cũ; Git tự giữ lịch sử thay đổi.
+**Xuất CSV:** Repository → chọn suite → **Export** → CSV → lưu thành `test-cases/<module>_qase-export.csv`. Mỗi lần xuất lại thì **ghi đè** file cũ; Git tự giữ lịch sử thay đổi. Ngay sau khi xuất, chạy `python3 tools/normalize-qase-csv.py test-cases/<module>_qase-export.csv`: Qase ghi các dòng suite thiếu 2 cột cuối (`parameters,is_muted`), khiến GitHub không hiển thị được bảng. Script chỉ thêm `,,` vào cuối các dòng đó (bước cố định của quy trình export, không tính là sửa tay). File run export không cần chạy.
 
 ### 2.2 Bug trên Jira (thay cho sheet Bug report)
 

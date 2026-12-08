@@ -1,8 +1,8 @@
 v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
-,,,,,,,,,,,,,,,,,,,,9,,"M1 Auth",1
-,,,,,,,,,,,,,,,,,,,,10,9,"US-M1-01 Register",1
-,,,,,,,,,,,,,,,,,,,,11,9,"US-M1-02 Sign in and Sign out",1
-,,,,,,,,,,,,,,,,,,,,12,9,"US-M1-03 Forgot and Reset password",1
+,,,,,,,,,,,,,,,,,,,,9,,"M1 Auth",1,,
+,,,,,,,,,,,,,,,,,,,,10,9,"US-M1-01 Register",1,,
+,,,,,,,,,,,,,,,,,,,,11,9,"US-M1-02 Sign in and Sign out",1,,
+,,,,,,,,,,,,,,,,,,,,12,9,"US-M1-03 Forgot and Reset password",1,,
 63,"Verify registration succeeds with all required fields valid and phone empty","Ref: M1-R01. Source: docs/stories/M1-auth.md v1.2 + docs/clarifications/M1-auth.md. Walkthrough: docs/walkthroughs/W1-m1-test-design.md","Signed out. Sign-up page is open.","New account exists, not activated","US-M1-01-AC1,BR-01,tech-ep,positive",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Fill the sign-up form""
 2. ""Click '\u0110\u0103ng k\u00fd'""
 ","1. """"
