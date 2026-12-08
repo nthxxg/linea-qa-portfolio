@@ -54,3 +54,13 @@
 - Done: M1 exports + PR #10 merged, LQ-14 Done; M5 risk review (R1–R7); story LQ-31 "Add product to cart" (7 AC)
 - Learned: docs are only one test oracle; Scrum story template (As a / I want / so that + Given/When/Then); ask before writing AC
 - Tomorrow: stories US-M5-02 (change qty/remove), US-M5-03 (cart across sign-in); test cases for LQ-31
+
+## D6 · 07/12/2026
+- Done: PR #11 (D5 log); M5 stories LQ-31/33/34 + bug LQ-32; exploration + SQL found 3 cart sync issues; 24 P1+P2 cases in Qase (LINEA-125..148); Run #2 P1 executed 14/14
+- Learned: SQL to find the failing layer (UI vs DB); shift-left; test data sheet; reset data before a run; fix "src refspec" push error
+- Tomorrow: log bugs from failed cases, export Run #2 + PR, P2 if time allows
+
+## D7 · 08/12/2026
+- Done: Run #2 M5 P1 final (retest 126 Passed, 147 Failed); 4 cart bugs in Jira LQ-35..LQ-38 (LQ-38 from exploration); Qase defects linked to Jira, D-14/D-21 Invalid; Run #2 + repository exports
+- Learned: read results from the run export, not screenshots; Blocked vs Failed (a precondition broken by the bug under test is a Failed); one root cause = one bug for many failed cases; exploratory bugs have no Qase defect
+- Tomorrow: LQ-32 screenshot, LQ-31 AC6, clean test data, Run #3 M5 P2
