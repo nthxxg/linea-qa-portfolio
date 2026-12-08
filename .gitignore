@@ -16,3 +16,6 @@ newman/
 
 # Qase import files (Qase is the master; repo keeps only exports)
 qase-import/
+
+# Qase export files (repo keeps only exports)
+qase-export/

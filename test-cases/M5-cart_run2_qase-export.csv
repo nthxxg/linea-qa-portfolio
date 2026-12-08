@@ -1,0 +1,269 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+125,"Verify adding a product with material and size selected creates a new cart line","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",221673,Passed,"2026-12-07 11:51:30","1. Open the product page of {variant_low}
+2. Keep the pre-selected material and size, quantity 1
+3. Click 'Thêm vào giỏ hàng'
+4. Open the cart drawer
+","1. {variant_low}
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. Toast 'Đã thêm vào giỏ' shows '1x <product name>'; cart icon count = 1
+4. Drawer has 1 line with product name, material in Vietnamese, size (if any), unit price
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Giao diện hiển thị sản phẩm như mong đợi
+2. Giao diện xem chi tiết sản phẩm hiển thị sản phẩm như mong đợi
+3. Thêm sản phẩm vào giỏ hàng thành công, giao diện hiển thị như mong đợi
+4. Giao diện giỏ hàng hiển thị 1 sản phẩm như mong đợi",,,High,Critical,"To be automated",Functional,"LQ-31-AC1,tech-uc,positive",false,
+126,"Verify adding the same variant again increases the existing line quantity","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",189000,Failed,"2026-12-07 11:57:50","1. Open the product page of {variant_low}
+2. Click 'Thêm vào giỏ hàng' with quantity 1
+3. Open the cart drawer
+","1. {variant_low}
+2. 
+3. 
+","1. 
+2. Toast shows; cart icon count = 2
+3. Still 1 line; its quantity = 2; no second line
+","1. Passed
+2. Failed
+3. Untested
+","1. Giao diện hiển thị như mong đợi
+2. 
+3. ","Giao diện không hiển thị số lượng sản phẩm = 2 khi thêm sản phẩm cùng biến thể đã có ở giao diện giỏ hàng trước đó.",,High,Major,"To be automated",Functional,"LQ-31-AC2,tech-ep,positive",false,
+126,"Verify adding the same variant again increases the existing line quantity","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",0,Retest,"2026-12-08 08:41:11","1. Open the product page of {variant_low}
+2. Click 'Thêm vào giỏ hàng' with quantity 1
+3. Open the cart drawer
+","1. {variant_low}
+2. 
+3. 
+","1. 
+2. Toast shows; cart icon count = 2
+3. Still 1 line; its quantity = 2; no second line
+",,,,,High,Major,"To be automated",Functional,"LQ-31-AC2,tech-ep,positive",false,
+126,"Verify adding the same variant again increases the existing line quantity","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",157292,Passed,"2026-12-08 08:43:50","1. Open the product page of {variant_low}
+2. Click 'Thêm vào giỏ hàng' with quantity 1
+3. Open the cart drawer
+","1. {variant_low}
+2. 
+3. 
+","1. 
+2. Toast shows; cart icon count = 2
+3. Still 1 line; its quantity = 2; no second line
+","1. Passed
+2. Passed
+3. Passed
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi
+3. Giao diện hiển thị như mong đợi",,,High,Major,"To be automated",Functional,"LQ-31-AC2,tech-ep,positive",false,
+128,"Verify quantity can reach exactly the variant stock and '+' is then disabled","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",278588,Passed,"2026-12-07 12:02:53","1. Open the product page of {variant_low}
+2. Click 'Thêm vào giỏ hàng' with quantity 1
+3. Open the cart drawer
+","1. {variant_low} (stock 5)
+2. quantity 1 (4 → 5, boundary = stock)
+3. 
+","1. 
+2. Toast shows; item is added
+3. Line quantity = 5 (= stock); '+' button on the line is disabled
+","1. Passed
+2. Passed
+3. Passed
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi
+3. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-31-AC4,tech-bva,positive",false,
+129,"Verify adding once more at the stock limit adds nothing and shows a message","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",44000,Failed,"2026-12-07 12:06:27","1. Open the product page of {variant_low}
+2. Click 'Thêm vào giỏ hàng' with quantity 1
+3. Open the cart drawer
+","1. {variant_low} (stock 5)
+2. quantity 1 (5 → 6, boundary = stock + 1)
+3. 
+","1. 
+2. Nothing is added; a message explains the stock limit; NO success toast
+3. Line quantity stays 5; cart icon count unchanged
+","1. Passed
+2. Failed
+3. Untested
+","1. Giao diện hiển thị như mong đợi
+2. 
+3. ","Giao diện không hề hiển thị giải thích đã đạt stock limit như mong đợi mà hiển thị thêm sản phẩm vào giỏ hàng thành công mặc dù số lượng sản phẩm vẫn ở mức stock limit.",,High,Critical,Manual,Functional,"LQ-31-AC4,tech-bva,negative",false,
+130,"Verify adding a quantity that would push the line over stock is blocked","US-M5-01 Add to cart (LQ-31)",14,"Nguyen Thong",398000,Failed,"2026-12-07 12:14:28","1. Open the product page of {variant_low}
+2. Set quantity to 2 on the product page
+3. Click 'Thêm vào giỏ hàng'
+4. Open the cart drawer
+","1. {variant_low} (stock 5)
+2. 2 (4 + 2 = 6 > stock)
+3. 
+4. 
+","1. 
+2. 
+3. Line is not pushed over stock: either nothing is added with a message, or the quantity is capped at 5 with a message
+4. Line quantity is not above 5
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi
+3. 
+4. ","Dù cố thêm sản phẩm vượt stock nhưng giao diện vẫn hiển thị thêm thành công",,High,Critical,Manual,Functional,"LQ-31-AC4,tech-bva,tech-error-guessing,negative",false,
+134,"Verify '+' increases the line quantity by 1 and updates all totals","US-M5-02 Change quantity or remove (LQ-33)",15,"Nguyen Thong",105618,Passed,"2026-12-07 12:16:20","1. Click '+' on the line
+","1. 
+","1. Quantity = 2; line total = 2 x unit price; 'Tạm tính' and 'Tổng cộng' update; cart icon count = 2
+","1. Passed
+","1. Giao diện giỏ hàng, và xem chi tiết giỏ hàng hiển thị như mong đợi",,,High,Major,"To be automated",Functional,"LQ-33-AC1,tech-ep,positive",false,
+136,"Verify '+' becomes disabled when the line quantity reaches stock","US-M5-02 Change quantity or remove (LQ-33)",15,"Nguyen Thong",182700,Passed,"2026-12-07 12:20:08","1. Click '+' on the line
+2. Click '+' again
+","1. 4 → 5 (= stock)
+2. 5 → 6 (stock + 1)
+","1. Quantity = 5; '+' is disabled
+2. Nothing happens; quantity stays 5
+","1. Passed
+2. Passed
+","1. Giao diện giỏ hàng hiển thị như mong đợi
+2. Giao diện giỏ hàng hiển thị như mong đợi. <br/>Lưu ý: nếu bạn vẫn đang ở giao diện sản phẩm thì vẫn có thể dùng nút ""+"" để thêm vào giỏ hàng dù số lượng trong giỏ hàng lúc này = 5 vẫn không thể tăng lên 6 (nên có toast sonner hiển thị chạm stock limit)",,,High,Critical,Manual,Functional,"LQ-33-AC3,tech-bva,negative",false,
+137,"Verify 'Xóa' removes the line immediately and updates totals","US-M5-02 Change quantity or remove (LQ-33)",15,"Nguyen Thong",123309,Passed,"2026-12-07 12:22:12","1. Click 'Xóa' on the {variant_low} line
+2. Open the cart drawer
+","1. 
+2. 
+","1. The line disappears with no confirmation; 'Tạm tính', 'Tổng cộng' and cart icon count only include {product_multi}
+2. Drawer shows only {product_multi}
+","1. Passed
+2. Passed
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi",,,High,Major,Manual,Functional,"LQ-33-AC4,tech-ep,positive",false,
+141,"Verify guest cart items are added to an empty account cart on sign-in","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",316555,Passed,"2026-12-07 12:27:30","1. As guest, add {variant_low} quantity 2
+2. Sign in as {customer_b}
+3. Open the cart page
+4. Run the cart SQL in DBeaver
+","1. 
+2. {customer_b}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. 1 line {variant_low} quantity 2
+4. 1 row for {customer_b}: {variant_low} quantity 2 (added once)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi
+3. Giao diện hiển thị như mong đợi
+4. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-34-AC1,tech-uc,positive",false,
+143,"Verify same-variant merge is capped at stock with a message","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",493000,Failed,"2026-12-07 12:37:54","1. As guest, add {variant_low} quantity 3
+2. Sign in as {customer_b}
+3. Open the cart page and run the cart SQL
+","1. 
+2. {customer_b}
+3. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. A message says the quantity was limited by stock
+3. UI and DB both show quantity 5 (not 6)
+","1. Passed
+2. Failed
+3. Untested
+","1. Giao diện hiển thị như mong đợi
+2. 
+3. ","Giao diện không hề hiển thị thông báo stock limit như mong đợi (có vẻ như việc lưu cart ở localStoge không thể đồng bộ được khi đăng nhập mà trước đó tài khoản có)",,High,Critical,Manual,Functional,"LQ-34-AC2,tech-bva,negative",false,
+144,"Verify the signed-in cart is the same in another browser","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",270000,Failed,"2026-12-07 12:44:45","1. In Safari, sign in as {customer_b}
+2. Open the cart page
+","1. {customer_b}
+2. 
+","1. 
+2. Cart shows {variant_low} quantity 2, same as Chrome and DB
+","1. Passed
+2. Failed
+","1. Đăng nhập thành công tài khoản trên Safari
+2. ","Việc đăng nhập ở 2 trình duyệt không hề được đồng bộ giỏ hàng",,High,Critical,Manual,Functional,"LQ-34-AC3,tech-uc,positive",false,
+145,"Verify signing out and in again does not change any quantity","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",151000,Failed,"2026-12-07 12:51:08","1. Sign out
+2. Sign in again as {customer_b}
+3. Open the cart page and run the cart SQL
+4. Repeat steps 1–3 once more
+","1. 
+2. {customer_b}
+3. SQL: cart_items of the account (query from Mentor)
+4. 
+","1. 
+2. 
+3. UI and DB both show quantity 2
+4. UI and DB still show quantity 2
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+","1. Giao diện hiển thị như mong đợi
+2. Giao diện hiển thị như mong đợi
+3. 
+4. ","Mặc dù trong database\_test vẫn hiển thị số lượng sản phẩm nằm trong giỏ nhưng khi đăng nhập (bằng tab ẩn danh ở trình duyệt Chrome - trước đó đăng nhập bằng tab thường với tài khoản qa\_05 đã lưu số lượng giỏ hàng ở cả localStoge và database\_test) thì vẫn không thể đồng bộ số lượng sản phẩm ở giỏ hàng.",,High,Critical,"To be automated",Functional,"LQ-34-AC4,tech-st,negative",false,
+146,"Verify the cart on this browser is empty after sign-out and items stay on the account","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",111000,Failed,"2026-12-07 12:56:02","1. Click 'Đăng Xuất'
+2. Open the cart page
+3. Run the cart SQL
+","1. 
+2. 
+3. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. Cart icon has no count; 'Giỏ hàng của bạn đang trống' is shown
+3. {customer_b} still has {variant_low} quantity 2 in the DB
+","1. Passed
+2. Failed
+3. Untested
+","1. Giao diện hiển thị như mong đợi
+2. 
+3. ","Trước đó tui đăng nhập bằng tab thường (không phải tab ẩn danh nên chắc có lưu localStorge tui không biết kiểm tra bằng devtool) và khi tiến hành đăng xuất thành công --> kiểm tra lại thì số lượng sản phẩm ở giỏ hàng vẫn là 2",,High,Critical,Manual,Functional,"LQ-34-AC5,tech-st,positive",false,
+147,"Verify a second user on the same browser does not get the previous user's items","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",381000,Blocked,"2026-12-07 13:04:59","1. Sign out {customer_b}
+2. Sign in as {customer_a}
+3. Open the cart page
+4. Run the cart SQL for {customer_a}
+","1. 
+2. {customer_a}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. {customer_a} cart is empty
+4. No cart_items rows for {customer_a}
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ","Không thể thực hiện được test case này vì cùng một tab ẩn danh nếu đã đăng nhập và thêm 2 sản phẩm vào giỏ thì nó sẽ lưu vào db\_test và dù có đăng xuất thì giỏ hảng vẫn còn 2 sản phẩm ở đó trừ khi tắt tab. Nên cần bàn lại về test case này vì pre-conditions đã có vấn đề rồi",,High,Critical,Manual,Security,"LQ-34-AC6,tech-error-guessing,negative",false,
+147,"Verify a second user on the same browser does not get the previous user's items","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",0,Retest,"2026-12-08 08:44:49","1. Sign out {customer_b}
+2. Sign in as {customer_a}
+3. Open the cart page
+4. Run the cart SQL for {customer_a}
+","1. 
+2. {customer_a}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. {customer_a} cart is empty
+4. No cart_items rows for {customer_a}
+",,,,,High,Critical,Manual,Security,"LQ-34-AC6,tech-error-guessing,negative",false,
+147,"Verify a second user on the same browser does not get the previous user's items","US-M5-03 Cart across sign-in and sign-out (LQ-34)",16,"Nguyen Thong",268000,Failed,"2026-12-08 09:04:51","1. Sign out {customer_b}
+2. Sign in as {customer_a}
+3. Open the cart page
+4. Run the cart SQL for {customer_a}
+","1. 
+2. {customer_a}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. {customer_a} cart is empty
+4. No cart_items rows for {customer_a}
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+","1. Giao diện hiển thị đăng xuất {customer\_b} thành công.
+2. Giao diện hiển thị đăng nhập {customer\_a} thành công.
+3. 
+4. ","Dù trước đã đã đăng xuất tài khoản {customer\_a} nhưng giỏ hàng vẫn không hề tự clear và vẫn giữ 2 sản phẩm ở cart, db\_test vẫn giữ số lượng của cart. Sau đó đăng nhập {customer\_b} giỏ hàng lại tự động thêm 2 sản phẩm vào db. Nhưng nếu tại giao diện giỏ hàng mà tiến  hành xóa sản phẩm thì db\_test lại hiển thị xóa hết các sản phẩm.",,High,Critical,Manual,Security,"LQ-34-AC6,tech-error-guessing,negative",false,
