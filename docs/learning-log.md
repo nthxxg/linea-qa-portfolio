@@ -61,6 +61,12 @@
 - Tomorrow: log bugs from failed cases, export Run #2 + PR, P2 if time allows
 
 ## D7 · 08/12/2026
-- Done: Run #2 M5 P1 final (retest 126 Passed, 147 Failed); 4 cart bugs in Jira LQ-35..LQ-38 (LQ-38 from exploration); Qase defects linked to Jira, D-14/D-21 Invalid; Run #2 + repository exports
-- Learned: read results from the run export, not screenshots; Blocked vs Failed (a precondition broken by the bug under test is a Failed); one root cause = one bug for many failed cases; exploratory bugs have no Qase defect
-- Tomorrow: LQ-32 screenshot, LQ-31 AC6, clean test data, Run #3 M5 P2
+- Done: M5 Run #2 P1 final (retest 126 passed, 147 failed); 4 cart bugs LQ-35..LQ-38 linked to Qase defects; PR #12 (Run #2 + repository export); regression case LINEA-149
+- Learned: read results from the run export; Blocked vs Failed; one root cause = one bug; regression case for exploratory bugs
+- Decision: Sprint 1 ends 10/12; M6/M8/M9 (LQ-17/18/19) moved to Sprint 2
+- Tomorrow: Run #3 M5 P2, close LQ-16
+
+## D8 · 09/12/2026
+- Done: Jira Sprint 1 cleaned (end 10/12 11:59 PM, new goal, LQ-17/18/19 to Sprint 2); M5 Run #3 P2: 11 cases, 9 passed, 2 failed (LINEA-142 -> LQ-37, LINEA-149 -> LQ-38), no new bugs; repository export now 25 cases
+- Learned: a regression case catches its bug again (LINEA-149 -> LQ-38); one root cause = link the existing bug, not a new one; gray-box: UI and DB quantities can differ
+- Tomorrow: LQ-20 Web GUI checklist, LQ-21 Sprint Review + Test Summary Report
