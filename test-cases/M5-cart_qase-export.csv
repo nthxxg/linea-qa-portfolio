@@ -237,3 +237,13 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""{customer_b}""
 3. """"
 ",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
+149,"Verify cart quantity does not grow after several sign-out and sign-in cycles",,"{customer\_a} cart is empty in the UI and in the DB",,"LQ-34-AC4,LQ-38,tech-st,negative,regression",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Sign in as {customer_a} and add {variant_low} quantity 1""
+2. ""Sign out, then sign in as {customer_a} again. Repeat 3 times""
+3. ""Open the cart page and run the cart SQL""
+","1. ""Cart quantity = 1""
+2. ""Cart quantity is still 1""
+3. ""UI and DB both show quantity 1""
+","1. ""{customer_a}, {variant_low}""
+2. ""3 cycles""
+3. ""SQL: cart_items of the account (query from Mentor)""
+",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
