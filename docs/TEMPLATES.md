@@ -68,7 +68,7 @@ Số liệu lấy từ Qase run và Jira, tính theo quy tắc:
 - 💡 **Bài học:** template cũng là một *work product*, nên phải review (static testing) trước khi dùng.
 
 ### 2.5 GUI checklist — `gui-checklist.csv`
-Một dòng = 1 checkpoint, 3 cột trang: **01 Home · 02 Category · 03 Product detail**. Điền `Yes`, `No` hoặc `N/A`. Mỗi `No` phải có bug trên Jira hoặc lý do ở Remarks. Checkpoint lỗi thời ghi `N/A` kèm lý do, **không xoá**.
+Một dòng = 1 checkpoint (tiếng Anh), 4 cột: **01 Home · 02 Category · 03 Product detail · 04 Sign-in + Register forms (M1)** (cột 04 chỉ điền dòng form, còn lại N/A; theo Test Plan §5.2.4). Câu hỏi dạng "… allowed?" thì `No` là mô tả sự thật, ghi "Observed fact" ở Remarks. Điền `Yes`, `No` hoặc `N/A`. Mỗi `No` phải có bug trên Jira hoặc lý do ở Remarks. Checkpoint lỗi thời ghi `N/A` kèm lý do, **không xoá**.
 
 ## 3. Lịch cập nhật
 
