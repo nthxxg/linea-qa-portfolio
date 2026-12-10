@@ -70,3 +70,8 @@
 - Done: Jira Sprint 1 cleaned (end 10/12 11:59 PM, new goal, LQ-17/18/19 to Sprint 2); M5 Run #3 P2: 11 cases, 9 passed, 2 failed (LINEA-142 -> LQ-37, LINEA-149 -> LQ-38), no new bugs; repository export now 25 cases
 - Learned: a regression case catches its bug again (LINEA-149 -> LQ-38); one root cause = link the existing bug, not a new one; gray-box: UI and DB quantities can differ
 - Tomorrow: LQ-20 Web GUI checklist, LQ-21 Sprint Review + Test Summary Report
+
+## D9 · 10/12/2026
+- Done: Web GUI checklist (Home, Category, Product detail + M1 forms) in English; 3 GUI bugs LQ-39 (form required marks and rules), LQ-40 (no autofocus), LQ-41 (footer email not a mailto link), all sev-minor
+- Learned: DevTools CSS overview / Computed / Rendered Fonts to check fonts; "allowed?" checklist questions are facts, not defects; every "No" needs a bug or a reason (traceability)
+- Tomorrow: Sprint Review 1 + Test Summary Report (LQ-21)
