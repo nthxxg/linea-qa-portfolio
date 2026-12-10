@@ -74,4 +74,5 @@
 ## D9 · 10/12/2026
 - Done: Web GUI checklist (Home, Category, Product detail + M1 forms) in English; 3 GUI bugs LQ-39 (form required marks and rules), LQ-40 (no autofocus), LQ-41 (footer email not a mailto link), all sev-minor
 - Learned: DevTools CSS overview / Computed / Rendered Fonts to check fonts; "allowed?" checklist questions are facts, not defects; every "No" needs a bug or a reason (traceability)
-- Tomorrow: Sprint Review 1 + Test Summary Report (LQ-21)
+- Done (evening): Sprint Review 1 (LQ-21): S1 test summary + defect severity, S1-summary.md, Jira bug export, Test Plan v1.2; tag v0.1.0
+- Tomorrow: Sprint 2 planning (M6 Checkout first, API tests for M1/M5)

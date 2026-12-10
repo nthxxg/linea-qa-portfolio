@@ -50,7 +50,7 @@ Template gốc chỉ có Title, Description và Severity High/Low. Một bug tr�
 | Title `[Module] <hành vi sai> when <điều kiện>` | **Summary** |
 | Environment + Build (app commit hash) | **Environment**, hoặc dòng đầu của Description |
 | Pre-condition · Steps to Reproduce · Expected · Actual | **Description**, dùng 4 tiêu đề cố định |
-| Severity S1–S4 | **Label** `sev-s1` … `sev-s4` |
+| Severity S1–S4 | **Label** `sev-critical` (S1) · `sev-major` (S2) · `sev-minor` (S3) · `sev-cosmetic` (S4) |
 | Priority P1–P4 | **Priority**: Highest = P1 · High = P2 · Medium = P3 · Low = P4 |
 | Evidence | **Attachment** (ảnh/video). Không đưa ảnh có secret |
 | Linked TC | Link Qase case ID trong Description |
