@@ -1,0 +1,15 @@
+Key,Issue Type,Parent,Summary,Status,Assignee,Sprint,Start date,Inferred start date,Due date,Inferred due date
+LQ-25,Bug,LQ-5,[Auth][BE] Sign-in with unverified account returns 403 instead of 401 EMAIL_NOT_VERIFIED,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-26,Bug,LQ-5,"[Auth][FE] Disabled account sees ""wrong credentials"" message instead of locked-account dialog",To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-27,Bug,LQ-5,[Auth][BE][Security] Wrong password on a disabled account reveals the account is locked,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-28,Bug,LQ-5,[Auth][BE] Duplicate username/email returns HTTP 400 instead of 409,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-29,Bug,LQ-5,"[Auth][FE] After sign-in from a protected page, user lands on Home instead of the original page",To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-30,Bug,LQ-5,[Auth][BE][Security] Password reset does not sign out other sessions,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-32,Bug,LQ-5,"[Cart][FE] Cart shows material in English (""White Gold"") instead of Vietnamese (""Vàng trắng"")",To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-35,Bug,LQ-5,"[Cart][FE][Security] Cart is not cleared on sign-out, so the next user on the same browser gets it saved to their account",To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-36,Bug,LQ-5,[Cart][FE] Adding more than the stock shows a success message and the quantity is capped silently,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-37,Bug,LQ-5,[Cart][FE] Signed-in cart is not loaded from the account on another browser or tab,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-38,Bug,LQ-5,[Cart][BE][FE] Cart quantity grows on every sign-in and goes above stock,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-39,Bug,LQ-5,[Auth][FE] Sign-in and sign-up forms do not mark required fields or show input rules before submit,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-40,Bug,LQ-5,[Auth][FE] First field is not focused when the sign-in or sign-up form opens,To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
+LQ-41,Bug,LQ-5,"[Footer][FE] Footer email is plain text, not a clickable mailto link",To Do,,Sprint 1 – Manual Foundation,,02/Dec/26 2:07 PM,,10/Dec/26 11:59 PM
