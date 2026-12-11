@@ -72,7 +72,12 @@
 - Tomorrow: LQ-20 Web GUI checklist, LQ-21 Sprint Review + Test Summary Report
 
 ## D9 · 10/12/2026
-- Done: Web GUI checklist (Home, Category, Product detail + M1 forms) in English; 3 GUI bugs LQ-39 (form required marks and rules), LQ-40 (no autofocus), LQ-41 (footer email not a mailto link), all sev-minor
-- Learned: DevTools CSS overview / Computed / Rendered Fonts to check fonts; "allowed?" checklist questions are facts, not defects; every "No" needs a bug or a reason (traceability)
-- Done (evening): Sprint Review 1 (LQ-21): S1 test summary + defect severity, S1-summary.md, Jira bug export, Test Plan v1.2; tag v0.1.0
-- Tomorrow: Sprint 2 planning (M6 Checkout first, API tests for M1/M5)
+- Done: Web GUI checklist (EN) + bugs LQ-39..41; Sprint Review 1: S1 test summary (48/87 run, 55%; 30 passed, 18 failed), defect severity (2 critical, 6 major, 6 minor), Test Plan v1.2 aligned with reality, Jira bug export (PR #15, #16); tag v0.1.0; Sprint 1 completed in Jira
+- Learned: DevTools fonts check; "allowed?" checklist items are facts; squash merge vs git branch -d; local vs remote branches; open bugs go to Backlog, not the next sprint
+- Blockers: none
+- Tomorrow: Sprint 2 planning, start M6 Checkout (LQ-17)
+
+## D10 · 11/12/2026
+- Done: Sprint 2 Planning – scope (M6, M8, API in Postman, traceability; M9 moved to Sprint 3), 23 story points, sprint goal; planning record docs/reports/S2-planning.md
+- Learned: carry-over needs re-planning, not stacking; story points to measure velocity; sprint goal over ticket list
+- Tomorrow: M6 Checkout step 0 (risk table + 45' exploratory charter)

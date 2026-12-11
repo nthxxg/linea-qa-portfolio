@@ -29,6 +29,7 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
 7. Never run tests (especially automation/perf/security) against Neon. Use local Postgres DB `linea_test` (`cp .env.test.local .env` in the app's `backend/`); reset with `npx prisma migrate reset` + seed. Test accounts are `qa_*` with one Gmail + `+alias`; mask real emails before every commit.
 8. End of session: tick `[x]`, remind the intern to update the learning log and send the daily report (§12.1).
 9. **End of sprint (rule set 10/12):** the Sprint Review PR must update `docs/01-test-plan.md` section by section to match what really happened (checklist in Test Plan §13.4), rebuild the `.docx`, and include `docs/reports/S<n>_*` + `bug-reports/jira-export_S<n>.csv`. Updating only the dates is not enough.
+10. **Sprint record (rule set 11/12):** every sprint has `docs/reports/S<n>-planning.md`: inputs, gaps, discussions and decisions (who decided), goal, backlog with points, day plan, risks; decisions made during the sprint are added to it, and its Sprint Review section is filled at the end and linked from the Test Plan.
 
 ## File formats (rule, set 02/12/2026)
 
