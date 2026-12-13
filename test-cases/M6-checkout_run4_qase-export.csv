@@ -1,0 +1,196 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+150,Verify a signed-in customer can place a COD order and sees the order code,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,282669,Passed,2026-12-12 13:01:19,"1. Open the cart and click 'Tiến hành thanh toán'
+2. Fill in all fields with {valid_form} (phone {valid_phone})
+3. Choose 'Thanh toán khi nhận hàng (COD)'
+4. Click 'Hoàn tất đơn hàng'
+5. Open the inbox of {customer_a}
+","1. 
+2. {valid_form}
+3. 
+4. 
+5. 
+","1. 
+2. 
+3. 
+4. Confirmation page shows an order code ORD-yyyymmdd-nnn
+5. Email 'Xác nhận đơn hàng #<order code>' arrives
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. As expected
+2. As expected
+3. As expected
+4. As expected
+5. As expected",,,High,Critical,Manual,Functional,"LQ-45-AC1,tech-uc,positive",false,
+151,Verify the new order appears in 'Đơn hàng của tôi' with a pending status,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,48936,Passed,2026-12-12 13:02:09,"1. Open the account menu and click 'Đơn hàng của tôi'
+2. Open the order from M6-01
+","1. 
+2. 
+","1. The order from M6-01 is at the top of the list with a pending status
+2. Items, quantity, address and total match what was ordered
+","1. Passed
+2. Passed
+","1. As expected
+2. As expected",,,High,Major,Manual,Functional,"LQ-45-AC1,tech-uc,positive",false,
+152,Verify a guest is asked to sign in or continue as a guest,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,303832,Passed,2026-12-12 13:07:14,"1. Open the cart and click 'Tiến hành thanh toán'
+2. Fill in all fields with {valid_form} (phone {valid_phone}) and email {guest_email}
+3. Click 'Hoàn tất đơn hàng'
+","1. 
+2. 
+3. 
+","1. 
+2. 
+3. A dialog offers to sign in or continue as a guest; no order is created yet
+","1. Passed
+2. Passed
+3. Passed
+","1. As expected
+2. As expected
+3. As expected",,,High,Major,Manual,Functional,"LQ-45-AC2,tech-uc,positive",false,
+153,Verify a guest can place a COD order and gets the email,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,101916,Passed,2026-12-12 13:08:57,"1. Choose to continue as a guest
+2. Open the inbox of {guest_email}
+3. Run SQL-1 in DBeaver (linea_test)
+","1. {guest_email}
+2. 
+3. 
+","1. Confirmation page shows an order code
+2. Email 'Xác nhận đơn hàng #<order code>' arrives
+3. Newest order: member = false, guestEmail = {guest_email}
+","1. Passed
+2. Passed
+3. Passed
+","1. As expected
+2. As expected
+3. As expected",,,High,Critical,Manual,Functional,"LQ-45-AC2,tech-uc,positive",false,
+154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,227706,Passed,2026-12-12 13:12:47,"1. Open checkout and write down 'Tạm tính', 'Vận chuyển', 'Tổng cộng' and the amount on the button
+2. Fill in all fields with {valid_form} (phone {valid_phone}), choose COD, click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver
+","1. 
+2. 
+3. 
+","1. Vận chuyển = 30,000; Tổng cộng = Tạm tính + 30,000; button shows the same total
+2. 
+3. subtotal, shippingFee, totalAmount of the new order = the amounts written down; discountAmount = 0
+","1. Passed
+2. Passed
+3. Passed
+","1. As expected
+2. As expected
+3. As expected",,,High,Critical,Manual,Functional,"LQ-45-AC3,tech-data,positive",false,
+155,Verify the cart is emptied and stock goes down by the ordered quantity,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,378178,Passed,2026-12-12 13:19:06,"1. Place a COD order with {valid_form}
+2. Open the cart
+3. Run SQL-2 again
+","1. 
+2. 
+3. 
+","1. 
+2. Cart is empty; cart icon has no count
+3. Stock of {variant_a} = value before − 2; cart_items of {customer_a} has no row for it
+","1. Passed
+2. Passed
+3. Passed
+","1. As expected
+2. As expected
+3. As expected",,,High,Critical,Manual,Functional,"LQ-45-AC4,tech-data,positive",false,
+156,Verify a required field with only spaces blocks the order with a Vietnamese message,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,188000,Failed,2026-12-12 13:25:06,"1. Open checkout and fill in {valid_form}
+2. Replace 'Họ' with 3 spaces
+3. Click 'Hoàn tất đơn hàng'
+4. Restore 'Họ', replace 'Địa chỉ' with 3 spaces and click again
+5. Run SQL-1
+","1. 
+2. '   '
+3. 
+4. 
+5. 
+","1. 
+2. 
+3. Order is not placed; a Vietnamese message says 'Họ' is required
+4. Order is not placed; a Vietnamese message says 'Địa chỉ' is required
+5. No new order
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+5. Untested
+","1. As expected
+2. As expected
+3. 
+4. 
+5. ","Order placed (""Đặt hàng thành công"") with ""Họ"" = 3 spaces; no validation message. Steps 4-5 not run. ORD-20261212-015 saved name ""Tran"". Known bug LQ-47.",,High,Major,Manual,Functional,"LQ-45-AC5,tech-ep,negative",false,
+157,Verify leading and trailing spaces are removed before saving,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,214000,Failed,2026-12-12 13:30:45,"1. Open checkout and fill in {valid_form}, but type '  Lan  ' in 'Họ' and '  0912345678  ' in 'Số điện thoại'
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1
+","1. 
+2. 
+3. 
+","1. 
+2. Order is placed
+3. recipientName starts with 'Lan' (no leading space); recipientPhone = '0912345678'
+","1. Passed
+2. Passed
+3. Failed
+","1. As expected
+2. As expected
+3. ","Spaces are not trimmed before saving: ORD-20261212-016 saved phone ""  0912345678  "" and name ""Lan    Tran"". Bug LQ-48.",,High,Minor,Manual,Functional,"LQ-45-AC5,tech-ep,positive",false,
+158,Verify a phone number of 10 digits starting with 0 is accepted (boundary),US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,42712,Passed,2026-12-12 13:31:44,"1. Open checkout and fill in {valid_form} with phone 0912345678 (10 digits)
+2. Choose COD and click 'Hoàn tất đơn hàng'
+","1. 0912345678
+2. 
+","1. 
+2. Order is placed; no phone error
+","1. Passed
+2. Passed
+","1. As expected
+2. As expected",,,High,Major,Manual,Functional,"LQ-45-AC6,tech-bva,positive",false,
+159,"Verify invalid phone numbers are rejected (9 digits, 11 digits, letters, not starting with 0)",US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,1394000,Failed,2026-12-12 13:55:56,"1. Open checkout and fill in {valid_form}
+2. Enter phone 091234567 (9 digits) and click 'Hoàn tất đơn hàng'
+3. Enter 09123456789 (11 digits) and click again
+4. Enter 'abc' and click again
+5. Enter 1912345678 (10 digits, not starting with 0) and click again
+6. Run SQL-1
+","1. 
+2. 091234567
+3. 09123456789
+4. abc
+5. 1912345678
+6. 
+","1. 
+2. Not placed; message: phone must have 10 digits and start with 0
+3. Same message
+4. Same message
+5. Same message
+6. No new order
+","1. Passed
+2. Failed
+3. Failed
+4. Failed
+5. Failed
+6. Passed
+","1. As expected
+2. Order placed (""Đặt hàng thành công"") with a 9-digit phone.
+3. Order placed (""Đặt hàng thành công"") with an 11-digit phone (no matching order found in DB; to recheck).
+4. Order placed (""Đặt hàng thành công"") with letters ""abc"" as phone.
+5. Order placed (""Đặt hàng thành công"") with phone 1912345678 (does not start with 0).
+6. As expected","Failed; screenshots attached to each step. Known bug LQ-46. Note: step 6 was marked Passed by mistake; orders ORD-20261212-018 (091234567), -019 (abc), -020 (1912345678) were created, so step 6 is actually Failed.",,High,Major,Manual,Functional,"LQ-45-AC6,tech-bva,tech-ep,negative",false,
+160,Verify the order is blocked when stock drops below the cart quantity before placing,US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,379165,Passed,2026-12-12 14:02:33,"1. Open checkout as {customer_a} and fill in {valid_form}
+2. As admin, set the stock of {variant_b} to 1
+3. As {customer_a}, choose COD and click 'Hoàn tất đơn hàng'
+4. Run SQL-1 and SQL-2
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 
+3. Order is not placed; a Vietnamese message names the product that does not have enough stock
+4. No new order; stock of {variant_b} is still 1
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. As expected
+2. As expected
+3. As expected
+4. As expected",,,High,Critical,Manual,Functional,"LQ-45-AC7,tech-uc,negative",false,

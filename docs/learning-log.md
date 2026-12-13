@@ -81,3 +81,12 @@
 - Done: Sprint 2 Planning – scope (M6, M8, API in Postman, traceability; M9 moved to Sprint 3), 23 story points, sprint goal; planning record docs/reports/S2-planning.md
 - Learned: carry-over needs re-planning, not stacking; story points to measure velocity; sprint goal over ticket list
 - Tomorrow: M6 Checkout step 0 (risk table + 45' exploratory charter)
+
+## D11 · 12/12/2026
+- Done: M6 step 0 risk table (code review), 45' exploratory charter, story LQ-45 (7 AC), bugs LQ-46/LQ-47, 11 P1 cases LINEA-150..160, Run #4 M6 P1: 8 passed / 3 failed
+- Learned: exploratory testing finds what code reading cannot (UI message "Validation failed"); trim-then-check rule; BVA 9/10/11 digits; keep test data, compare before/after with SQL
+- Tomorrow: classify 157, PR test/LQ-17-m6-run4, start M8 voucher decision table
+## D12 · 13/12/2026
+- Done: classified case 157 (no trim, LQ-48); exploratory session #2 (E1–E4): bugs LQ-49 (sale price cannot be removed), LQ-50 (deleting a variant orphans cart rows and unlinks orders), LQ-51 ("Tạm tính" shows total), LQ-52 (out-of-stock size looks available); LQ-47 widened to every required field (sev-major); 5 regression cases LINEA-161..165; full Qase repository export (103 cases); Day plan v2 (5 h/day)
+- Learned: data testing – ask "where did this row come from?" (cuid ids hold a timestamp); a workaround (delete + re-create variant) can hide a second bug; bugs have no parent epic, label = module where the bug lives; Qase CSV steps must be JSON strings
+- Tomorrow: M8 Voucher – risk table, questions, story, decision table, P1 cases

@@ -30,6 +30,14 @@
 | D5 | 11/12 | API test tool | Postman (Newman CLI) vs Bruno (collection already in app repo) | **Postman** | Thong |
 | D6 | 11/12 | Jira language | Mixed Vietnamese/English titles | **All Jira text in English** (titles, descriptions, comments) | Thong |
 | D7 | 11/12 | Parent of new tasks | None vs epic | Epic **LQ-10 "Sprint 2 – API & Data"** | Thong |
+| D8 | 12/12 | M6 payment scope | COD + VNPay vs COD only | **COD only** in Sprint 2 (VNPay needs a sandbox gateway) | PO, Thong agreed |
+| D9 | 12/12 | Checkout field rules (LQ-45 AC5/AC6) | No rule (app: non-empty only) vs explicit rule | Trim leading/trailing spaces, then spaces-only = empty; phone = 10 digits starting with 0 | PO; trim wording raised by Thong |
+| D10 | 12/12 | Clean `orders` before Run #4? | Delete exploratory orders vs keep | **Keep** (cases use newest order + before/after stock; orders link to payments/stock history; ORD-20261212-005 is evidence for LQ-46) | PO, rule from 04/12 |
+| D11 | 12/12 | Run #4 timing | 13/12 (plan) vs 12/12 | Ran on 12/12 evening, one day ahead of the day plan | Thong |
+| D12 | 13/12 | "Mua ngay" and the cart | Clear same product from cart vs keep cart | **Keep the cart unchanged**: buy-now is a separate purchase; the cart is the customer's saved list | PO |
+| D13 | 13/12 | LQ-47 scope | Names only (sev-minor) vs every required field with only spaces | **Every required field** (names, phone, address), sev-major, relates to LQ-48 | Thong agreed to PO proposal |
+| D14 | 13/12 | Parent and label of bugs | Epic LQ-10 + session label vs no parent + module label | **No parent** for bugs (epics group sprint work; bugs live in Backlog); label = module where the bug lives; add "Found in: <session>" to the Description | Thong |
+| D15 | 13/12 | Day plan after M6 finished early | Keep plan vs re-plan | Day plan v2 below (§6.1) | PO, Thong to confirm |
 
 ## 4. Sprint goal
 Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of Sprint 1 bugs with API tests, and close the traceability gap for M1 and M5.
@@ -55,6 +63,21 @@ Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of 
 7. Thu 17/12 — Sprint Review 2, Test Plan update (§13.4), tag `v0.2.0`
 
 If late, cut in this order: IDOR → API M6 → M8.
+
+### 6.1 Day plan v2 (13/12, after M6 exploratory session #2)
+Progress on 13/12 evening: LQ-17 M6 ≈ 90% (left: regression cases, exports, PR); 0/15 points of LQ-18, LQ-42, LQ-43, LQ-44 started. Bugs in S2 so far: LQ-46..LQ-52 (7).
+
+Capacity (Thong, 13/12): **5 h per day Mon–Thu** = 20 h ≈ 8 points left at 2–3 h per point, against 15 points planned → work is re-cut below and AI drafts more of the documents.
+
+| Day | Jira | Work (Test Plan step, §8) | Output | Est. |
+|---|---|---|---|---|
+| Sun 13/12 (evening) | LQ-17 | Close M6 cycle (§6.2.2): 5 regression cases LINEA-161..165 (done); repository export (done, 103 cases); learning log D12; PR | PR `test/LQ-17-m6-run4`, LQ-17 + LQ-45 Done | 1 h |
+| Mon 14/12 | LQ-18 | M8 Voucher: risk table (AI, from code) → ≤ 5 A/B questions → story → decision table → P1 cases → import to Qase; export all of Qase again at the end of the day (trial ends ~15/12) | Story, Qase suite M8 | 5 h |
+| Tue 15/12 | LQ-18, LQ-42 | Run #5 M8 P1 → bugs → PR (2 h); API part 1: Postman environment + M1/M5 requests that show the FE/BE cause of S1 bugs (3 h) | Run #5 export, Postman collection | 5 h |
+| Wed 16/12 | LQ-42 | API part 2: M6 (shippingFee sent by client, guest without email, stack trace in errors) + Newman CLI report; IDOR only if time is left | Newman HTML report, PR | 5 h |
+| Thu 17/12 | LQ-43, LQ-44 | Traceability M1 + M5 (AI drafts from Qase export + stories, Thong reviews, 1 h); Sprint Review 2: Test Summary S2, §8 of this file, Test Plan update (§13.4) + .docx, tag `v0.2.0`, close sprint (4 h) | traceability CSV, `S2-summary.md`, Test Plan v1.3, tag | 5 h |
+
+Cut order if late (unchanged): IDOR → API M6. M8 P1 run is always kept.
 
 ## 7. Risks
 - Overload (23 pts in 7 days) → P1 only, cut order above.
