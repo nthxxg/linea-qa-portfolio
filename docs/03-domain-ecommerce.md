@@ -23,6 +23,7 @@
 6. **Trạng thái mặc định sai** khi tải trang (LQ-52).
 7. **Nhãn sai nghĩa** ("Tạm tính" hiện tổng, LQ-51).
 8. **Gộp giỏ khi đăng nhập** nhân đôi số lượng (LQ-38).
+9. **Tìm kiếm / lọc chỉ chạy trên trang đang xem** của danh sách có phân trang (Admin Mã giảm giá, 14/12). Luôn thử tìm một mục nằm ở **trang cuối**.
 
 ## 3. Edge case đặc thù e-commerce (bổ sung cho 9 nhóm sweep của skill)
 

@@ -17,6 +17,7 @@
 | 02/Dec/26 | 1.0.1 | Tabular artefacts in .csv only; Qase (test cases, runs) and Jira (defects) are the masters, the repo keeps their CSV exports | Test Manager / PO (Mentor) |
 | 04/Dec/26 | 1.1 | Mid-sprint change (LQ-23, PR #7): working model v4 AI-first – AI drafts artefacts, tester verifies, executes, decides; .docx sync rule | Test Manager / PO (Mentor) |
 | 10/Dec/26 | 1.2 | Sprint Review 1 (LQ-21), plan aligned with how Sprint 1 was really run: gray-box multi-oracle from M5 (§1.2, §5); stories in Jira (§1.5); exploratory charter before test design (§5, §8); test-data sheet (§5.1); Qase run per module × priority and run exports in `test-cases/` (§6.2, §7.6.1); GUI checklist 3 pages + M1 forms, severity rule (§5.2.4); Chrome + Safari (§5.2.11); M6/M8/M9 moved to Sprint 2 (§4.1); actual dates (§11); risks, assumptions, constraints (§12); sprint-end plan update checklist (§13.4) | Test Manager / PO (Mentor) |
+| 14/Dec/26 | 1.2.1 | Field glossary in §1.4 (severity, defect priority, test-case priority, tags); severity names aligned with Jira labels: S1 Critical, S2 Major, S3 Minor, S4 Cosmetic (decision D22) | Test Manager / PO (Mentor) |
 | | | *Next: v1.3 at Sprint Review 2 (17/Dec/26)* | |
 
 ## Table of Contents
@@ -52,7 +53,10 @@ This Master Test Plan gathers the information needed to plan and control testing
 | AC | Acceptance Criteria (Given/When/Then) of a user story |
 | BR | Business Rule inside a user story |
 | M1…M13 | Module IDs (Compass §3), e.g. M1 Auth, M6 Checkout |
-| S1–S4 / P1–P4 | Severity / Priority scales (Compass §5.3) |
+| Severity (S1–S4) | **How much harm** a defect does. S1 Critical (`sev-critical`): cannot order or sign in, wrong money or stock, data leak · S2 Major (`sev-major`): main function wrong, no workaround · S3 Minor (`sev-minor`): wrong but has a workaround, or slows the user · S4 Cosmetic (`sev-cosmetic`): visual only. Jira label; Compass §5.3 |
+| Priority (P1–P4) of a defect | **How urgently** to fix it. P1 before release · P2 this sprint · P3 backlog · P4 when free. Written in the Jira Description (the space has no Priority field) |
+| Priority of a test case | Qase field High / Medium / Low = P1 / P2 / P3–P4: **which cases run first**. "P1 cases" = cases with Priority High |
+| Tags on a test case | `LQ-<story>-AC<n>` (traceability), `tech-*` (design technique), `edge-*` (edge-case sweep), `positive` / `negative` |
 | EP, BVA, DT, ST, UC | Equivalence Partitioning, Boundary Value Analysis, Decision Table, State Transition, Use Case testing |
 | RBAC, IDOR | Role-Based Access Control; Insecure Direct Object Reference |
 | Test Run | One execution cycle of a set of test cases in Qase |
@@ -281,7 +285,7 @@ Web application, no installation by end users. Environment setup is covered by `
 ### 6.1.3 Suspension and Resumption Criteria
 | Suspend when | Resume when |
 |---|---|
-| App cannot start or login/checkout is fully blocked (S1 blocker) | Blocker fixed and smoke test passes |
+| App cannot start or login/checkout is fully blocked (S1 Critical) | Blocker fixed and smoke test passes |
 | Test database corrupted or not resettable | `prisma migrate reset` + seed succeeds |
 | > 30% of test cases in a run blocked by the same defect | Defect fixed or workaround agreed with PO |
 
