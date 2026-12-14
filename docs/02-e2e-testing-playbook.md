@@ -114,6 +114,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 3. Import vào Qase và kiểm lại cây suite. Mỗi bước có SQL phải **ghi nguyên câu lệnh + 1 dòng giải thích**.
 
 **Lỗi hay gặp:** bước điền sẵn giá trị hợp lệ cho chính trường đang test (M1) · mong đợi ghi mã HTTP mà tester chạy trên giao diện không thấy được (M1) · import tạo suite trùng tên (M6, 12/12) · bước Qase không phải chuỗi JSON nên import lỗi (13/12).
+**Skill và domain reference là 2 lớp khác nhau** (14/12): skill `testcase-design-from-ac` chứa **cách làm** chung cho mọi lĩnh vực (chọn kỹ thuật, edge-case sweep 9 nhóm, quality gate). File domain reference (skill gọi là `references/domain-<lĩnh vực>.md`) chứa **kiến thức riêng** của lĩnh vực (rủi ro lớn, lỗi hay gặp, edge case đặc thù). Linea dùng [03-domain-ecommerce.md](03-domain-ecommerce.md), viết từ Compass §3 và bug thật LQ-25..52. Thiếu file này thì AI chỉ sinh được case chung chung. Lý do có bước này: 11 case P1 của M6 chỉ bắt được 3/7 bug, 4 bug còn lại do khám phá tìm ra (LQ-49..52).
+
 **Insight thực tế:** 42/62 case M1 là case âm. Bug thật nằm ở đường âm và đường biên nhiều hơn "happy path".
 
 > 🎤 *"AI viết 62 case, bạn có 45 phút để review. Bạn soi case nào trước?"*
@@ -241,6 +243,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 |---|---|---|
 | 13/12/2026 | Bản đầu: 6 phase STLC, case study M1/M5/GUI/M6, sổ tay sai lầm | LQ-53 |
 | 14/12/2026 | Mục lục có link + thời gian đọc, đánh số §2.1–§2.6, link "Về mục lục" cuối mỗi phần | LQ-53 |
+| 14/12/2026 | Phase 3: tách skill (cách làm) và domain reference (kiến thức lĩnh vực); rule 11 mở rộng: bài học quan trọng ghi ngay trong task | LQ-53 |
 | _M8 Voucher_ | _thêm Decision table vào Phase 3, case study M8_ | |
 
 [↑ Về mục lục](#mục-lục)
