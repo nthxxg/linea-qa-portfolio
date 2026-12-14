@@ -27,6 +27,7 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
 > **As a** khách vãng lai, **I want** tạo tài khoản bằng email, **so that** tôi theo dõi được đơn hàng và không phải nhập lại thông tin mỗi lần mua.
 
 **Business rules**
+
 | ID | Quy tắc |
 |---|---|
 | BR-01 | Thông tin đăng ký: họ, tên, username, email, mật khẩu (bắt buộc); số điện thoại (**không bắt buộc**) [Q9] |
@@ -73,6 +74,7 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
 > **As a** khách hàng đã có tài khoản, **I want** đăng nhập an toàn, **so that** tôi xem được đơn hàng và thanh toán nhanh hơn.
 
 **Business rules**
+
 | ID | Quy tắc |
 |---|---|
 | BR-07 | Đăng nhập bằng username + mật khẩu; username **không phân biệt hoa/thường** [O1] |
@@ -125,6 +127,7 @@ Linea bán trang sức online, giá trị đơn trung bình cao. Tài khoản kh
 > **As a** khách hàng quên mật khẩu, **I want** đặt lại mật khẩu qua email, **so that** tôi lấy lại được tài khoản mà không cần liên hệ cửa hàng.
 
 **Business rules**
+
 | ID | Quy tắc |
 |---|---|
 | BR-11 | Người dùng nhập email để yêu cầu đặt lại mật khẩu; email được xử lý như BR-03 (bỏ khoảng trắng đầu/cuối, không phân biệt hoa/thường) [O2] |

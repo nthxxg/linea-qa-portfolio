@@ -38,6 +38,7 @@ Story M1 đã được PO chốt (v1.1). Ở công ty, bước tiếp theo là *
 
 ## 4. Dữ liệu test và chuẩn bị môi trường
 **Tài khoản** (tạo trên `linea_test`, email đuôi `@linea.test`, **không dùng email thật**). Trong case, dữ liệu được viết dạng biến `{...}`, để không hard-code dữ liệu phụ thuộc môi trường:
+
 | Biến | Nghĩa | Cách tạo |
 |---|---|---|
 | `{customer_a}` / `{customer_a_email}` | Customer đã xác thực, đang hoạt động | Đăng ký + xác thực, hoặc dùng tài khoản seed |
