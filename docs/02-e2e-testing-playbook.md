@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **13/12/2026**, sau M6 Checkout (PR #18).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **14/12/2026**, sau M8 Voucher (Run #5).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -17,7 +17,7 @@
   - [§2.4 Environment setup](#24-phase-4--environment-setup) · ⏱ 2 phút: dữ liệu test bị lệch, kết quả không lặp lại được
   - [§2.5 Test execution](#25-phase-5--test-execution) · ⏱ 2 phút: chấm Pass/Fail, đối chiếu DB bằng SQL, tái hiện và log bug
   - [§2.6 Test cycle closure](#26-phase-6--test-cycle-closure) · ⏱ 2 phút: khi nào xong một chu kỳ: regression, export, PR, report
-- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6 kèm số liệu
+- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6, M8 kèm số liệu
 - [§4 Full-stack](#4-full-stack-các-tầng-test-theo-sách-full-stack-testing) · ⏱ 1 phút: tầng test nào đã làm, tầng nào sắp làm
 - [§5 Sổ tay sai lầm](#5-sổ-tay-sai-lầm-đã-gặp) · ⏱ 2 phút: lỗi đã mắc và cách tránh, đọc trước phỏng vấn
 - [§6 Nhật ký cập nhật](#6-nhật-ký-cập-nhật) · ⏱ 1 phút: tài liệu đã thêm gì sau mỗi module
@@ -114,6 +114,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 3. Import vào Qase và kiểm lại cây suite. Mỗi bước có SQL phải **ghi nguyên câu lệnh + 1 dòng giải thích**.
 
 **Lỗi hay gặp:** bước điền sẵn giá trị hợp lệ cho chính trường đang test (M1) · mong đợi ghi mã HTTP mà tester chạy trên giao diện không thấy được (M1) · import tạo suite trùng tên (M6, 12/12) · bước Qase không phải chuỗi JSON nên import lỗi (13/12).
+**Edge case nằm ở story hay ở test case?** (14/12, M8) Hỏi: *"kết quả mong đợi đã suy ra được từ AC chưa?"* Chưa (cần PO quyết, ví dụ voucher cố định lớn hơn tiền hàng) thì đưa vào **AC** hoặc Open question. Rồi (ví dụ đơn đúng bằng mức tối thiểu, hết hạn đúng giờ, bấm áp mã 2 lần) thì chỉ là **test case** sinh ra từ BVA và edge-case sweep, gắn tag `edge-*`. Story giữ ngắn (3–7 AC), còn edge case nằm trong bộ case.
+
 **Skill và domain reference là 2 lớp khác nhau** (14/12): skill `testcase-design-from-ac` chứa **cách làm** chung cho mọi lĩnh vực (chọn kỹ thuật, edge-case sweep 9 nhóm, quality gate). File domain reference (skill gọi là `references/domain-<lĩnh vực>.md`) chứa **kiến thức riêng** của lĩnh vực (rủi ro lớn, lỗi hay gặp, edge case đặc thù). Linea dùng [03-domain-ecommerce.md](03-domain-ecommerce.md), viết từ Compass §3 và bug thật LQ-25..52. Thiếu file này thì AI chỉ sinh được case chung chung. Lý do có bước này: 11 case P1 của M6 chỉ bắt được 3/7 bug, 4 bug còn lại do khám phá tìm ra (LQ-49..52).
 
 **Insight thực tế:** 42/62 case M1 là case âm. Bug thật nằm ở đường âm và đường biên nhiều hơn "happy path".
@@ -162,6 +164,10 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 **Lỗi hay gặp:** lọc SQL theo tên nên bỏ sót đơn (nên lọc theo khoảng thời gian) · case Failed nhưng một bước vẫn đánh Passed (case 159) · severity trên Qase lệch với Jira · tiêu đề bug thiếu tiền tố.
 **Insight thực tế:** hỏi **"dòng dữ liệu này từ đâu ra?"**. Một dòng giỏ hàng có `variantId` NULL đã dẫn tới bug LQ-50: xoá biến thể làm mất liên kết của cả 5 đơn cũ. Cách "đi vòng" của admin (xoá rồi tạo lại biến thể vì không xoá được giá khuyến mãi, LQ-49) đã che một bug thứ hai.
 
+**P1 hay High? (14/12)** Hai thang khác nhau cho hai thứ khác nhau. **Priority của bug** dùng P1–P4 theo [Compass §5.3](TESTING-COMPASS.md) (P1 = sửa trước khi phát hành), ghi trong Description vì Jira space này không có field Priority. **Priority của test case** dùng high/medium/low là giá trị có sẵn của Qase (high = chạy trước). Tên khác nhau nhưng ý giống nhau: mức gấp. Còn severity (sev-*) là mức ảnh hưởng, không phải mức gấp.
+
+**Insight M8 (14/12): FE và DB khớp nhau vẫn có thể cùng sai.** Voucher 50%, "tối đa 50.000" trên đơn 800.000: màn hình và DB đều ghi giảm 400.000. Hai tầng khớp nhau nhưng **sai so với lời hứa trên trang Ưu đãi** ("Tối đa -50.000"). Oracle cho tiền là **điều khách được hứa** (trang Ưu đãi, PO), không phải sự khớp FE = DB.
+
 > 🎤 *"Phân biệt severity và priority, cho ví dụ ở dự án của bạn."*
 > Gợi ý: LQ-51 "Tạm tính" hiện sai số là lỗi hiển thị (severity thấp), nhưng làm khách nghi ngờ tiền nên có thể được ưu tiên sửa sớm. Logo sai màu ở trang chủ: S4 nhưng P1 (Compass §5.3).
 
@@ -192,6 +198,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **M5 Cart** · 06–09/12 · LQ-16 | Bảng rủi ro R1–R7 + khám phá có SQL trước khi viết case | EP, BVA, Use case | 25 case · Run #2 P1 7/7, Run #3 P2 9/2 · bug LQ-32, LQ-35..38 · LINEA-149 bắt lại LQ-38 | Khám phá + SQL tìm ra 3 lỗi đồng bộ giỏ hàng từ sớm |
 | **GUI checklist** · 10/12 · LQ-20 | Checklist theo Test Plan §5.2.4 | Checklist-based (ISTQB 4.4.3) | Bug LQ-39..41 | Mục "được phép?" trong checklist là sự thật cần kiểm, không phải ý kiến |
 | **M6 Checkout** · 12–13/12 · LQ-17 | Bảng rủi ro, 2 charter, 3 quyết định PO, story LQ-45 | Use case, EP, BVA (9/10/11 số), data testing | 11 case LINEA-150..160 · Run #4: 8 Passed / 3 Failed · bug LQ-46..52 · regression LINEA-161..165 · PR #18 | Phần lớn bug nằm ở dữ liệu nhập và toàn vẹn dữ liệu, không ở luồng chính |
+| **M8 Voucher** · 14/12 · LQ-18 | Bảng rủi ro V1–V10 từ code, 1 charter khám phá (2 đơn thật), 3 quyết định PO (D18–D20), story LQ-54 | Decision table, BVA, EP, data testing (SQL đối chiếu tiền) | 15 case LINEA-181..195 · Run #5: 11 Passed / 4 Failed · bug LQ-55..60 (2 critical sai tiền) | API kiểm mã trả thiếu `maxDiscount`/`minOrderValue` nên 1 lỗi thiết kế sinh ra 2 bug; FE = DB vẫn có thể cùng sai, oracle là lời hứa với khách |
 
 **Sprint 1 tổng:** 87 case, đã chạy 48 (55%), Passed 30 / Failed 18, 14 bug (2 critical, 6 major, 6 minor). Khuyến nghị: *chưa sẵn sàng phát hành* khi còn 2 bug critical ([S1-summary](reports/S1-summary.md)).
 
@@ -222,17 +229,21 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 12/12 | 3 | Import tạo 2 suite "M6 Checkout" | Kiểm cây suite trước và sau khi import |
 | 12/12 | 3 | Bước ghi "Run SQL-1" mà không có câu lệnh | Luôn ghi nguyên câu SQL + giải thích |
 | 13/12 | 3 | Bước Qase không phải chuỗi JSON nên import lỗi | Escape `"` bên trong thành `\"` |
+| 14/12 | 3 | Case M8 chỉ ghi biến `{v_pct10}`, giá trị và câu SQL để ở file test-data riêng, nên khi chạy phải chuyển tab | Giá trị **quyết định kết quả** (mã, %, mức tối thiểu, câu SQL) ghi thẳng vào Preconditions + cột **Input data** của case. File test-data chỉ dùng để **chuẩn bị** dữ liệu một lần |
 | 12/12 | 5 | Lọc SQL theo tên nên bỏ sót đơn | Lọc theo khoảng `createdAt` (giờ UTC) |
 | 12/12 | 5 | Case Failed nhưng một bước vẫn Passed | Trạng thái từng bước phải khớp với Actual |
+| 14/12 | 5 | Đánh Passed vì app chạy "giống như mình đã thấy" (LINEA-194, mã chữ thường bị từ chối) | **Expected = hành vi app phải có** (AC, quyết định PO D19), không phải hành vi hiện tại. Actual khác Expected → **Failed** + gắn bug (LQ-57). Nếu Expected chép theo hành vi hiện tại, case sẽ Passed mãi và che luôn bug |
 | 13/12 | 5 | Workaround của admin che mất bug thứ hai | Ghi lại mọi thao tác admin trong phiên test |
 | 13/12 | 5 | Đề xuất đặt parent cho bug | Bug không có parent; label = module chứa lỗi |
+| 14/12 | 5 | Đọc lỗi 400 của BE rồi kết luận "trường này phải bắt buộc" (M8, ô Đơn tối thiểu) | Xem **ý định trên UI** trước (không có `*`, gợi ý "0 = không giới hạn"). Mở DevTools → Network xem **Payload** (FE gửi gì) và **Response** (BE từ chối gì) để biết lỗi nằm ở tầng nào |
 | 06/12 | 6 | Email thật lọt vào comment của export | Quét `@` trước khi commit |
 | 10/12 | 6 | Sprint Review chỉ sửa ngày trong Test Plan | Cập nhật từng mục theo checklist §13.4 |
 | 13/12 | 6 | `#4` tự thành link trên GitHub | Viết "Run 4" |
 | 13/12 | 6 | Thêm dòng AI vào commit/PR của tester | Commit một dòng, PR `## What` + `## Jira` |
 | 13/12 | 6 | Bảng Markdown không hiện trong Obsidian (GitHub vẫn hiện) | Luôn để **1 dòng trống trước bảng** |
+| 14/12 | 6 | Squash merge lấy **tiêu đề PR** làm commit trên `main` (PR #19 thành "Docs/LQ-53-e2e-playbook") | Sửa tiêu đề PR thành dạng `type(LQ-n): summary` **trước** khi bấm merge |
 
-**Điểm chưa nhất quán, sẽ chốt ở Sprint Review 2:** Compass §5.3 dùng thang S1 Blocker / S2 Critical / S3 Major / S4 Minor, trong khi Jira và S1-summary đang dùng label `sev-critical / sev-major / sev-minor`.
+**Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
 [↑ Về mục lục](#mục-lục)
 
@@ -244,6 +255,14 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 13/12/2026 | Bản đầu: 6 phase STLC, case study M1/M5/GUI/M6, sổ tay sai lầm | LQ-53 |
 | 14/12/2026 | Mục lục có link + thời gian đọc, đánh số §2.1–§2.6, link "Về mục lục" cuối mỗi phần | LQ-53 |
 | 14/12/2026 | Phase 3: tách skill (cách làm) và domain reference (kiến thức lĩnh vực); rule 11 mở rộng: bài học quan trọng ghi ngay trong task | LQ-53 |
-| _M8 Voucher_ | _thêm Decision table vào Phase 3, case study M8_ | |
+| 14/12/2026 | §5: Expected = hành vi phải có, không phải hành vi hiện tại (Run 5) | M8 |
+| 14/12/2026 | domain-ecommerce #9: tìm kiếm chỉ chạy trên trang đang xem (M8 admin) | M8 |
+| 14/12/2026 | §5: test data quyết định kết quả phải nằm trong case (M8) | M8 |
+| 14/12/2026 | §5: chốt thang severity trùng label Jira (D22) | M8 |
+| 14/12/2026 | §2.5: P1–P4 (bug) và high/medium/low (Qase case) | M8 |
+| 14/12/2026 | §2.3: edge case nằm ở story hay ở test case (M8) | M8 |
+| 14/12/2026 | §2.5: insight "FE = DB vẫn có thể cùng sai", oracle là lời hứa với khách (M8) | M8 |
+| 14/12/2026 | §5: bài học squash title (PR #19), bài học đọc Payload/Response để chia lỗi FE/BE (M8) | M8 |
+| 14/12/2026 | §3: case study M8 Voucher (Run #5, bug LQ-55..60) | M8 |
 
 [↑ Về mục lục](#mục-lục)

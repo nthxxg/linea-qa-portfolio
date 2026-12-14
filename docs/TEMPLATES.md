@@ -32,10 +32,13 @@
 | Test Description | **Title** | `<action> <condition>`, tiếng Anh |
 | Pre-condition | **Pre-conditions** | |
 | Test Steps / Test Data / Expected Result | **Steps**: Action · Input data · Expected result | Mỗi bước 1 dòng |
-| Priority (P1–P4) | **Priority**: High = P1 · Medium = P2 · Low = P3/P4 | Qase chỉ có 3 mức |
+| Priority (P1–P4) | **Priority**: High = P1 · Medium = P2 · Low = P3/P4 | Qase chỉ có 3 mức. "Case P1" = case có Priority **High**: chạy trước |
+| *(mức ảnh hưởng nếu case fail)* | **Severity**: critical · major · minor · trivial | Cùng nghĩa với thang S1–S4 của bug (Compass §5.3) |
+| *(loại test)* | **Type**: functional · regression · … ; **Layer**: e2e · api · unit | Linea dùng `functional` + `e2e` cho case chạy trên UI |
 | *(case âm / dương)* | **Behavior**: Positive · Negative · Destructive | Giúp đếm tỉ lệ case âm |
 | Technique | **Tag** `tech-ep`, `tech-bva`, `tech-dt`, `tech-st`, `tech-uc`, `tech-pairwise`, `tech-error-guessing` | Gói Free của Qase không có custom field |
-| AC Ref | **Tag** `US-M1-02-AC2` | Dùng để sinh file traceability |
+| AC Ref | **Tag** `US-M1-02-AC2` (M1) · từ M5: `LQ-<story>-AC<n>`, ví dụ `LQ-54-AC1` | Dùng để sinh file traceability |
+| Edge case | **Tag** `edge-input`, `edge-stale`, `edge-time`, `edge-consistency`, … | Case sinh ra từ bước edge-case sweep của skill (playbook §2.3) |
 | Actual Result · Status · Tester · Tested Date | Nằm trong **Test Run**, không nằm trong case | Một case chạy nhiều lần qua nhiều run |
 | Remark | **Description** | |
 
@@ -47,11 +50,12 @@ Template gốc chỉ có Title, Description và Severity High/Low. Một bug tr�
 
 | Mục | Field trên Jira |
 |---|---|
-| Title `[Module] <hành vi sai> when <điều kiện>` | **Summary** |
+| Title `[Module][FE/BE] <hành vi sai>` (tiếng Anh) | **Summary** |
+| Phân loại | **Label** module chứa lỗi (`M8-voucher`) + 1 label `sev-*`. **Không đặt Parent** (D14) |
 | Environment + Build (app commit hash) | **Environment**, hoặc dòng đầu của Description |
 | Pre-condition · Steps to Reproduce · Expected · Actual | **Description**, dùng 4 tiêu đề cố định |
 | Severity S1–S4 | **Label** `sev-critical` (S1) · `sev-major` (S2) · `sev-minor` (S3) · `sev-cosmetic` (S4) |
-| Priority P1–P4 | **Priority**: Highest = P1 · High = P2 · Medium = P3 · Low = P4 |
+| Priority P1–P4 | Space Linea QA **không có field Priority** (team-managed) → dòng đầu Description: `Found in: <phiên test> · Priority: P1` |
 | Evidence | **Attachment** (ảnh/video). Không đưa ảnh có secret |
 | Linked TC | Link Qase case ID trong Description |
 

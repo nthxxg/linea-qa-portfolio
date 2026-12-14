@@ -170,10 +170,12 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 ### 5.3 Thang Severity và Priority
 | Severity (mức ảnh hưởng kỹ thuật) | Ý nghĩa ở Linea |
 |---|---|
-| **S1 Blocker** | Không đặt được hàng, không đăng nhập được, sai tiền |
-| **S2 Critical** | Sai tồn kho, lộ dữ liệu người khác, leo thang quyền |
-| **S3 Major** | Chức năng sai nhưng có cách đi vòng |
-| **S4 Minor** | Lỗi giao diện, chính tả |
+| **S1 Critical** · label `sev-critical` | Không đặt được hàng, không đăng nhập được, **sai tiền**, sai tồn kho, lộ dữ liệu người khác, leo thang quyền |
+| **S2 Major** · label `sev-major` | Chức năng chính sai, **không có cách đi vòng** hợp lý |
+| **S3 Minor** · label `sev-minor` | Chức năng sai nhưng có cách đi vòng, hoặc làm người dùng chậm lại (thiếu dấu bắt buộc, không autofocus) |
+| **S4 Cosmetic** · label `sev-cosmetic` | Chỉ là hình thức: màu, căn lề, chính tả |
+
+> **Đổi 14/12 (D22):** tên mức trước đây (S1 Blocker, S2 Critical, S3 Major, S4 Minor) lệch với label Jira đang dùng từ Sprint 1. Từ 14/12 tên mức **trùng với label**; các bug đã log giữ nguyên label.
 
 | Priority (mức gấp về kinh doanh) | |
 |---|---|

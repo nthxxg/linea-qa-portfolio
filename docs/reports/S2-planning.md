@@ -39,6 +39,12 @@
 | D14 | 13/12 | Parent and label of bugs | Epic LQ-10 + session label vs no parent + module label | **No parent** for bugs (epics group sprint work; bugs live in Backlog); label = module where the bug lives; add "Found in: <session>" to the Description | Thong |
 | D15 | 13/12 | Day plan after M6 finished early | Keep plan vs re-plan | Day plan v2 below (§6.1) | PO, Thong to confirm |
 | D16 | 13/12 | Process documentation | Chat only vs living repo doc | **`docs/02-e2e-testing-playbook.md`** on the 6 STLC phases, new task LQ-53 (1 pt) in Sprint 2, updated in the last PR of every module (CLAUDE.md rule 11) | Thong (1A 2A 3A) |
+| D17 | 14/12 | Rule 11 timing | Update playbook only in the module's last PR vs during every task | **During every task** that teaches something important; tell the intern what was added | Thong |
+| D18 | 14/12 | Fixed voucher larger than the item total | (A) cap the discount at the subtotal, shipping still paid · (B) discount shipping too, total 0 | **(A)** like Shopee; the saved discount equals the real reduction | Thong (1A) |
+| D19 | 14/12 | Voucher code letter case | (A) case-insensitive · (B) exact match | **(A)** | Thong (2A) |
+| D20 | 14/12 | M8 Run #5 scope | (A) percentage + fixed + free shipping, UI only · (B) percentage + fixed | **(A)**; per-user limit and category/product scope have no admin UI, so they move to API tests (LQ-42) | Thong (3A) |
+| D21 | 14/12 | Empty "Giá trị đơn tối thiểu" / "Số lần sử dụng tối đa" in the admin form | Required vs optional | **Optional, empty = no limit** (UI has no `*` and says "0 = không giới hạn"); the 400 error is a bug, not a missing `*` | PO |
+| D22 | 14/12 | Severity scale names | Compass S1 Blocker…S4 Minor vs Jira labels sev-critical…sev-cosmetic | **Names follow the labels**: S1 Critical, S2 Major, S3 Minor, S4 Cosmetic; wrong money = S1. Glossary in Test Plan §1.4 (v1.2.1) | PO, after Thong asked for a full field check |
 
 ## 4. Sprint goal
 Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of Sprint 1 bugs with API tests, and close the traceability gap for M1 and M5.
@@ -80,6 +86,8 @@ Capacity (Thong, 13/12): **5 h per day Mon–Thu** = 20 h ≈ 8 points left at 2
 | Thu 17/12 | LQ-43, LQ-44 | Traceability M1 + M5 (AI drafts from Qase export + stories, Thong reviews, 1 h); Sprint Review 2: Test Summary S2, §8 of this file, Test Plan update (§13.4) + .docx, tag `v0.2.0`, close sprint (4 h) | traceability CSV, `S2-summary.md`, Test Plan v1.3, tag | 5 h |
 
 Cut order if late (unchanged): IDOR → API M6. M8 P1 run is always kept.
+
+**Progress 14/12 (evening):** LQ-18 M8 done one day early. Story LQ-54 (7 AC); 15 P1 cases LINEA-181..195 (Qase total 118); Run #5 (Qase run 5): 11 Passed / 4 Failed (182 → LQ-55, 185 → LQ-56, 189 → LQ-60, 194 → LQ-57). New bugs LQ-55..60 (2 critical, 1 major, 3 minor). Qase repository exported 14/12 before the trial ends. Points done: 14/24 (LQ-17 8, LQ-53 1, LQ-18 5). Bugs in S2 so far: LQ-46..52 + LQ-55..60 (13). Tue 15/12 is now free for API part 1 (LQ-42) only.
 
 ## 7. Risks
 - Overload (23 pts in 7 days) → P1 only, cut order above.
