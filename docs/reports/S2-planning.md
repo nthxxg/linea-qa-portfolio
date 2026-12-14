@@ -38,6 +38,7 @@
 | D13 | 13/12 | LQ-47 scope | Names only (sev-minor) vs every required field with only spaces | **Every required field** (names, phone, address), sev-major, relates to LQ-48 | Thong agreed to PO proposal |
 | D14 | 13/12 | Parent and label of bugs | Epic LQ-10 + session label vs no parent + module label | **No parent** for bugs (epics group sprint work; bugs live in Backlog); label = module where the bug lives; add "Found in: <session>" to the Description | Thong |
 | D15 | 13/12 | Day plan after M6 finished early | Keep plan vs re-plan | Day plan v2 below (§6.1) | PO, Thong to confirm |
+| D16 | 13/12 | Process documentation | Chat only vs living repo doc | **`docs/02-e2e-testing-playbook.md`** on the 6 STLC phases, new task LQ-53 (1 pt) in Sprint 2, updated in the last PR of every module (CLAUDE.md rule 11) | Thong (1A 2A 3A) |
 
 ## 4. Sprint goal
 Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of Sprint 1 bugs with API tests, and close the traceability gap for M1 and M5.
@@ -50,7 +51,8 @@ Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of 
 | LQ-42 | [API] M1/M5/M6 API tests in Postman: FE/BE cause of S1 bugs, basic RBAC/IDOR | 5 |
 | LQ-43 | Traceability matrix M1 + M5 (AC × test case) | 2 |
 | LQ-44 | Sprint Review 2 + Test Summary S2 + Test Plan update | 3 |
-| | **Total** | **23** |
+| LQ-53 | E2E testing playbook (living doc, added 13/12, D16) | 1 |
+| | **Total** | **24** |
 | LQ-19 | [M9] Order status | moved to Sprint 3 |
 
 ## 6. Day plan

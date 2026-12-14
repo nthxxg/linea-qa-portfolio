@@ -455,6 +455,7 @@ git switch main && git pull && git fetch --prune  # 8. dọn dẹp
 
 ### 13.4 Quy ước
 **Branch:** `<type>/LQ-<số>-<mô-tả-ngắn>`
+
 | type | Dùng cho | Ví dụ |
 |---|---|---|
 | `docs/` | Test plan, report, review log, test case CSV | `docs/LQ-4-test-plan` |

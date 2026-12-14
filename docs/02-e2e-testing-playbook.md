@@ -1,0 +1,246 @@
+# 02 · Playbook kiểm thử E2E: Linea Jewelry
+
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **13/12/2026**, sau M6 Checkout (PR #18).
+> **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
+> **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
+
+## Mục lục
+
+> File `.md` không có số trang, nên mỗi mục dùng **số mục (§)** cố định và **thời gian đọc** ước tính. Bấm vào tên mục để nhảy tới. Trong Obsidian, bật plugin *GFM Heading Links* để link chạy giống trên GitHub (xem §0).
+
+- [§0 Cách dùng](#0-cách-dùng) · ⏱ 1 phút: bắt đầu từ đâu, câu hỏi nào thì đọc file nào
+- [§1 Vòng lặp một module](#1-vòng-lặp-một-module-bản-thực-tế-sau-m1--m6) · ⏱ 2 phút: nhìn toàn cảnh 6 phase, mỗi phase ra sản phẩm gì, ai làm
+- [§2 Sáu phase STLC](#2-6-phase-lý-thuyết--làm-ở-linea--lỗi-hay-gặp--phỏng-vấn): làm từng phase thế nào trên Linea
+  - [§2.1 Requirement analysis](#21-phase-1--requirement-analysis) · ⏱ 2 phút: tài liệu sơ sài → tìm rủi ro, khám phá app, hỏi PO, viết AC
+  - [§2.2 Test planning](#22-phase-2--test-planning) · ⏱ 2 phút: ít thời gian → chọn phạm vi theo rủi ro, ước lượng point, ghi quyết định
+  - [§2.3 Test case design](#23-phase-3--test-case-design) · ⏱ 2 phút: điều kiện nào dùng kỹ thuật nào; review và import case do AI viết
+  - [§2.4 Environment setup](#24-phase-4--environment-setup) · ⏱ 2 phút: dữ liệu test bị lệch, kết quả không lặp lại được
+  - [§2.5 Test execution](#25-phase-5--test-execution) · ⏱ 2 phút: chấm Pass/Fail, đối chiếu DB bằng SQL, tái hiện và log bug
+  - [§2.6 Test cycle closure](#26-phase-6--test-cycle-closure) · ⏱ 2 phút: khi nào xong một chu kỳ: regression, export, PR, report
+- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6 kèm số liệu
+- [§4 Full-stack](#4-full-stack-các-tầng-test-theo-sách-full-stack-testing) · ⏱ 1 phút: tầng test nào đã làm, tầng nào sắp làm
+- [§5 Sổ tay sai lầm](#5-sổ-tay-sai-lầm-đã-gặp) · ⏱ 2 phút: lỗi đã mắc và cách tránh, đọc trước phỏng vấn
+- [§6 Nhật ký cập nhật](#6-nhật-ký-cập-nhật) · ⏱ 1 phút: tài liệu đã thêm gì sau mỗi module
+
+---
+
+## 0. Cách dùng
+1. Bắt đầu một module mới: đọc **§1 (vòng lặp)**, rồi đọc phase đang làm ở **§2**.
+2. Cần ví dụ: xem **§3 case study**. Mọi con số đều lấy từ Jira, Qase export hoặc learning log.
+3. Trước phỏng vấn: đọc lại các ô 🎤 và **§5 sổ tay sai lầm**.
+4. **Đọc bằng Obsidian:** mở repo làm vault. Link trong mục lục dùng kiểu GitHub (`#ten-muc`), Obsidian mặc định không hiểu kiểu này. Cách xử lý: *Settings → Community plugins → Browse* → cài **GFM Heading Links** → Enable. Nếu không muốn cài plugin, dùng bảng **Outline** ở thanh bên phải (danh sách tiêu đề tự động, bấm để nhảy tới).
+
+| Cần gì | Đọc ở đâu |
+|---|---|
+| Quy ước tên, severity, Definition of Done | [TESTING-COMPASS](TESTING-COMPASS.md) §5, §8 |
+| Điều kiện vào/ra một chu kỳ test | [Test Plan](01-test-plan.md) §6.2 |
+| Ai làm gì giữa AI và tester | [Roadmap](FULLSTACK-TESTER-ROADMAP.md) §0.2 |
+| Kế hoạch và quyết định của sprint | [S2-planning](reports/S2-planning.md) (mỗi sprint 1 file) |
+| Lý thuyết kỹ thuật thiết kế case | slide 04–08 (thư mục knowledge của project) + ISTQB CTFL v4.0.1 chương 4 |
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 1. Vòng lặp một module (bản thực tế sau M1 → M6)
+Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6 Checkout…) đi trọn 6 phase trong khoảng 2–3 ngày. Quy trình này **chi tiết hơn** vòng 6 bước của ROADMAP §0.3, vì đã bổ sung thêm bảng rủi ro, khám phá, SQL và regression sau thực tế M5–M6.
+
+| Phase STLC | Bước ở Linea | Đầu ra | Ai |
+|---|---|---|---|
+| 1. Requirement analysis | 1.1 Bảng rủi ro (đọc docs + code) · 1.2 Khám phá theo charter · 1.3 ≤ 5 câu hỏi A/B cho PO · 1.4 Story + AC trên Jira | Danh sách nghi vấn, bug ứng viên, story | AI soạn, Thong khám phá và quyết định |
+| 2. Test planning | Ước lượng point, chọn P1 theo rủi ro, ghi quyết định | `S<n>-planning.md`, Jira sprint | Cả hai, Thong chốt |
+| 3. Test case design | Chọn kỹ thuật → viết case (CSV) → Thong review → import Qase | Suite Qase `LINEA-xxx` | AI viết, Thong review |
+| 4. Environment setup | `linea_test`, tài khoản `qa_*`, bảng dữ liệu test, SQL kiểm dữ liệu trước Run | `test-data.md`, kết quả smoke | Thong |
+| 5. Test execution | Run trên Qase → SQL trước/sau → tái hiện → log bug | Run export, bug Jira | Thong chạy, AI nháp bug |
+| 6. Test cycle closure | Kiểm điều kiện kết thúc → case regression → export → PR → Done | PR merge, Jira Done | Thong, AI hỗ trợ |
+
+**Ba nguyên tắc xuyên suốt** (rút ra từ Sprint 1):
+- **Nhiều nguồn sự thật (multi-oracle):** tài liệu app chỉ đúng khoảng 40% (Thong, 06/12). Kết quả mong đợi đến từ **quyết định PO + kỳ vọng người dùng**, không chép từ code (CLAUDE.md rule 5).
+- **Giao diện đúng chưa chắc dữ liệu đúng:** luôn đối chiếu bằng SQL (FST Ch5 *Data testing*).
+- **Chưa tái hiện được thì chưa log bug** (Test Plan §6.2.2).
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 2. 6 phase: lý thuyết → làm ở Linea → lỗi hay gặp → phỏng vấn
+
+### 2.1 Phase 1 · Requirement analysis
+**Slide 02 nói:** phân tích yêu cầu để hiểu phạm vi, hỏi stakeholder khi chưa rõ, nhận diện rủi ro, lập Requirements Traceability Matrix. **ISTQB:** 3.1–3.2 (static testing, review), 4.4.2 (exploratory), 4.5 (user story, AC), 5.2 (risk).
+
+**Làm ở Linea:**
+1. **Bảng rủi ro (gray-box):** Mentor đọc docs và code của module, ghi những chỗ dễ sai. Ví dụ M6: phí ship do client gửi lên và server tin luôn; FE giới hạn giảm tối đa của voucher nhưng BE thì không; số điện thoại chỉ kiểm "không rỗng".
+2. **Khám phá theo charter (30–45 phút, mẫu Compass §12.3):** Thong dùng app thật, ghi lại *làm gì, thấy gì, mã đơn*. Mentor chỉ phân loại kết quả, không đoán thay.
+3. **Câu hỏi A/B cho PO (≤ 5 câu):** mỗi câu có 2 lựa chọn và một đề xuất. Câu trả lời được ghi vào bảng quyết định của sprint (ví dụ D9: *trim khoảng trắng trước, chỉ toàn dấu cách = rỗng; SĐT = 10 số, bắt đầu bằng 0*).
+4. **Story + AC trên Jira** theo mẫu Connextra + Given/When/Then, 3–7 AC, tiếng Anh dễ đọc (ví dụ LQ-45, 7 AC).
+
+**Lỗi hay gặp:** coi tài liệu app là chân lý · hỏi tester về logic bên trong app (thay vào đó: đọc code hoặc đưa 1 câu SQL) · viết AC trước khi hỏi.
+**Insight thực tế:** charter #1 của M6 tìm ra 2 bug **trước khi viết case** (LQ-46, LQ-47). Đây là *shift left*: lỗi phát hiện càng sớm thì sửa càng rẻ (ISTQB 2.1.5).
+
+> 🎤 *"Tài liệu yêu cầu chỉ có một dòng 'giỏ hàng'. Bạn bắt đầu test thế nào?"*
+> Gợi ý: khám phá app thật theo charter, lập danh sách rủi ro, hỏi PO bằng câu hỏi đóng (A/B), viết AC rồi mới thiết kế case.
+
+### 2.2 Phase 2 · Test planning
+**Slide 02 nói:** xác định mục tiêu và phạm vi, chiến lược, môi trường, ước lượng thời gian, mốc bàn giao, vai trò. **ISTQB:** 5.1 (test plan, entry/exit criteria, estimation, prioritization), 5.2 (risk-based testing).
+
+**Làm ở Linea:**
+1. **Test Plan tổng** (`01-test-plan.md`): cập nhật **từng mục** ở mỗi Sprint Review, không chỉ sửa ngày (rule 9).
+2. **Bản ghi sprint** (`reports/S2-planning.md`): đầu vào, khoảng trống, bảng quyết định (ai quyết), mục tiêu, backlog có point, kế hoạch theo ngày, rủi ro (rule 10).
+3. **Ước lượng:** story point Fibonacci, 1 point ≈ 2–3 giờ. Sprint 2 có 23 point. Đến 13/12, khi biết Thong có 5 giờ/ngày, kế hoạch được cắt lại thành **Day plan v2**.
+4. **Ưu tiên theo rủi ro:** chỉ chạy P1 cho M6/M8 (D3). Có sẵn thứ tự cắt khi trễ: IDOR → API M6.
+
+**Lỗi hay gặp:** chồng việc trễ hạn lên sprint sau mà không lập lại kế hoạch · không ghi ai quyết định.
+**Insight thực tế:** Sprint 1 dự kiến làm M1, M5, M6, M8, M9 nhưng chỉ xong M1 + M5 (M1 mất 4 ngày, M5 mất 3 ngày). Vì vậy Sprint 2 đo **velocity** bằng point.
+
+> 🎤 *"Sắp hết thời gian mà còn 40% case chưa chạy. Bạn làm gì?"*
+> Gợi ý: chạy theo thứ tự rủi ro (P1 trước), báo rõ phần chưa phủ trong report, đề xuất phạm vi còn lại cho sprint sau.
+
+### 2.3 Phase 3 · Test case design
+**Slide 02 nói:** thiết kế case, tạo dữ liệu test, cập nhật traceability. Mỗi case gồm input, các bước, kết quả mong đợi. **Kỹ thuật:** slide 04 Domain (EP + BVA), 05 Decision table, 06 State transition, 07 Use case, 08 All-pairs. **ISTQB:** 4.2, 4.4.
+
+**Chọn kỹ thuật theo loại điều kiện** (cách đã dùng ở [W1](walkthroughs/W1-m1-test-design.md)):
+
+| Loại điều kiện | Kỹ thuật | Ví dụ ở Linea |
+|---|---|---|
+| Dữ liệu có khoảng, có định dạng | EP + BVA | M1 username 3–30 ký tự; M6 SĐT 9/10/11 số |
+| Một luồng nghiệp vụ | Use case (basic + alternate flow) | M6 đặt hàng COD: thành viên, khách vãng lai |
+| Nhiều điều kiện kết hợp | Decision table | M8 voucher (14/12) |
+| Vòng đời trạng thái | State transition | M1 trạng thái tài khoản; M9 đơn hàng (8 trạng thái, Sprint 3) |
+| Lỗi đoán được, bảo mật | Error guessing | M1 dò tài khoản qua thông báo lỗi |
+
+**Làm ở Linea:**
+1. Mentor viết file CSV để import vào Qase, mỗi case gắn tag `tech-<kỹ thuật>` và `<story>-AC<n>` (TEMPLATES §2.1). Dữ liệu viết dạng biến `{customer_a}`.
+2. **Thong review** từng lô ≤ 10 case (bảng: ID | kiểm gì | input | mong đợi) và ghi phát hiện. Ví dụ ở M1, review tìm ra 4 lỗi trong bộ 62 case.
+3. Import vào Qase và kiểm lại cây suite. Mỗi bước có SQL phải **ghi nguyên câu lệnh + 1 dòng giải thích**.
+
+**Lỗi hay gặp:** bước điền sẵn giá trị hợp lệ cho chính trường đang test (M1) · mong đợi ghi mã HTTP mà tester chạy trên giao diện không thấy được (M1) · import tạo suite trùng tên (M6, 12/12) · bước Qase không phải chuỗi JSON nên import lỗi (13/12).
+**Insight thực tế:** 42/62 case M1 là case âm. Bug thật nằm ở đường âm và đường biên nhiều hơn "happy path".
+
+> 🎤 *"AI viết 62 case, bạn có 45 phút để review. Bạn soi case nào trước?"*
+> Gợi ý: P1, case phụ thuộc cách hiểu spec, và case khó chạy trên môi trường.
+
+### 2.4 Phase 4 · Environment setup
+**Slide 02 nói:** chuẩn bị phần cứng, phần mềm, dựng môi trường, chạy smoke test để xác nhận sẵn sàng. **ISTQB:** 1.4.1 (test implementation), Compass §6.
+
+**Làm ở Linea:**
+1. Chỉ test trên DB local **`linea_test`** (kết nối DBeaver màu xanh), **không bao giờ** dùng Neon.
+2. Tài khoản `qa_*`; khách vãng lai dùng Gmail `+alias`. Trong Qase, Jira và repo chỉ ghi tên biến, **không ghi email thật**.
+3. **Bảng dữ liệu test** (ví dụ M6: `{customer_a}`, `{variant_a}` BT-Piper-Hoop-WHIT, tồn kho ≥ 5) kèm câu SQL kiểm tra trước khi chạy:
+   ```sql
+   -- Tồn kho của 2 biến thể dùng trong Run (phải ≥ mức yêu cầu)
+   SELECT sku, "stockQuantity", "isActive" FROM product_variants
+   WHERE sku IN ('BT-Piper-Hoop-WHIT', 'NV-001-6-YELL');
+   ```
+4. Nạp thêm hàng qua trang admin `/quan-tri/kho-hang` → "Điều chỉnh". Không UPDATE tay trong DB, vì như vậy chỉ sửa 1 bảng và để lệch lịch sử kho.
+5. **Giữ nguyên dữ liệu cũ** giữa các Run (D10). Case chỉ đọc đơn mới nhất và so sánh trước/sau.
+
+**Lỗi hay gặp:** tồn kho của biến thể test giảm dần qua các case · thao tác admin giữa chừng làm hỏng dữ liệu test (xem LQ-50).
+**Insight thực tế:** ghi commit hash của app vào mô tả Run trên Qase (Test Plan §6.2.1). Khi dev hỏi "bản nào?", bạn trả lời được ngay.
+
+> 🎤 *"Vì sao không test trên database production?"*
+> Gợi ý: test có tính phá huỷ, phải lặp lại được và cô lập; dữ liệu thật của khách không được phép bị ảnh hưởng.
+
+### 2.5 Phase 5 · Test execution
+**Slide 02 nói:** chạy case, so sánh thực tế với mong đợi, báo cáo defect. **ISTQB:** 5.5 (defect management), 2.2.3 (confirmation, regression). **FST:** Ch5 Data testing.
+
+**Làm ở Linea:**
+1. Tạo Run trên Qase: `Run #<n> – <module> – P<x>`, đánh số liên tục qua các sprint (Run #4 = M6 P1).
+2. Mỗi case có bước kiểm DB thì chạy SQL **trước và sau**. Ví dụ lấy đơn mới nhất:
+   ```sql
+   -- 5 đơn mới nhất: thành viên hay khách, người nhận, các khoản tiền
+   SELECT "orderCode", ("userId" IS NOT NULL) AS member, "recipientName", "recipientPhone",
+          subtotal, "shippingFee", "discountAmount", "totalAmount", "createdAt"
+   FROM orders ORDER BY "createdAt" DESC LIMIT 5;
+   ```
+   DB lưu giờ **UTC**: cộng 7 tiếng để ra giờ Việt Nam.
+3. Case sai → ghi Actual bằng tiếng Anh vào comment của Qase → **Thong tái hiện** → Mentor nháp bug → Thong log lên Jira → *Add defect* trên Qase (dán link Jira).
+4. Bug theo mẫu Compass §12.2. Tiêu đề `[Module][FE/BE] hành vi sai`. Label `sev-*` + label module. **Không đặt parent** (D14). Priority ghi trong Description.
+5. Một nguyên nhân gốc = một bug, dù làm fail nhiều case. Nếu điều kiện tiên quyết bị chính bug đang test làm hỏng thì case là *Failed*, không phải *Blocked*.
+
+**Lỗi hay gặp:** lọc SQL theo tên nên bỏ sót đơn (nên lọc theo khoảng thời gian) · case Failed nhưng một bước vẫn đánh Passed (case 159) · severity trên Qase lệch với Jira · tiêu đề bug thiếu tiền tố.
+**Insight thực tế:** hỏi **"dòng dữ liệu này từ đâu ra?"**. Một dòng giỏ hàng có `variantId` NULL đã dẫn tới bug LQ-50: xoá biến thể làm mất liên kết của cả 5 đơn cũ. Cách "đi vòng" của admin (xoá rồi tạo lại biến thể vì không xoá được giá khuyến mãi, LQ-49) đã che một bug thứ hai.
+
+> 🎤 *"Phân biệt severity và priority, cho ví dụ ở dự án của bạn."*
+> Gợi ý: LQ-51 "Tạm tính" hiện sai số là lỗi hiển thị (severity thấp), nhưng làm khách nghi ngờ tiền nên có thể được ưu tiên sửa sớm. Logo sai màu ở trang chủ: S4 nhưng P1 (Compass §5.3).
+
+### 2.6 Phase 6 · Test cycle closure
+**Slide 02/03 nói:** đảm bảo mọi hoạt động test đã xong, ghi bài học, lập Test Summary Report và Test Closure Report. **ISTQB:** 5.3 (monitoring, control, completion; test report).
+
+**Làm ở Linea** (điều kiện kết thúc chu kỳ: Test Plan §6.2.2):
+1. Mọi case có trạng thái cuối; mọi case Failed được nối với bug Jira.
+2. Mỗi bug tìm ngoài test case có **1 case regression** (M6: LINEA-161..165 cho LQ-47, LQ-49..52).
+3. Export repository + run export từ Qase, che email, rồi đưa vào `test-cases/<module>_qase-export.csv` và `<module>_run<n>_qase-export.csv`.
+4. Thong tự chạy lệnh Git: branch `test/LQ-<n>-…` → commit một dòng `test(LQ-n): …` → PR (body `## What` + `## Jira`) → squash merge → Jira Done.
+5. Cuối sprint: Test Summary (`reports/S<n>-summary.md`), cập nhật Test Plan từng mục + build `.docx`, gắn tag `v0.<n>.0`.
+
+**Lỗi hay gặp:** `#4` trên GitHub tự thành link tới PR #4 (viết "Run 4") · CSV dùng CRLF trong khi repo yêu cầu LF · email thật lọt vào comment của export (06/12) · sau squash merge, `git branch -d` báo "not fully merged" (kiểm bằng `git cherry main <nhánh>` rồi mới `-D`) · Sprint Review chỉ sửa ngày trong Test Plan.
+**Insight thực tế:** case regression LINEA-149 đã bắt lại bug LQ-38 ở Run #3. Regression là "lưới an toàn" cho lần sửa sau.
+
+> 🎤 *"Khi nào bạn coi một chu kỳ test là kết thúc?"*
+> Gợi ý: theo exit criteria đã thống nhất (mọi case có trạng thái, mọi Failed có bug, bug đã tái hiện, có regression cho bug khám phá, kết quả đã export và báo cáo), không phải "khi hết giờ".
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 3. Case study theo module (số liệu thật)
+| Module · ngày | Phase nổi bật | Kỹ thuật | Kết quả | Bài học |
+|---|---|---|---|---|
+| **M1 Auth** · 03–06/12 · LQ-14 | Review story (12 câu hỏi Q0–Q11), 62 case (W1) | EP, BVA, Use case, State transition, Error guessing | Run #1 P1: 23 case, 14 Passed / 9 Failed · bug LQ-25..30 (LQ-30 critical: đặt lại mật khẩu không đăng xuất các phiên khác) | Thiết kế kỹ nhưng chậm (4 ngày); cần cắt theo rủi ro |
+| **M5 Cart** · 06–09/12 · LQ-16 | Bảng rủi ro R1–R7 + khám phá có SQL trước khi viết case | EP, BVA, Use case | 25 case · Run #2 P1 7/7, Run #3 P2 9/2 · bug LQ-32, LQ-35..38 · LINEA-149 bắt lại LQ-38 | Khám phá + SQL tìm ra 3 lỗi đồng bộ giỏ hàng từ sớm |
+| **GUI checklist** · 10/12 · LQ-20 | Checklist theo Test Plan §5.2.4 | Checklist-based (ISTQB 4.4.3) | Bug LQ-39..41 | Mục "được phép?" trong checklist là sự thật cần kiểm, không phải ý kiến |
+| **M6 Checkout** · 12–13/12 · LQ-17 | Bảng rủi ro, 2 charter, 3 quyết định PO, story LQ-45 | Use case, EP, BVA (9/10/11 số), data testing | 11 case LINEA-150..160 · Run #4: 8 Passed / 3 Failed · bug LQ-46..52 · regression LINEA-161..165 · PR #18 | Phần lớn bug nằm ở dữ liệu nhập và toàn vẹn dữ liệu, không ở luồng chính |
+
+**Sprint 1 tổng:** 87 case, đã chạy 48 (55%), Passed 30 / Failed 18, 14 bug (2 critical, 6 major, 6 minor). Khuyến nghị: *chưa sẵn sàng phát hành* khi còn 2 bug critical ([S1-summary](reports/S1-summary.md)).
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 4. Full-stack: các tầng test theo sách Full Stack Testing
+| Tầng (FST) | Ở Linea | Trạng thái |
+|---|---|---|
+| Ch2 Manual exploratory | Charter M5, M6 | ✅ Đang dùng mỗi module |
+| Ch5 Data testing | SQL đối chiếu giao diện và DB | ✅ Đang dùng |
+| Ch6 Visual | GUI checklist (thủ công) | ✅ Sprint 1 |
+| Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35; lộ stack trace; IDOR | ⏳ API 15–16/12 (LQ-42) |
+| API (Postman + Newman) | Xác nhận lỗi ở FE hay BE | ⏳ 15–16/12 |
+| Ch3 Automated functional + Ch4 Continuous testing | Playwright + GitHub Actions | ⏳ Sprint 3 (18–25/12) |
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 5. Sổ tay sai lầm đã gặp
+| Ngày | Phase | Sai lầm | Cách tránh |
+|---|---|---|---|
+| 06/12 | 1 | Tin tài liệu app (chỉ đúng khoảng 40%) | Dùng nhiều nguồn sự thật, PO quyết định |
+| 07/12 | 1 | Hỏi tester về logic bên trong app | Đọc code hoặc đưa đúng 1 câu SQL |
+| 04/12 | 3 | Bước điền sẵn giá trị cho trường đang test | Để trống trường đó ở bước chuẩn bị |
+| 12/12 | 3 | Import tạo 2 suite "M6 Checkout" | Kiểm cây suite trước và sau khi import |
+| 12/12 | 3 | Bước ghi "Run SQL-1" mà không có câu lệnh | Luôn ghi nguyên câu SQL + giải thích |
+| 13/12 | 3 | Bước Qase không phải chuỗi JSON nên import lỗi | Escape `"` bên trong thành `\"` |
+| 12/12 | 5 | Lọc SQL theo tên nên bỏ sót đơn | Lọc theo khoảng `createdAt` (giờ UTC) |
+| 12/12 | 5 | Case Failed nhưng một bước vẫn Passed | Trạng thái từng bước phải khớp với Actual |
+| 13/12 | 5 | Workaround của admin che mất bug thứ hai | Ghi lại mọi thao tác admin trong phiên test |
+| 13/12 | 5 | Đề xuất đặt parent cho bug | Bug không có parent; label = module chứa lỗi |
+| 06/12 | 6 | Email thật lọt vào comment của export | Quét `@` trước khi commit |
+| 10/12 | 6 | Sprint Review chỉ sửa ngày trong Test Plan | Cập nhật từng mục theo checklist §13.4 |
+| 13/12 | 6 | `#4` tự thành link trên GitHub | Viết "Run 4" |
+| 13/12 | 6 | Thêm dòng AI vào commit/PR của tester | Commit một dòng, PR `## What` + `## Jira` |
+| 13/12 | 6 | Bảng Markdown không hiện trong Obsidian (GitHub vẫn hiện) | Luôn để **1 dòng trống trước bảng** |
+
+**Điểm chưa nhất quán, sẽ chốt ở Sprint Review 2:** Compass §5.3 dùng thang S1 Blocker / S2 Critical / S3 Major / S4 Minor, trong khi Jira và S1-summary đang dùng label `sev-critical / sev-major / sev-minor`.
+
+[↑ Về mục lục](#mục-lục)
+
+---
+
+## 6. Nhật ký cập nhật
+| Ngày | Nội dung | PR |
+|---|---|---|
+| 13/12/2026 | Bản đầu: 6 phase STLC, case study M1/M5/GUI/M6, sổ tay sai lầm | LQ-53 |
+| 14/12/2026 | Mục lục có link + thời gian đọc, đánh số §2.1–§2.6, link "Về mục lục" cuối mỗi phần | LQ-53 |
+| _M8 Voucher_ | _thêm Decision table vào Phase 3, case study M8_ | |
+
+[↑ Về mục lục](#mục-lục)

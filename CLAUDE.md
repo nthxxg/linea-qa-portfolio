@@ -30,6 +30,7 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
 8. End of session: tick `[x]`, remind the intern to update the learning log and send the daily report (§12.1).
 9. **End of sprint (rule set 10/12):** the Sprint Review PR must update `docs/01-test-plan.md` section by section to match what really happened (checklist in Test Plan §13.4), rebuild the `.docx`, and include `docs/reports/S<n>_*` + `bug-reports/jira-export_S<n>.csv`. Updating only the dates is not enough.
 10. **Sprint record (rule set 11/12):** every sprint has `docs/reports/S<n>-planning.md`: inputs, gaps, discussions and decisions (who decided), goal, backlog with points, day plan, risks; decisions made during the sprint are added to it, and its Sprint Review section is filled at the end and linked from the Test Plan.
+11. **E2E playbook (rule set 13/12):** `docs/02-e2e-testing-playbook.md` records the real process per STLC phase (slide 02), with real examples, mistakes and interview questions. The last PR of every module updates it (case study row, new mistakes, new technique) and adds a line to its §6 change log. Every claim must point to a source (Jira key, Qase ID, PR, file).
 
 ## File formats (rule, set 02/12/2026)
 

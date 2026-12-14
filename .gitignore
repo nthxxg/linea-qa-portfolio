@@ -19,3 +19,6 @@ qase-import/
 
 # Qase export files (repo keeps only exports)
 qase-export/
+
+# Obsidian vault settings (personal, per machine)
+.obsidian/
