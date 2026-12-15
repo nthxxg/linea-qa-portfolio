@@ -1,0 +1,8 @@
+# Use this workspace to collaborate
+workspace:
+  id: c7e59100-8bc9-4ff3-826c-c55590b07a15
+
+localResources:
+  collections:
+    - ../api/Linea API – Auth
+    - ../api/Linea API – Cart

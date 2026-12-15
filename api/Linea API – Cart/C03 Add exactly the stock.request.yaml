@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{productId}}",
+      "variantId": "{{variantId}}",
+      "quantity": {{stockQtyNum}}
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Derived variables: computed from stockQty so this request also works alone
+      const s = Number(pm.environment.get("stockQty"));
+      pm.environment.set("stockQtyNum", s);
+      pm.environment.set("stockPlusOne", s + 1);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+      pm.test("201 added", () => { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: "LQ-37: if the line is here, the server has the cart, so 'cart not loaded on another browser' is an FE bug. LQ-32: read the material value in the console."
+url: "{{baseUrl}}/cart"
+method: GET
+headers:
+  Content-Type: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      const items = pm.response.json().data;
+      const line = items.find(i => i.variantId === pm.environment.get("variantId"));
+      console.log("variant attributes (LQ-32 material text):", JSON.stringify(line && line.variant && line.variant.attributes));
+      pm.test("LQ-37: server keeps the signed-in cart (1 line)", () => { pm.expect(line, "cart line").to.exist; });
+      pm.test("LQ-38: quantity in cart is not above stock", () => {
+        pm.expect(line.quantity).to.be.at.most(Number(pm.environment.get("stockQty")));
+      });
+    language: text/javascript
+order: 6000

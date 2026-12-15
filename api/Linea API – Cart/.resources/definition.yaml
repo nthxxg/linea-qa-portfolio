@@ -1,0 +1,2 @@
+$kind: collection
+description: LQ-42 part 1. Confirms the FE/BE cause of Sprint 1 cart bugs. Needs env vars productId, variantId, stockQty (from SQL in test-data). Run in order 00 → C07. C01 empties the qa user's cart first.

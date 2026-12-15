@@ -1,0 +1,2 @@
+$kind: collection
+description: "LQ-42 part 1. Confirms whether Sprint 1 Auth bugs live in the backend (BE) or the frontend (FE). Rule: tests assert the EXPECTED behaviour (PO decision), so a red test = the bug is in the API (BE). A green test on an FE bug = the API is right, so the bug is in the FE."

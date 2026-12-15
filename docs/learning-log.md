@@ -90,3 +90,14 @@
 - Done: classified case 157 (no trim, LQ-48); exploratory session #2 (E1–E4): bugs LQ-49 (sale price cannot be removed), LQ-50 (deleting a variant orphans cart rows and unlinks orders), LQ-51 ("Tạm tính" shows total), LQ-52 (out-of-stock size looks available); LQ-47 widened to every required field (sev-major); 5 regression cases LINEA-161..165; full Qase repository export (103 cases); Day plan v2 (5 h/day)
 - Learned: data testing – ask "where did this row come from?" (cuid ids hold a timestamp); a workaround (delete + re-create variant) can hide a second bug; bugs have no parent epic, label = module where the bug lives; Qase CSV steps must be JSON strings
 - Tomorrow: M8 Voucher – risk table, questions, story, decision table, P1 cases
+
+## D13 · 14/12/2026
+- Done: PR #19 (playbook, LQ-53); M8 Voucher (LQ-18): risk table from code, exploratory charter (2 real orders), story LQ-54 (7 AC), decisions D17–D22, 15 P1 cases LINEA-181..195, Run #5 M8 P1: 11 passed / 4 failed; bugs LQ-55..60 (2 critical: % cap ignored, fixed voucher > subtotal); Qase repository export (118 cases); PR #20 merged; Sprint 2 at 14/24 points
+- Learned: expected result = the behaviour the app must have, not its current behaviour (case 194); UI and DB can agree and still both be wrong, the oracle is what the customer was promised; read Payload/Response in DevTools to split FE from BE; a bug seen again = link the existing bug + comment, not a new ticket; test data and full SQL belong inside the case; severity (impact) vs priority (urgency)
+- Tomorrow: LQ-42 API tests part 1 in Postman (M1/M5, M8 per-user limit and scope)
+
+## D14 · 15/12/2026
+- Done: LQ-42 API part 1 in Postman (collections "Linea API – Auth" 12 requests, "Linea API – Cart" 9 requests, environment Line_local; Postman connected to Git, files in `api/`). Confirmed the layer of 9 Sprint 1 bugs: BE = LQ-25, LQ-27, LQ-28, LQ-30 (old access token valid up to 15 min after reset), LQ-38 (addToCart checks only the new quantity); FE = LQ-26, LQ-32, LQ-36, LQ-37. Cart run: 13 tests, 10 passed / 3 failed (all real bugs). "Confirmed by API" comments on the 9 bugs
+- Learned: REST + parts of an HTTP request/response; 401 vs 403; assert the reason (code/message), not only the status (false pass on a malformed body); check the API contract before calling a 404 a bug; never let AI "fix" a test expectation to match a bug; status colour is not the test result; one bug can turn several tests red (cascading failure); API returns a code ("White Gold"), the UI must show the label
+- Observations (not logged yet): error bodies include `stack` with local paths (NODE_ENV=development); unverified sign-in returns the full email in `meta`
+- Tomorrow: LQ-42 part 2 – M6 (shippingFee sent by client, guest without email, stack trace), M8 per-user limit and category scope, RBAC/IDOR, Newman HTML report, PR
