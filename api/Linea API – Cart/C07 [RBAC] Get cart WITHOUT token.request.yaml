@@ -1,0 +1,15 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/cart"
+method: GET
+headers:
+  Content-Type: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+      pm.test("401 without a token", () => { pm.response.to.have.status(401); });
+    language: text/javascript
+order: 8000

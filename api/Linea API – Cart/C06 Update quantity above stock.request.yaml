@@ -1,0 +1,31 @@
+$kind: http-request
+description: "Control check: updateItem does check stock (code reading). For a product with variants the API needs ?variantId= in the query, otherwise 404 (item not found)."
+url: "{{baseUrl}}/cart/{{productId}}?variantId={{variantId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "quantity": {{stockPlusOne}}
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Derived variables: computed from stockQty so this request also works alone
+      const s = Number(pm.environment.get("stockQty"));
+      pm.environment.set("stockQtyNum", s);
+      pm.environment.set("stockPlusOne", s + 1);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+      pm.test("400 above stock", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about stock, not a malformed body", () => { pm.expect(pm.response.json().message).to.match(/tồn kho/i); });
+    language: text/javascript
+order: 7000

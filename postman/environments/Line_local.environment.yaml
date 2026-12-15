@@ -1,0 +1,40 @@
+name: Line_local
+values:
+  - key: baseUrl
+    value: ''
+  - key: token
+    secret: true
+  - key: oldToken
+    secret: true
+  - key: qaUser
+    value: ''
+  - key: qaPassword
+    value: ''
+  - key: qaEmail
+    value: ''
+  - key: newPassword
+    secret: true
+  - key: resetToken
+    value: ''
+  - key: unverifiedUser
+    value: ''
+  - key: unverifiedPassword
+    secret: true
+  - key: disabledUser
+    value: ''
+  - key: disabledPassword
+    secret: true
+  - key: existingEmail
+    value: ''
+  - key: newEmail
+    value: ''
+  - key: productId
+    value: ''
+  - key: variantId
+    value: ''
+  - key: stockQty
+    value: ''
+  - key: stockQtyNum
+    value: ''
+  - key: stockPlusOne
+    value: ''

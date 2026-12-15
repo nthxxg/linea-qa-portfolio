@@ -242,6 +242,11 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 13/12 | 6 | Thêm dòng AI vào commit/PR của tester | Commit một dòng, PR `## What` + `## Jira` |
 | 13/12 | 6 | Bảng Markdown không hiện trong Obsidian (GitHub vẫn hiện) | Luôn để **1 dòng trống trước bảng** |
 | 14/12 | 6 | Squash merge lấy **tiêu đề PR** làm commit trên `main` (PR #19 thành "Docs/LQ-53-e2e-playbook") | Sửa tiêu đề PR thành dạng `type(LQ-n): summary` **trước** khi bấm merge |
+| 15/12 | 5 | Test API chỉ kiểm status 400; body hỏng (biến `{{stockPlusOne}}` chưa có) cũng trả 400, nên test xanh giả | Kiểm thêm **lý do**: `code` hoặc message (ví dụ "tồn kho"); biến dẫn xuất tự tính ở Pre-request của từng request |
+| 15/12 | 5 | Gọi `PUT /cart/:productId` thiếu `?variantId=` → 404, suýt tưởng bug | Trước khi kết luận 4xx là bug, đối chiếu API contract (docs/api-specification, Swagger, code route) |
+| 15/12 | 5 | Postman AI gợi ý "Fix: update test expectation" (đổi 400 thành 201) | Không bấm: sửa kỳ vọng cho khớp bug là che bug. Kỳ vọng = hành vi đúng |
+| 15/12 | 5 | Nhìn màu đỏ của mã 401 rồi tưởng test fail | Màu status code ≠ kết quả test; xem tab Test Results / Runner |
+| 15/12 | 5 | Đếm 1 bug thành 2 vì 1 request đỏ 2 test (C04) | Lỗi dây chuyền (cascading failure): báo cáo theo bug, không theo số ô đỏ |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -264,5 +269,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 14/12/2026 | §2.5: insight "FE = DB vẫn có thể cùng sai", oracle là lời hứa với khách (M8) | M8 |
 | 14/12/2026 | §5: bài học squash title (PR #19), bài học đọc Payload/Response để chia lỗi FE/BE (M8) | M8 |
 | 14/12/2026 | §3: case study M8 Voucher (Run #5, bug LQ-55..60) | M8 |
+| 15/12/2026 | §5: 5 bài học API test Postman (kiểm lý do, API contract, AI fix, màu status, lỗi dây chuyền) | LQ-42 |
 
 [↑ Về mục lục](#mục-lục)

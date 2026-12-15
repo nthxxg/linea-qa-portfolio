@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/auth/signup"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{existingEmail}}",
+      "username": "api_dup_check",
+      "password": "Test@123",
+      "firstName": "Api",
+      "lastName": "Test"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-28: duplicate email returns 409 Conflict", () => { pm.response.to.have.status(409); });
+    language: text/javascript
+order: 6000

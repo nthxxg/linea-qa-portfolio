@@ -1,0 +1,34 @@
+$kind: http-request
+description: "Expected 400. Code reading: cartService.addToCart compares only the NEW quantity with stock, then increments, so it likely answers 201."
+url: "{{baseUrl}}/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{productId}}",
+      "variantId": "{{variantId}}",
+      "quantity": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Derived variables: computed from stockQty so this request also works alone
+      const s = Number(pm.environment.get("stockQty"));
+      pm.environment.set("stockQtyNum", s);
+      pm.environment.set("stockPlusOne", s + 1);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-38: API refuses because cart + new quantity > stock (400)", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about stock, not a malformed body", () => { pm.expect(pm.response.json().message).to.match(/tồn kho/i); });
+    language: text/javascript
+order: 5000

@@ -1,0 +1,19 @@
+$kind: http-request
+description: Run 00 first. This copies {{token}} into {{oldToken}} = the 'other session' that must be signed out after a password reset.
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  Content-Type: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.environment.set("oldToken", pm.environment.get("token"));
+      pm.test("old session works before reset", () => { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 9000

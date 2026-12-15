@@ -1,0 +1,16 @@
+$kind: http-request
+description: Uses the refreshToken cookie Postman saved at sign-in (request 00). Expected 401 because reset deleted it.
+url: "{{baseUrl}}/auth/refresh-token"
+method: POST
+headers:
+  Content-Type: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-30: refresh token of the old session no longer works (401)", () => { pm.response.to.have.status(401); });
+    language: text/javascript
+order: 13000

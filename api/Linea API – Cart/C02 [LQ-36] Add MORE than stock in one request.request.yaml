@@ -1,0 +1,34 @@
+$kind: http-request
+description: "If GREEN: the API refuses correctly, so LQ-36 (UI shows success and caps silently) is an FE bug."
+url: "{{baseUrl}}/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{productId}}",
+      "variantId": "{{variantId}}",
+      "quantity": {{stockPlusOne}}
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Derived variables: computed from stockQty so this request also works alone
+      const s = Number(pm.environment.get("stockQty"));
+      pm.environment.set("stockQtyNum", s);
+      pm.environment.set("stockPlusOne", s + 1);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-36: API refuses quantity above stock (400)", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about stock, not a malformed body", () => { pm.expect(pm.response.json().message).to.match(/tồn kho/i); });
+    language: text/javascript
+order: 3000
