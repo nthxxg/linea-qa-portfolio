@@ -1,0 +1,32 @@
+$kind: http-request
+description: "Setup for V09. A guest (no token) with email guest.api@example.com uses the 1-per-customer code. Expected 201."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{m8ProductId}}", "variantId": "{{m8VariantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi",
+      "shippingFee": 30000,
+      "voucherCode": "{{pctCode}}",
+      "guestEmail": "guest.api@example.com"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("201 first guest order", () => { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 4200

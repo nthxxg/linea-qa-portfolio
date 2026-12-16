@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Control, expected GREEN: the server refuses a 50,000 subtotal (minimum is 100,000). If green, LQ-60 (code stays applied after the cart drops below the minimum) is an FE bug: the FE does not check again."
+url: "{{baseUrl}}/vouchers/validate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    { "code": "{{pctCode}}", "subtotal": 50000 }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("400 below the minimum order", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the minimum order value", () => { pm.expect(pm.response.json().message).to.match(/tối thiểu/i); });
+    language: text/javascript
+order: 3200

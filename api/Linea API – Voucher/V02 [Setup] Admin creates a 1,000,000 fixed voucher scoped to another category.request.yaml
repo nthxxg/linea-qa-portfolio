@@ -1,0 +1,43 @@
+$kind: http-request
+description: "Setup. Creates QA_API_FIX_<time>: fixed 1,000,000, valid ONLY for category {{otherCategoryId}} (a category that does not contain the test product). Saves fixCode and fixId."
+url: "{{baseUrl}}/vouchers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "{{fixCode}}",
+      "type": "FIXED_AMOUNT",
+      "value": 1000000,
+      "categoryIds": ["{{otherCategoryId}}"],
+      "validFrom": "{{vFrom}}",
+      "validTo": "{{vTo}}",
+      "isActive": true
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const now = Date.now();
+      pm.environment.set("vFrom", new Date(now - 60 * 1000).toISOString());
+      pm.environment.set("vTo", new Date(now + 7 * 24 * 3600 * 1000).toISOString());
+      pm.environment.set("fixCode", "QA_API_FIX_" + now);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("201 voucher created", () => { pm.response.to.have.status(201); });
+      if (pm.response.code === 201) {
+        pm.environment.set("fixId", pm.response.json().data.id);
+      } else {
+        // Setup failed: stop the run so later requests cannot give false greens
+        pm.execution.setNextRequest(null);
+      }
+    language: text/javascript
+order: 2100

@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **14/12/2026**, sau M8 Voucher (Run #5).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **16/12/2026**, sau API test Postman + Newman (LQ-42).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -137,6 +137,11 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
    ```
 4. Nạp thêm hàng qua trang admin `/quan-tri/kho-hang` → "Điều chỉnh". Không UPDATE tay trong DB, vì như vậy chỉ sửa 1 bảng và để lệch lịch sử kho.
 5. **Giữ nguyên dữ liệu cũ** giữa các Run (D10). Case chỉ đọc đơn mới nhất và so sánh trước/sau.
+6. **Kiểm tra sẵn sàng dữ liệu (test data readiness check, CLAUDE.md rule 12, chốt 16/12):** trước mỗi lần chạy, lập bảng *mục dữ liệu · cần bao nhiêu · hiện có · đạt?* từ **một câu SQL**, rồi tester xác nhận mới chạy.
+   - **Đủ để retest:** cần = lượng 1 lần chạy dùng × 2 + 1. Ví dụ folder Postman Checkout tạo 5 đơn, nên kho biến thể cần ≥ 11.
+   - **Đúng chỗ:** tồn kho và giá tính **theo biến thể**, không theo số tổng của sản phẩm trên trang admin. Giá khách trả = giá KM cấp sản phẩm nếu thấp hơn giá biến thể (`utils/pricing.ts`).
+   - **Tồn tại:** kiểm dữ liệu có thật trước khi viết bước cần nó (16/12: DB chưa có đơn của thành viên nào ngoài qa_a, nên test IDOR phải dùng đơn khách).
+   - **Không sửa dữ liệu cho vừa điều kiện:** chọn dữ liệu khác. Mọi thay đổi dữ liệu phải thống nhất trước và ghi vào learning-log (ai, sửa gì, trước → sau).
 
 **Lỗi hay gặp:** tồn kho của biến thể test giảm dần qua các case · thao tác admin giữa chừng làm hỏng dữ liệu test (xem LQ-50).
 **Insight thực tế:** ghi commit hash của app vào mô tả Run trên Qase (Test Plan §6.2.1). Khi dev hỏi "bản nào?", bạn trả lời được ngay.
@@ -192,6 +197,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 ---
 
 ## 3. Case study theo module (số liệu thật)
+
 | Module · ngày | Phase nổi bật | Kỹ thuật | Kết quả | Bài học |
 |---|---|---|---|---|
 | **M1 Auth** · 03–06/12 · LQ-14 | Review story (12 câu hỏi Q0–Q11), 62 case (W1) | EP, BVA, Use case, State transition, Error guessing | Run #1 P1: 23 case, 14 Passed / 9 Failed · bug LQ-25..30 (LQ-30 critical: đặt lại mật khẩu không đăng xuất các phiên khác) | Thiết kế kỹ nhưng chậm (4 ngày); cần cắt theo rủi ro |
@@ -199,6 +205,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **GUI checklist** · 10/12 · LQ-20 | Checklist theo Test Plan §5.2.4 | Checklist-based (ISTQB 4.4.3) | Bug LQ-39..41 | Mục "được phép?" trong checklist là sự thật cần kiểm, không phải ý kiến |
 | **M6 Checkout** · 12–13/12 · LQ-17 | Bảng rủi ro, 2 charter, 3 quyết định PO, story LQ-45 | Use case, EP, BVA (9/10/11 số), data testing | 11 case LINEA-150..160 · Run #4: 8 Passed / 3 Failed · bug LQ-46..52 · regression LINEA-161..165 · PR #18 | Phần lớn bug nằm ở dữ liệu nhập và toàn vẹn dữ liệu, không ở luồng chính |
 | **M8 Voucher** · 14/12 · LQ-18 | Bảng rủi ro V1–V10 từ code, 1 charter khám phá (2 đơn thật), 3 quyết định PO (D18–D20), story LQ-54 | Decision table, BVA, EP, data testing (SQL đối chiếu tiền) | 15 case LINEA-181..195 · Run #5: 11 Passed / 4 Failed · bug LQ-55..60 (2 critical sai tiền) | API kiểm mã trả thiếu `maxDiscount`/`minOrderValue` nên 1 lỗi thiết kế sinh ra 2 bug; FE = DB vẫn có thể cùng sai, oracle là lời hứa với khách |
+| **API Postman + Newman** · 15–16/12 · LQ-42 | 4 collection (Auth, Cart, Checkout, Voucher) gọi thẳng API để chia lỗi FE/BE; kiểm tra sẵn sàng dữ liệu (rule 12) | API testing, RBAC, IDOR, parameter tampering, control test (test xanh chứng minh BE đúng) | Newman 16/12: Cart 13 assertion/3 fail, Checkout 17/6, Voucher 23/8, khớp 100% dự đoán · tầng lỗi: BE = LQ-25, 27, 28, 30, 38, 46, 47, 48, 55, 56, 57; FE = LQ-26, 32, 36, 37, 60 · bug mới LQ-61 (phí ship lấy từ client, critical), LQ-62..64 · báo cáo HTML `evidence/LQ-42/` | 4 lần chạy hỏng vì dữ liệu (kho hết, giá bị sửa, token): kiểm dữ liệu trước khi chạy và đọc lý do của mọi ô xanh |
 
 **Sprint 1 tổng:** 87 case, đã chạy 48 (55%), Passed 30 / Failed 18, 14 bug (2 critical, 6 major, 6 minor). Khuyến nghị: *chưa sẵn sàng phát hành* khi còn 2 bug critical ([S1-summary](reports/S1-summary.md)).
 
@@ -207,13 +214,14 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 ---
 
 ## 4. Full-stack: các tầng test theo sách Full Stack Testing
+
 | Tầng (FST) | Ở Linea | Trạng thái |
 |---|---|---|
 | Ch2 Manual exploratory | Charter M5, M6 | ✅ Đang dùng mỗi module |
 | Ch5 Data testing | SQL đối chiếu giao diện và DB | ✅ Đang dùng |
 | Ch6 Visual | GUI checklist (thủ công) | ✅ Sprint 1 |
-| Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35; lộ stack trace; IDOR | ⏳ API 15–16/12 (LQ-42) |
-| API (Postman + Newman) | Xác nhận lỗi ở FE hay BE | ⏳ 15–16/12 |
+| Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12) |
+| API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML | ✅ LQ-42 (15–16/12) |
 | Ch3 Automated functional + Ch4 Continuous testing | Playwright + GitHub Actions | ⏳ Sprint 3 (18–25/12) |
 
 [↑ Về mục lục](#mục-lục)
@@ -221,6 +229,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 ---
 
 ## 5. Sổ tay sai lầm đã gặp
+
 | Ngày | Phase | Sai lầm | Cách tránh |
 |---|---|---|---|
 | 06/12 | 1 | Tin tài liệu app (chỉ đúng khoảng 40%) | Dùng nhiều nguồn sự thật, PO quyết định |
@@ -247,6 +256,14 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 15/12 | 5 | Postman AI gợi ý "Fix: update test expectation" (đổi 400 thành 201) | Không bấm: sửa kỳ vọng cho khớp bug là che bug. Kỳ vọng = hành vi đúng |
 | 15/12 | 5 | Nhìn màu đỏ của mã 401 rồi tưởng test fail | Màu status code ≠ kết quả test; xem tab Test Results / Runner |
 | 15/12 | 5 | Đếm 1 bug thành 2 vì 1 request đỏ 2 test (C04) | Lỗi dây chuyền (cascading failure): báo cáo theo bug, không theo số ô đỏ |
+| 16/12 | 4 | Câu SQL lấy giá biến thể (8,9 triệu) nên tester tưởng sai điều kiện, tự sửa giá sản phẩm cho vừa | Giá khách trả đọc ở `order_items."unitPrice"` hoặc logic giá; không sửa dữ liệu cho vừa điều kiện, chọn dữ liệu khác; sửa thì ghi trước → sau (rule 12) |
+| 16/12 | 4 | Viết bước IDOR cần "đơn của thành viên khác" khi DB chưa có đơn nào như vậy | Kiểm dữ liệu tồn tại trước khi viết bước (rule 12) |
+| 16/12 | 5 | Kho biến thể hết sau folder Checkout, nên lần chạy Cart và Voucher cho **xanh giả** (C04, V07, V09, V10 từ chối vì "không đủ tồn kho") | Đọc message của mọi ô xanh; chuẩn bị dữ liệu × 2 + 1 cho retest; test kiểm cả lý do |
+| 16/12 | 5 | Request setup (tạo voucher) lỗi 401 nhưng Runner vẫn chạy tiếp, sinh kết quả rác | Setup lỗi thì dừng run: `pm.execution.setNextRequest(null)` |
+| 15/12 | 6 | PR chỉ có 1 commit: ô squash lấy **commit message**, không lấy tiêu đề PR (PR #21) | Trước khi merge, đọc lại ô squash và sửa thành `type(LQ-n): summary` |
+| 16/12 | 5 | Postman v12 nối Git lưu collection dạng YAML, không có nút Export, Newman không đọc được | Chuyển YAML sang JSON v2.1 bằng `tools/postman-yaml-to-v21.py` (ra `newman/`, gitignore); chạy lại script sau mỗi lần sửa YAML |
+| 16/12 | 5 | Lần chạy Newman đầu: mọi request `[errored] request url is empty`, 22 ô đỏ | `errored` = request **không được gửi** (lỗi công cụ), khác `failed` (app trả sai). Nhìn `total data received: 0B` là biết; sửa công cụ rồi chạy lại, không log bug |
+| 16/12 | 6 | Báo cáo HTML có thể lộ mật khẩu/token trong body hoặc biến env | htmlextra `--reporter-htmlextra-skipSensitiveData` + `--reporter-htmlextra-skipEnvironmentVars`, rồi `grep` file HTML tìm email/`eyJ` trước khi commit |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -255,6 +272,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 ---
 
 ## 6. Nhật ký cập nhật
+
 | Ngày | Nội dung | PR |
 |---|---|---|
 | 13/12/2026 | Bản đầu: 6 phase STLC, case study M1/M5/GUI/M6, sổ tay sai lầm | LQ-53 |
@@ -270,5 +288,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 14/12/2026 | §5: bài học squash title (PR #19), bài học đọc Payload/Response để chia lỗi FE/BE (M8) | M8 |
 | 14/12/2026 | §3: case study M8 Voucher (Run #5, bug LQ-55..60) | M8 |
 | 15/12/2026 | §5: 5 bài học API test Postman (kiểm lý do, API contract, AI fix, màu status, lỗi dây chuyền) | LQ-42 |
+| 16/12/2026 | §2.4 bước 6 + CLAUDE.md rule 12: kiểm tra sẵn sàng dữ liệu trước mỗi lần chạy (đủ × 2 + 1, đúng biến thể, tồn tại, không sửa cho vừa); §5: 4 bài học dữ liệu test | LQ-42 |
+| 16/12/2026 | §3: case study API (LQ-42); §4: Security + API thành ✅; §5: squash 1 commit, Postman v12 không export, errored ≠ failed, che dữ liệu nhạy cảm trong báo cáo; thêm dòng trống trước bảng (Obsidian) | LQ-42 |
 
 [↑ Về mục lục](#mục-lục)

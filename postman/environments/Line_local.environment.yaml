@@ -38,3 +38,31 @@ values:
     value: ''
   - key: stockPlusOne
     value: ''
+  - key: otherOrderId
+    value: ''
+  - key: adminUser
+    value: ''
+  - key: adminToken
+    secret: true
+  - key: otherCategoryId
+    value: ''
+  - key: pctCode
+    value: ''
+  - key: pctCodeLower
+    value: ''
+  - key: pctId
+    value: ''
+  - key: fixCode
+    value: ''
+  - key: fixId
+    value: ''
+  - key: vFrom
+    value: ''
+  - key: vTo
+    value: ''
+  - key: adminPassword
+    secret: true
+  - key: m8ProductId
+    value: ''
+  - key: m8VariantId
+    value: ''

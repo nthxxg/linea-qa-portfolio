@@ -1,0 +1,32 @@
+$kind: http-request
+description: "Control test, expected GREEN: the server refuses an order above stock (Run 4 case 160 passed in the UI)."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{productId}}", "variantId": "{{variantId}}", "quantity": 9999 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("400: quantity above stock is refused", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about stock", () => { pm.expect(pm.response.text()).to.match(/tồn kho|hết hàng|stock/i); });
+    language: text/javascript
+order: 7000

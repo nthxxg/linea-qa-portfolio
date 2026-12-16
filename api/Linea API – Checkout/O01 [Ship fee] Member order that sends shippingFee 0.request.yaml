@@ -1,0 +1,35 @@
+$kind: http-request
+description: "The UI always charges 30,000 shipping, but the browser sends the fee in the request. If RED: the server trusts the fee the client sends (parameter tampering), so anyone can skip shipping. Money bug."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{productId}}", "variantId": "{{variantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi",
+      "shippingFee": 0
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("201 order created", () => { pm.response.to.have.status(201); });
+      pm.test("Server charges the real shipping fee (30,000), not the 0 sent by the client", () => {
+        pm.expect(pm.response.json().data.shippingFee).to.eql(30000);
+      });
+    language: text/javascript
+order: 2000

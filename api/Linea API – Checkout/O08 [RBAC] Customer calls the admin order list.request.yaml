@@ -1,0 +1,16 @@
+$kind: http-request
+description: "RBAC check, expected GREEN. GET /orders is for ADMIN and STAFF only. A CUSTOMER token must get 403."
+url: "{{baseUrl}}/orders"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("RBAC: customer cannot list all orders (403)", () => { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 9000

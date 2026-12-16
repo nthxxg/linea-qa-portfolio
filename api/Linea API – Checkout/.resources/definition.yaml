@@ -1,0 +1,2 @@
+$kind: collection
+description: "LQ-42 part 2 (M6 Checkout). Calls POST /orders directly to find which layer (FE or BE) owns each checkout bug, and checks 2 security rules (RBAC, IDOR). Needs env vars productId, variantId (stock at least 10), otherOrderId (from SQL). Run in order 00 → O08. O01–O05 each create 1 COD order (stock goes down by 1)."
