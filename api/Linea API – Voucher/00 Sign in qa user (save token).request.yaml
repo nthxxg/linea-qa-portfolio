@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Signs in the verified QA user (CUSTOMER) and stores {{token}}. Token lives 15 minutes."
+url: "{{baseUrl}}/auth/signin"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{qaUser}}",
+      "password": "{{qaPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("200 and returns an access token", () => { pm.response.to.have.status(200); });
+      pm.environment.set("token", pm.response.json().data.accessToken);
+    language: text/javascript
+order: 1000

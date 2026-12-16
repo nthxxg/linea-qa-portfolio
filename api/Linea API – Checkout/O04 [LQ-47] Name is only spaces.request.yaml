@@ -1,0 +1,34 @@
+$kind: http-request
+description: "PO rule: a required field with only spaces counts as empty. If RED: the server accepts it, so LQ-47 is in the BE too (z.string().min(1) counts spaces)."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{productId}}", "variantId": "{{variantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "   ",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-47: API refuses a name made only of spaces (400)", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the name", () => {
+        pm.expect(pm.response.text()).to.match(/name|tên/i);
+      });
+    language: text/javascript
+order: 5000

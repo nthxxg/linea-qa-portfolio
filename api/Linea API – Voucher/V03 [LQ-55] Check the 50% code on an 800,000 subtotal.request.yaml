@@ -1,0 +1,24 @@
+$kind: http-request
+description: "If RED: the check-code API returns a 400,000 discount and no maxDiscount, so the FE cannot apply the 50,000 cap. Root cause of LQ-55 is in the BE."
+url: "{{baseUrl}}/vouchers/validate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    { "code": "{{pctCode}}", "subtotal": 800000 }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("200 code is valid", () => { pm.response.to.have.status(200); });
+      const v = (pm.response.json().data || {}).voucher || {};
+      pm.test("LQ-55: discount is capped at 50,000", () => { pm.expect(v.discountAmount).to.be.at.most(50000); });
+    language: text/javascript
+order: 3000

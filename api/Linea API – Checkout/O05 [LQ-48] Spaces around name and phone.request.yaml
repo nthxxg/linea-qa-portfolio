@@ -1,0 +1,34 @@
+$kind: http-request
+description: "PO rule: the server trims spaces before saving. If RED: the saved name/phone keep the spaces, so LQ-48 is in the BE."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{productId}}", "variantId": "{{variantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "  Lan    Tran  ",
+      "recipientPhone": "  0912345678  ",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("201 order created", () => { pm.response.to.have.status(201); });
+      const d = pm.response.json().data || {};
+      pm.test("LQ-48: saved phone has no spaces around it", () => { pm.expect(d.recipientPhone).to.eql("0912345678"); });
+      pm.test("LQ-48: saved name has no spaces around it", () => { pm.expect(d.recipientName).to.eql(String(d.recipientName).trim()); });
+    language: text/javascript
+order: 6000

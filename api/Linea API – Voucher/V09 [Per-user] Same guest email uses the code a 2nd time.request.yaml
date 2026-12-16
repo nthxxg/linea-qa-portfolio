@@ -1,0 +1,33 @@
+$kind: http-request
+description: "If RED: the server skips the per-user limit for guests (code: 'skip for guest orders'), so one person can reuse a 1-per-customer code without limit by checking out as a guest. Needs a PO decision: limit guests by email."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{m8ProductId}}", "variantId": "{{m8VariantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi",
+      "shippingFee": 30000,
+      "voucherCode": "{{pctCode}}",
+      "guestEmail": "guest.api@example.com"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("400 the same guest email cannot use the code again", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the per-user limit, not stock or an invalid code", () => { pm.expect(pm.response.json().message).to.match(/giới hạn/i); });
+    language: text/javascript
+order: 4300

@@ -1,0 +1,26 @@
+$kind: http-request
+description: "PO decision D19: codes are not case-sensitive. If RED: the server refuses the lower-case code, so LQ-57 is in the BE (the UI only shows upper case with CSS)."
+url: "{{baseUrl}}/vouchers/validate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    { "code": "{{pctCodeLower}}", "subtotal": 800000 }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.environment.set("pctCodeLower", String(pm.environment.get("pctCode")).toLowerCase());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-57: lower-case code is accepted (200)", () => { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 3100

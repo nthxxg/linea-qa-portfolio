@@ -1,0 +1,2 @@
+$kind: collection
+description: "LQ-42 part 2 (M8 Voucher). Finds the layer (FE or BE) of LQ-55/56/57/60 and tests 2 rules the admin form cannot set: per-user limit and category scope. V01/V02 create fresh vouchers with a unique code each run; V12 switches them off at the end. Needs env vars qaUser/qaPassword, adminUser/adminPassword (secret), m8ProductId + m8VariantId (Lắc tay Bạc đính đá 060275, VTB-001-36-SILV, 800,000, same product as Run 5) and otherCategoryId (a category that is NOT Vòng Tay), all from SQL. Run in order 00 → V12. Creates up to 5 COD orders (stock −5)."

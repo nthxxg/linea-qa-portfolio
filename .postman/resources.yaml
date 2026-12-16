@@ -6,3 +6,5 @@ localResources:
   collections:
     - ../api/Linea API – Auth
     - ../api/Linea API – Cart
+    - ../api/Linea API – Checkout
+    - ../api/Linea API – Voucher

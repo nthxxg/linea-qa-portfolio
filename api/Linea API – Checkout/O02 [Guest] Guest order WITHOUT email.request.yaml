@@ -1,0 +1,32 @@
+$kind: http-request
+description: "No token = guest. The checkout UI makes email required for guests (AC of LQ-45). If RED: the API accepts a guest order with no email, so the customer gets no confirmation and cannot be contacted. The UI rule exists only in the FE."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{productId}}", "variantId": "{{variantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("400: a guest must give an email", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the email, not a malformed body", () => {
+        pm.expect(pm.response.text()).to.match(/email/i);
+      });
+    language: text/javascript
+order: 3000

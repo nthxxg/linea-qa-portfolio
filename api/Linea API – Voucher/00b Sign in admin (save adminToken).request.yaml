@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Signs in the ADMIN account and stores {{adminToken}}. Needed to create vouchers with fields the admin form does not have (per-user limit, category scope)."
+url: "{{baseUrl}}/auth/signin"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{adminUser}}",
+      "password": "{{adminPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("200 and returns an access token", () => { pm.response.to.have.status(200); });
+      pm.environment.set("adminToken", pm.response.json().data.accessToken);
+    language: text/javascript
+order: 1100

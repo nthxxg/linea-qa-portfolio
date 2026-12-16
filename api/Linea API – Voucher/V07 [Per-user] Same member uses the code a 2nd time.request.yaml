@@ -1,0 +1,34 @@
+$kind: http-request
+description: "Control, expected GREEN: usageLimitPerUser = 1, so the 2nd order by the same member is refused. Only the API can set this limit (the admin form has no field)."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{m8ProductId}}", "variantId": "{{m8VariantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi",
+      "shippingFee": 30000,
+      "voucherCode": "{{pctCode}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("400 second use is refused", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the per-user limit", () => { pm.expect(pm.response.json().message).to.match(/giới hạn/i); });
+    language: text/javascript
+order: 4100

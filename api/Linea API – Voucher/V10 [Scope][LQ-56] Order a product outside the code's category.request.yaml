@@ -1,0 +1,40 @@
+$kind: http-request
+description: "Two checks in one order. (1) Scope: the code is only for {{otherCategoryId}}, so the server should refuse it (400). (2) If it is accepted anyway: LQ-56 (D17) says the discount is capped at the subtotal and shipping is still paid."
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [{ "productId": "{{m8ProductId}}", "variantId": "{{m8VariantId}}", "quantity": 1 }],
+      "paymentMethod": "COD",
+      "recipientName": "Lan Tran",
+      "recipientPhone": "0912345678",
+      "shippingProvince": "Hồ Chí Minh",
+      "shippingDistrict": "Quận 1",
+      "shippingWard": "Phường Bến Nghé",
+      "shippingAddress": "12 Lê Lợi",
+      "shippingFee": 30000,
+      "voucherCode": "{{fixCode}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("Scope: code for another category is refused (400)", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the category scope, not stock or an invalid code", () => { pm.expect(String(pm.response.json().message)).to.not.match(/tồn kho|không hợp lệ|hết hạn/i); });
+      if (pm.response.code === 201) {
+        const d = pm.response.json().data;
+        const sub = d.items.reduce((s, i) => s + i.totalPrice, 0);
+        pm.test("LQ-56: discount is not larger than the subtotal", () => { pm.expect(d.discountAmount).to.be.at.most(sub); });
+        pm.test("LQ-56: shipping is still paid (total = 30,000)", () => { pm.expect(d.totalAmount).to.eql(30000); });
+      }
+    language: text/javascript
+order: 4400

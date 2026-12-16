@@ -32,6 +32,12 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
 10. **Sprint record (rule set 11/12):** every sprint has `docs/reports/S<n>-planning.md`: inputs, gaps, discussions and decisions (who decided), goal, backlog with points, day plan, risks; decisions made during the sprint are added to it, and its Sprint Review section is filled at the end and linked from the Test Plan.
 11. **E2E playbook (rule set 13/12):** `docs/02-e2e-testing-playbook.md` records the real process per STLC phase (slide 02), with real examples, mistakes and interview questions. The last PR of every module updates it (case study row, new mistakes, new technique) and adds a line to its §6 change log. Every claim must point to a source (Jira key, Qase ID, PR, file). **Extended 14/12 (Thong):** do not wait for the module's last PR. Whenever any task teaches the intern something important (a technique, a tool trick, a mistake, a process lesson), add it to the playbook in that same task (the matching §2 phase, §4 or §5) with a §6 change-log line, and tell the intern what was added.
 
+12. **Test data readiness (rule set 16/12, Thong):** before any run that uses input data (UI, API, SQL, automation), Claude prepares and agrees the test data with the intern first:
+    - **Inventory:** read the code and schema, then give ONE SQL that shows every data item the run needs and its current value (stock per variant SKU, the price the customer is really charged, account state, vouchers, ids for env vars). Check that the data exists before writing a step that needs it.
+    - **Enough for a retest:** needed amount = what one run uses × 2 + 1 (one retest plus a spare). State what one run uses (e.g. Checkout folder = 5 units of stock).
+    - **Fits every precondition** (price range, category, active, stock per variant, not per product). If it does not fit, pick other data. Never ask the intern to edit data to fit a condition. Any data change is agreed first and logged in the learning log (who, what, before → after).
+    - **Agree before running:** post a short readiness table (item · needed · current · OK?) and wait for the intern's OK. After the run, re-check and restore what was used.
+
 ## File formats (rule, set 02/12/2026)
 
 1. **Tabular data = `.csv` only.** Never create a new `.xlsx` / `.xls` / `.ods` file in this repo, even when a template is Excel. Convert the template to one CSV per sheet instead (e.g. test cases, traceability, bug list, sprint summary, GUI checklist). If an Excel file is truly unavoidable, ask the intern first.

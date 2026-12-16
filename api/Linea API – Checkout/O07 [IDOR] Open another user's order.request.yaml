@@ -1,0 +1,17 @@
+$kind: http-request
+description: "IDOR check, expected GREEN. The qa user asks for an order that belongs to someone else ({{otherOrderId}} from SQL). The server must answer 404 (as if it does not exist) and never return the order."
+url: "{{baseUrl}}/orders/me/{{otherOrderId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("IDOR: another user's order is not returned (404)", () => { pm.response.to.have.status(404); });
+      pm.test("Body has no order data", () => { pm.expect(pm.response.text()).to.not.include("recipientPhone"); });
+    language: text/javascript
+order: 8000
