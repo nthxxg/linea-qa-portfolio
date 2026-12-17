@@ -1,0 +1,31 @@
+case_id,jira_bug,source
+71,LQ-28,Run #1
+73,LQ-28,Run #1
+88,LQ-28,Run #1
+90,LQ-25,Run #1
+91,LQ-25,Run #1
+100,LQ-29,Run #1
+103,LQ-26,Run #1
+104,LQ-27,Run #1
+123,LQ-30,Run #1
+129,LQ-36,Run #2
+130,LQ-36,Run #2
+143,LQ-37,Run #2 (blocked by)
+144,LQ-37,Run #2
+145,LQ-37,Run #2
+146,LQ-35,Run #2
+147,LQ-35,Run #2
+142,LQ-37,Run #3
+149,LQ-38,Run #3
+156,LQ-47,Run #4
+157,LQ-48,Run #4
+159,LQ-46,Run #4
+161,LQ-47,Regression (not run)
+162,LQ-49,Regression (not run)
+163,LQ-50,Regression (not run)
+164,LQ-51,Regression (not run)
+165,LQ-52,Regression (not run)
+182,LQ-55,Run #5
+185,LQ-56,Run #5
+189,LQ-60,Run #5
+194,LQ-57,Run #5

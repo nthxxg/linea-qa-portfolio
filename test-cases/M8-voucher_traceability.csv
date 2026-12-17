@@ -1,0 +1,8 @@
+Story,AC,Covered,Cases,Case count,Run,Passed,Failed,Not run,AC result,Bugs,Note
+LQ-54,AC1,Yes,LINEA-181 LINEA-182 LINEA-183,3,Run #5,2,1,0,Failed,LQ-55,
+LQ-54,AC2,Yes,LINEA-184 LINEA-185,2,Run #5,1,1,0,Failed,LQ-56,
+LQ-54,AC3,Yes,LINEA-186,1,Run #5,1,0,0,Passed,,
+LQ-54,AC4,Yes,LINEA-187 LINEA-188 LINEA-189,3,Run #5,2,1,0,Failed,LQ-60,
+LQ-54,AC5,Yes,LINEA-190 LINEA-191 LINEA-192 LINEA-193,4,Run #5,4,0,0,Passed,,
+LQ-54,AC6,Yes,LINEA-194,1,Run #5,0,1,0,Failed,LQ-57,
+LQ-54,AC7,Yes,LINEA-195,1,Run #5,1,0,0,Passed,,
