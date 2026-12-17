@@ -342,7 +342,16 @@ Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module 
 **Walkthroughs** `docs/walkthroughs/W<n>-*.md`: one per AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question); the tester's review findings are recorded in it.
 
 ### 7.6.4 Traceability Matrices
-Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase export at the end of each module → `test-cases/<module>_traceability.csv`. **Not yet produced for M1 and M5** (carried over to Sprint 2).
+Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase exports by `python3 tools/build-traceability.py` → `test-cases/<module>_traceability.csv` (one row per AC: cases, last run result, bugs, *Covered*). Case → bug links come from the Qase defects and live in `test-cases/case-defect-links.csv`; the backward matrix (bug → case, charter or API request that found it) is `test-cases/defect_traceability.csv`. Produced 17/12 (LQ-43) for M1, M5, M6, M8.
+
+| Module | AC with ≥ 1 case | AC executed | AC failed |
+|---|---|---|---|
+| M1 Auth | 20/20 | 16/20 | 6 |
+| M5 Cart | 20/21 (LQ-31 AC7 has no case) | 20/21 | 6 |
+| M6 Checkout | 7/7 | 7/7 | 2 |
+| M8 Voucher | 7/7 | 7/7 | 4 |
+
+Gaps found: LQ-31 AC7 has no case; the critical bug LQ-30 was found by LINEA-123, which traces to BR-15 only (no AC); 10 of 31 bugs were found outside Qase cases (charters, GUI checklist, Postman) and have no case yet; regression cases LINEA-161..165 are designed but not run.
 
 ---
 

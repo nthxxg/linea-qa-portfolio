@@ -1,0 +1,32 @@
+Jira bug,Found by,Test cases,Has test case
+LQ-25,Run #1,LINEA-90 LINEA-91,Yes
+LQ-26,Run #1,LINEA-103,Yes
+LQ-27,Run #1,LINEA-104,Yes
+LQ-28,Run #1,LINEA-71 LINEA-73 LINEA-88,Yes
+LQ-29,Run #1,LINEA-100,Yes
+LQ-30,Run #1,LINEA-123,Yes
+LQ-32,Exploratory charter M5 (07/12),,No
+LQ-35,Run #2,LINEA-146 LINEA-147,Yes
+LQ-36,Run #2,LINEA-129 LINEA-130,Yes
+LQ-37,Run #2; Run #2 (blocked by); Run #3,LINEA-143 LINEA-144 LINEA-145 LINEA-142,Yes
+LQ-38,Run #3,LINEA-149,Yes
+LQ-39,GUI checklist (LQ-20),,No
+LQ-40,GUI checklist (LQ-20),,No
+LQ-41,GUI checklist (LQ-20),,No
+LQ-46,Run #4,LINEA-159,Yes
+LQ-47,Regression (not run); Run #4,LINEA-156 LINEA-161,Yes
+LQ-48,Run #4,LINEA-157,Yes
+LQ-49,Exploratory charter #2 M6 (13/12),LINEA-162,Yes
+LQ-50,Exploratory charter #2 M6 (13/12),LINEA-163,Yes
+LQ-51,Exploratory charter #2 M6 (13/12),LINEA-164,Yes
+LQ-52,Exploratory charter #2 M6 (13/12),LINEA-165,Yes
+LQ-55,Run #5,LINEA-182,Yes
+LQ-56,Run #5,LINEA-185,Yes
+LQ-57,Run #5,LINEA-194,Yes
+LQ-58,Exploratory charter M8 (14/12),,No
+LQ-59,Found during Run #5 (admin page),,No
+LQ-60,Run #5,LINEA-189,Yes
+LQ-61,Postman Checkout O01 (LQ-42),,No
+LQ-62,Postman Checkout O02 (LQ-42),,No
+LQ-63,Postman Voucher V08-V09 (LQ-42),,No
+LQ-64,Postman Voucher V10 (LQ-42),,No
