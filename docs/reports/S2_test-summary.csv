@@ -1,0 +1,7 @@
+No.,Items,Tested,Passed,Failed,Blocked,Skipped,Not yet tested,Total,Test Coverage
+1,M6 Checkout (Run #4 P1),11,8,3,0,0,0,11,100%
+2,M8 Voucher (Run #5 P1),15,11,4,0,0,0,15,100%
+3,S2 Regression - exploratory bugs,0,0,0,0,0,5,5,0%
+4,M9 Order status (moved to Sprint 3),0,0,0,0,0,0,0,0%
+,Total Sprint 2,26,19,7,0,0,5,31,84%
+,Cumulative S1 + S2 (Qase 118 cases),74,49,25,0,0,44,118,63%

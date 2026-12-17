@@ -1,15 +1,8 @@
-## Mục đích
-D<x> – <tên task> · Jira: LQA-<số>
+<!-- Title: type(LQ-n): summary   e.g. test(LQ-43): traceability matrix M1, M5, M6, M8 -->
+<!-- Before "Squash and merge": a 1-commit PR uses the commit message as the squash title; check it. -->
 
-## Thay đổi
--
+## What
+- 
 
-## Bằng chứng
-- [ ] Ảnh / report / link Qase run
-
-## Checklist
-- [ ] Đạt Definition of Done (TESTING-COMPASS §8)
-- [ ] Commit đúng Conventional Commits, có Jira key
-- [ ] Không có secret (mật khẩu, token, email thật)
-- [ ] CI xanh
-- [ ] .docx rebuilt + --check passed (if a .md with a .docx twin changed)
+## Jira
+LQ-

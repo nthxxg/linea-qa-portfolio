@@ -1,0 +1,6 @@
+No.,Items,Critical (S1),Major (S2),Minor (S3),Cosmetic (S4),Total
+1,M3 Product (exploratory),0,3,0,0,3
+2,M6 Checkout,1,4,1,0,6
+3,M8 Voucher,2,3,3,0,8
+,Total new in Sprint 2,3,10,4,0,17
+,All open bugs (S1 + S2),5,16,10,0,31

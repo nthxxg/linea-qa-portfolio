@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **16/12/2026**, sau API test Postman + Newman (LQ-42).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **17/12/2026**, sau ma trận truy vết (LQ-43) và Sprint Review 2 (LQ-44).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -184,10 +184,11 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 2. Mỗi bug tìm ngoài test case có **1 case regression** (M6: LINEA-161..165 cho LQ-47, LQ-49..52).
 3. Export repository + run export từ Qase, che email, rồi đưa vào `test-cases/<module>_qase-export.csv` và `<module>_run<n>_qase-export.csv`.
 4. Thong tự chạy lệnh Git: branch `test/LQ-<n>-…` → commit một dòng `test(LQ-n): …` → PR (body `## What` + `## Jira`) → squash merge → Jira Done.
-5. Cuối sprint: Test Summary (`reports/S<n>-summary.md`), cập nhật Test Plan từng mục + build `.docx`, gắn tag `v0.<n>.0`.
+5. Cuối module/sprint: chạy `python3 tools/build-traceability.py` để sinh **ma trận truy vết** (traceability matrix). Chiều xuôi AC → case → kết quả → bug (`test-cases/<module>_traceability.csv`) cho biết AC nào chưa có case. Chiều ngược bug → nguồn (`test-cases/defect_traceability.csv`) cho biết bug nào chưa có case hồi quy. Bảng nối case → bug nằm ở `test-cases/case-defect-links.csv`.
+6. Cuối sprint: export bug Jira (List → JQL `project = LQ AND type = Bug`, thêm **cột** Labels → CSV - visible fields), soát label module + `sev-*` từng bug trước khi đếm; Test Summary (`reports/S<n>-summary.md` + `S<n>_*.csv`), cập nhật Test Plan từng mục theo §13.4 + build `.docx`, gắn tag `v0.<n>.0`.
 
 **Lỗi hay gặp:** `#4` trên GitHub tự thành link tới PR #4 (viết "Run 4") · CSV dùng CRLF trong khi repo yêu cầu LF · email thật lọt vào comment của export (06/12) · sau squash merge, `git branch -d` báo "not fully merged" (kiểm bằng `git cherry main <nhánh>` rồi mới `-D`) · Sprint Review chỉ sửa ngày trong Test Plan.
-**Insight thực tế:** case regression LINEA-149 đã bắt lại bug LQ-38 ở Run #3. Regression là "lưới an toàn" cho lần sửa sau.
+**Insight thực tế:** case regression LINEA-149 đã bắt lại bug LQ-38 ở Run #3. Regression là "lưới an toàn" cho lần sửa sau. Ma trận truy vết 17/12 cho thấy **độ phủ AC 100% chưa phải là đủ**: bug critical LQ-30 nằm ở case chỉ gắn BR-15 (không AC nào), và 10/31 bug được tìm ngoài Qase (charter, checklist, Postman).
 
 > 🎤 *"Khi nào bạn coi một chu kỳ test là kết thúc?"*
 > Gợi ý: theo exit criteria đã thống nhất (mọi case có trạng thái, mọi Failed có bug, bug đã tái hiện, có regression cho bug khám phá, kết quả đã export và báo cáo), không phải "khi hết giờ".
@@ -206,6 +207,10 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **M6 Checkout** · 12–13/12 · LQ-17 | Bảng rủi ro, 2 charter, 3 quyết định PO, story LQ-45 | Use case, EP, BVA (9/10/11 số), data testing | 11 case LINEA-150..160 · Run #4: 8 Passed / 3 Failed · bug LQ-46..52 · regression LINEA-161..165 · PR #18 | Phần lớn bug nằm ở dữ liệu nhập và toàn vẹn dữ liệu, không ở luồng chính |
 | **M8 Voucher** · 14/12 · LQ-18 | Bảng rủi ro V1–V10 từ code, 1 charter khám phá (2 đơn thật), 3 quyết định PO (D18–D20), story LQ-54 | Decision table, BVA, EP, data testing (SQL đối chiếu tiền) | 15 case LINEA-181..195 · Run #5: 11 Passed / 4 Failed · bug LQ-55..60 (2 critical sai tiền) | API kiểm mã trả thiếu `maxDiscount`/`minOrderValue` nên 1 lỗi thiết kế sinh ra 2 bug; FE = DB vẫn có thể cùng sai, oracle là lời hứa với khách |
 | **API Postman + Newman** · 15–16/12 · LQ-42 | 4 collection (Auth, Cart, Checkout, Voucher) gọi thẳng API để chia lỗi FE/BE; kiểm tra sẵn sàng dữ liệu (rule 12) | API testing, RBAC, IDOR, parameter tampering, control test (test xanh chứng minh BE đúng) | Newman 16/12: Cart 13 assertion/3 fail, Checkout 17/6, Voucher 23/8, khớp 100% dự đoán · tầng lỗi: BE = LQ-25, 27, 28, 30, 38, 46, 47, 48, 55, 56, 57; FE = LQ-26, 32, 36, 37, 60 · bug mới LQ-61 (phí ship lấy từ client, critical), LQ-62..64 · báo cáo HTML `evidence/LQ-42/` | 4 lần chạy hỏng vì dữ liệu (kho hết, giá bị sửa, token): kiểm dữ liệu trước khi chạy và đọc lý do của mọi ô xanh |
+
+| **Traceability + Sprint Review 2** · 17/12 · LQ-43, LQ-44 | Sinh ma trận AC × case × kết quả × bug bằng script từ export Qase; soát Jira trước khi báo cáo | Requirements coverage, defect clustering | AC phủ M1 20/20, M5 20/21 (LQ-31 AC7 thiếu case), M6 7/7, M8 7/7 · 10 bug sai/thiếu label được sửa trên Jira rồi export lại · Sprint 2 xong 24/24 điểm, tag v0.2.0 | Ma trận chỉ ra chỗ hở mà con số pass rate không thấy; số liệu báo cáo chỉ đúng khi dữ liệu Jira đúng |
+
+**Sprint 2 tổng:** 31 case mới (M6 11, M8 15, regression 5), đã chạy 26, Passed 19 / Failed 7; API 4 collection (53 assertion, 17 fail đều là bug đã biết); 17 bug mới (3 critical sai tiền, 10 major, 4 minor), tổng 31 bug mở. Khuyến nghị: *chưa sẵn sàng phát hành* ([S2-summary](reports/S2-summary.md)).
 
 **Sprint 1 tổng:** 87 case, đã chạy 48 (55%), Passed 30 / Failed 18, 14 bug (2 critical, 6 major, 6 minor). Khuyến nghị: *chưa sẵn sàng phát hành* khi còn 2 bug critical ([S1-summary](reports/S1-summary.md)).
 
@@ -263,6 +268,9 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 15/12 | 6 | PR chỉ có 1 commit: ô squash lấy **commit message**, không lấy tiêu đề PR (PR #21) | Trước khi merge, đọc lại ô squash và sửa thành `type(LQ-n): summary` |
 | 16/12 | 5 | Postman v12 nối Git lưu collection dạng YAML, không có nút Export, Newman không đọc được | Chuyển YAML sang JSON v2.1 bằng `tools/postman-yaml-to-v21.py` (ra `newman/`, gitignore); chạy lại script sau mỗi lần sửa YAML |
 | 16/12 | 5 | Lần chạy Newman đầu: mọi request `[errored] request url is empty`, 22 ô đỏ | `errored` = request **không được gửi** (lỗi công cụ), khác `failed` (app trả sai). Nhìn `total data received: 0B` là biết; sửa công cụ rồi chạy lại, không log bug |
+| 17/12 | 6 | Báo cáo Sprint Review suýt đếm sai: 10 bug trên Jira thiếu label module hoặc sai `sev-*` so với quyết định (LQ-39/40/41 major thay vì minor) | Gắn đủ label module + `sev-*` **lúc tạo bug**; trước khi báo cáo, soát label trong file export; sửa trên Jira rồi export lại, không sửa tay file export |
+| 17/12 | 6 | Lọc theo label khi được bảo "thêm cột Labels" | **Filter** chọn *dòng nào* hiện; **cột** chọn *thông tin nào* hiện. Báo cáo bug cần toàn bộ bug (lọc theo type), và cột Labels làm bằng chứng |
+| 17/12 | 6 | Lưu file export với tên `bug-reports/jira-export_S2.csv`: macOS đổi "/" thành ":" và lưu sai chỗ | Trong hộp lưu, chọn **thư mục** trước, ô tên chỉ gõ tên file |
 | 16/12 | 6 | Báo cáo HTML có thể lộ mật khẩu/token trong body hoặc biến env | htmlextra `--reporter-htmlextra-skipSensitiveData` + `--reporter-htmlextra-skipEnvironmentVars`, rồi `grep` file HTML tìm email/`eyJ` trước khi commit |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
@@ -290,5 +298,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 15/12/2026 | §5: 5 bài học API test Postman (kiểm lý do, API contract, AI fix, màu status, lỗi dây chuyền) | LQ-42 |
 | 16/12/2026 | §2.4 bước 6 + CLAUDE.md rule 12: kiểm tra sẵn sàng dữ liệu trước mỗi lần chạy (đủ × 2 + 1, đúng biến thể, tồn tại, không sửa cho vừa); §5: 4 bài học dữ liệu test | LQ-42 |
 | 16/12/2026 | §3: case study API (LQ-42); §4: Security + API thành ✅; §5: squash 1 commit, Postman v12 không export, errored ≠ failed, che dữ liệu nhạy cảm trong báo cáo; thêm dòng trống trước bảng (Obsidian) | LQ-42 |
+| 17/12/2026 | §2.6: bước 5 ma trận truy vết + bước 6 export Jira có soát label; insight độ phủ AC ≠ đủ; §3: case study Traceability + Sprint Review 2, tổng Sprint 2; §5: 3 bài học (label Jira, filter ≠ cột, tên file macOS) | LQ-43, LQ-44 |
 
 [↑ Về mục lục](#mục-lục)
