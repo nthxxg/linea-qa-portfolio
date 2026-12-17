@@ -45,6 +45,10 @@
 | D20 | 14/12 | M8 Run #5 scope | (A) percentage + fixed + free shipping, UI only · (B) percentage + fixed | **(A)**; per-user limit and category/product scope have no admin UI, so they move to API tests (LQ-42) | Thong (3A) |
 | D21 | 14/12 | Empty "Giá trị đơn tối thiểu" / "Số lần sử dụng tối đa" in the admin form | Required vs optional | **Optional, empty = no limit** (UI has no `*` and says "0 = không giới hạn"); the 400 error is a bug, not a missing `*` | PO |
 | D22 | 14/12 | Severity scale names | Compass S1 Blocker…S4 Minor vs Jira labels sev-critical…sev-cosmetic | **Names follow the labels**: S1 Critical, S2 Major, S3 Minor, S4 Cosmetic; wrong money = S1. Glossary in Test Plan §1.4 (v1.2.1) | PO, after Thong asked for a full field check |
+| D23 | 17/12 | LQ-31 AC7 has no test case (found by the traceability matrix) | Add a case now vs accept the gap | **Accept for Sprint 2**, add the case in Sprint 3; the matrix shows the reason | PO, Thong confirmed AC7 exists in Jira |
+| D24 | 17/12 | Jira labels differ from the decisions (10 bugs: missing module label, LQ-39/40/41 major instead of minor) | Edit the export vs fix Jira | **Fix in Jira and export again** (CLAUDE.md rule 4: never edit an export by hand) | PO, Thong |
+| D25 | 17/12 | Regression cases LINEA-161..165 | Run in Sprint 2 vs after fixes | **Run after the first fixes** (Sprint 3): with no app fix they can only fail again | PO |
+| D26 | 17/12 | Direction for Sprint 3–4 after the No-Go | (A) keep the plan, no app fix · (B) hybrid: about 2 days in the Dev role fixing the 5 critical bugs (LQ-61, 55, 56, 30, 35) on a `bugfix/` branch, then confirmation + regression testing (Newman, LINEA-161..165) and Playwright on those flows · (C) switch to fixing code | **(B)**, hard limit 5 bugs, at most half a day each; M9 may run P1 only (Test Plan §10.1 Dev role) | Thong (decision card) |
 
 ## 4. Sprint goal
 Test checkout and vouchers end to end (UI, API, DB), confirm the FE/BE cause of Sprint 1 bugs with API tests, and close the traceability gap for M1 and M5.
@@ -94,7 +98,28 @@ Cut order if late (unchanged): IDOR → API M6. M8 P1 run is always kept.
 - Qase trial end → export by 14/12, continue on Free plan.
 - Docs vs code gaps in checkout/voucher → gray-box risk table first, PO decides.
 
-## 8. Sprint Review (fill on 17/12)
-- Planned vs done (points):
-- Decisions made during the sprint (add rows to §3):
-- What went well / what to change:
+## 8. Sprint Review (17/12)
+**Held:** Thu 17/12/2026, Thong + Claude. Results: [S2-summary.md](S2-summary.md).
+
+| Planned | Points | Actual | PR |
+|---|---|---|---|
+| LQ-17 M6 Checkout | 8 | Done 13/12 (one day early): story LQ-45, 11 cases, Run #4 8P/3F, exploratory #2, 5 regression cases | #18 |
+| LQ-18 M8 Voucher | 5 | Done 14/12 (one day early): story LQ-54, 15 cases, Run #5 11P/4F | #20 |
+| LQ-53 Playbook (added 13/12) | 1 | Done 14/12 | #19 |
+| LQ-42 API Postman + Newman | 5 | Done 16/12 (part 1 + 2): 4 collections, Newman reports, 4 new bugs | #21, #22 |
+| LQ-43 Traceability M1 + M5 (+ M6, M8) | 2 | Done 17/12: matrices for 4 modules + defect matrix | #23 |
+| LQ-44 Sprint Review 2 | 3 | Done 17/12: S2 summary, Test Plan v1.3, Jira export, tag `v0.2.0` | #24 |
+| **Total** | **24** | **24 done** (velocity 24 pts / 7 days; capacity 5 h/day from 14/12) | |
+
+**What went well**
+- Exploratory charters again found the important bugs: 10 of the 17 new bugs (M6: LQ-46, 47, 49..52; M8: LQ-55..58).
+- API tests confirmed the FE/BE layer of 16 bugs and found 4 bugs the UI cannot reach; predictions matched 100%.
+- M6 and M8 finished one day early each, which left two full days for API tests.
+
+**What to change (Sprint 3)**
+- Test data readiness before every run (rule 12): 4 invalid runs on 16/12 cost about 1 hour.
+- Check labels when a bug is created (module + `sev-*`): 10 bugs had to be fixed at the review.
+- Keep regression for bugs found outside cases: LQ-58, 59 and the API bugs LQ-61..64 still have no Qase case (the Postman requests cover LQ-61..64).
+- Save Jira/Qase exports by choosing the folder first: a "/" in the file name becomes ":" on macOS.
+
+**Carry-over to Sprint 3 (to plan on 18/12):** fix the 5 critical bugs in the Dev role + confirmation/regression testing (D26) · LQ-19 M9 Order status · run LINEA-161..165 after fixes · case for LQ-31 AC7 · regression cases for LQ-58, 59 · Playwright E2E + GitHub Actions (Test Plan §4.1).
