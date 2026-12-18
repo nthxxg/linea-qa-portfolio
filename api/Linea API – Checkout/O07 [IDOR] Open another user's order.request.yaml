@@ -7,10 +7,18 @@ auth:
   credentials:
     token: "{{token}}"
 scripts:
+  - type: beforeRequest
+    code: |-
+      // Guard (17/12): without otherOrderId the URL becomes /orders/me/ = my own order list (200), a false fail.
+      if (!pm.environment.get("otherOrderId")) {
+        throw new Error("Env var otherOrderId is empty: set it from SQL before this run (rule 12)");
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       console.log(pm.info.requestName, pm.response.code, pm.response.text());
 
+      pm.test("Request really targets one order id", () => { pm.expect(pm.request.url.toString()).to.not.match(/\/orders\/me\/?$/); });
       pm.test("IDOR: another user's order is not returned (404)", () => { pm.response.to.have.status(404); });
       pm.test("Body has no order data", () => { pm.expect(pm.response.text()).to.not.include("recipientPhone"); });
     language: text/javascript
