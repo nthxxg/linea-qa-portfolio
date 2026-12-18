@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **17/12/2026**, sau ma trận truy vết (LQ-43) và Sprint Review 2 (LQ-44).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **18/12/2026**, sau vòng sửa 5 bug critical ở vai Dev (D26) và kiểm thử xác nhận.
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -272,6 +272,11 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 17/12 | 6 | Lọc theo label khi được bảo "thêm cột Labels" | **Filter** chọn *dòng nào* hiện; **cột** chọn *thông tin nào* hiện. Báo cáo bug cần toàn bộ bug (lọc theo type), và cột Labels làm bằng chứng |
 | 17/12 | 6 | Lưu file export với tên `bug-reports/jira-export_S2.csv`: macOS đổi "/" thành ":" và lưu sai chỗ | Trong hộp lưu, chọn **thư mục** trước, ô tên chỉ gõ tên file |
 | 16/12 | 6 | Báo cáo HTML có thể lộ mật khẩu/token trong body hoặc biến env | htmlextra `--reporter-htmlextra-skipSensitiveData` + `--reporter-htmlextra-skipEnvironmentVars`, rồi `grep` file HTML tìm email/`eyJ` trước khi commit |
+| 17/12 | 5 | O07 (IDOR) đỏ vì biến `otherOrderId` rỗng nên URL thành `/orders/me/`: tưởng bug, thật ra lỗi dữ liệu test | Thêm script **guard** trước request: thiếu biến thì dừng hẳn. Đỏ chỉ có giá trị khi đúng lý do |
+| 17/12 | 5 | Retest LQ-35 chỉ nhìn UI (giỏ trống sau đăng xuất) là "đạt" | Kiểm **đủ các luật** và **nhiều tầng**: UI + Network + DB. Lần retest này lộ ra 3 lỗi bị che (*masked defect*) phía sau LQ-35 |
+| 17/12 | 5 | Đăng nhập lại 1 lần thấy giỏ đúng 1 món, tưởng đã sửa xong | Chức năng **đồng bộ** phải test **lặp lại** (F5 ×3, đăng nhập 2 lần) để chứng minh **idempotent**: số lượng trên server tăng 1 → 2 → 4 → 8 chỉ lộ ra ở lần thứ hai |
+| 17/12 | 5 | Chỉ test 1 tab | Thử **đa tab** cùng tài khoản (đặt hàng ở tab 1, thêm hàng ở tab 2): tìm ra LQ-66, giỏ server bị xoá sạch |
+| 18/12 | 5 | Runner chạy A08–A12 một mạch, A10 dùng `resetToken` cũ nên 400, A11 200 "xanh" nhưng vô nghĩa | Bước cần dữ liệu **chép tay** (token trong email) thì bấm Send **từng bước**. Đọc từ bước đỏ đầu tiên: bước chuẩn bị đỏ thì mọi kết quả sau đều không tính |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -299,5 +304,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 16/12/2026 | §2.4 bước 6 + CLAUDE.md rule 12: kiểm tra sẵn sàng dữ liệu trước mỗi lần chạy (đủ × 2 + 1, đúng biến thể, tồn tại, không sửa cho vừa); §5: 4 bài học dữ liệu test | LQ-42 |
 | 16/12/2026 | §3: case study API (LQ-42); §4: Security + API thành ✅; §5: squash 1 commit, Postman v12 không export, errored ≠ failed, che dữ liệu nhạy cảm trong báo cáo; thêm dòng trống trước bảng (Obsidian) | LQ-42 |
 | 17/12/2026 | §2.6: bước 5 ma trận truy vết + bước 6 export Jira có soát label; insight độ phủ AC ≠ đủ; §3: case study Traceability + Sprint Review 2, tổng Sprint 2; §5: 3 bài học (label Jira, filter ≠ cột, tên file macOS) | LQ-43, LQ-44 |
+| 18/12/2026 | §5: 5 bài học kiểm thử xác nhận sau khi sửa bug (guard dữ liệu test, masked defect nhiều tầng, test lặp idempotent, đa tab, bước chép tay không chạy Runner) | D26: LQ-61/55/56/35/30, LQ-65, LQ-66 |
 
 [↑ Về mục lục](#mục-lục)

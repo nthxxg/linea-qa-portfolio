@@ -126,7 +126,7 @@ Linea is a B2C web store selling jewelry (React + Vite frontend, Express + Prism
 # 4. Outline of Planned Tests
 
 ## 4.1 Outline of Test Inclusions
-Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5 Cart (P1 + P2 run) and the GUI checklist were done. M6, M8, M9 (LQ-17/18/19) moved to Sprint 2 at the 08/12 re-plan, because M1 took 4 days and M5 took 3. Sprint 2 runs **P1 cases only** for M6/M8/M9; P2 only if time allows. **Sprint 2 actual (17/12):** M6 Checkout (Run #4) and M8 Voucher (Run #5) P1 done, API tests for M1/M5/M6/M8 with RBAC/IDOR done, traceability for M1/M5/M6/M8 done; M9 Order status moved to Sprint 3 at planning (D1), because the API work and the moved modules did not fit in one sprint. Sprint 3 scope is planned on 18/12 (carry-over list in S2-planning §8).
+Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5 Cart (P1 + P2 run) and the GUI checklist were done. M6, M8, M9 (LQ-17/18/19) moved to Sprint 2 at the 08/12 re-plan, because M1 took 4 days and M5 took 3. Sprint 2 runs **P1 cases only** for M6/M8/M9; P2 only if time allows. **Sprint 2 actual (17/12):** M6 Checkout (Run #4) and M8 Voucher (Run #5) P1 done, API tests for M1/M5/M6/M8 with RBAC/IDOR done, traceability for M1/M5/M6/M8 done; M9 Order status moved to Sprint 3 at planning (D1), because the API work and the moved modules did not fit in one sprint. Sprint 3 scope was planned on 18/12: `docs/reports/S3-planning.md` (Run #6 confirmation + regression after the D26 fixes, M9 P1, Playwright on the 5 fixed flows, CI in GitHub Actions; performance smoke moved to S4, D29).
 
 | Sprint | Module / area | Test types | Main technique |
 |---|---|---|---|
@@ -139,7 +139,7 @@ Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5
 | S2 | API for M1, M5, M6, M8 + RBAC/IDOR | API functional, security | EP/BVA on payloads, parameter tampering, RBAC and IDOR spot checks |
 | S2 | Data integrity after order / voucher use | Data & DB integrity | SQL reconciliation |
 | S3 | 5–8 critical E2E flows | Automated regression (Playwright) + CI | Derived from S1 test cases |
-| S3 | Product list page | Performance + accessibility **smoke** | Lighthouse, k6 smoke with pre-set KPI |
+| ~~S3~~ S4 | Product list page | Performance + accessibility **smoke** (moved to S4, D29) | Lighthouse, k6 smoke with pre-set KPI |
 
 ## 4.2 Outline of Other Candidates for Potential Inclusion
 - **M10 Returns & refunds** and **M7 VNPay callbacks**: high risk; included only if S1 finishes early, otherwise exploratory sessions in S3.
