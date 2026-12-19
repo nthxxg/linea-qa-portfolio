@@ -1,0 +1,291 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+181,Verify a percentage voucher below its maximum gives the full percentage,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,310789,Passed,2026-12-19 06:18:37,"1. Open checkout and apply QA_PCT10
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_PCT10 (10%, max discount 100,000, min order 1, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Giảm giá shows -80,000 and Tổng cộng 750,000
+2. 
+3. Newest order: discountAmount 80,000, totalAmount 750,000
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,positive",false,
+182,Verify a percentage voucher is capped at its maximum discount,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,850958,Passed,2026-12-19 06:32:50,"1. Open checkout and apply QA_PCT50
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_PCT50 (50%, max discount 50,000, min order 100,000, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Giảm giá shows -50,000 (cap), not -400,000; Tổng cộng 780,000
+2. 
+3. Newest order: discountAmount 50,000, totalAmount 780,000
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,tech-bva,negative",false,
+184,Verify a fixed voucher smaller than the subtotal is deducted in full,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,491116,Passed,2026-12-19 06:41:02,"1. Open checkout and apply QA_FIX100K
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_FIX100K (fixed 100,000, min order 1, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Giảm giá shows -100,000 and Tổng cộng 730,000
+2. 
+3. Newest order: discountAmount 100,000, totalAmount 730,000
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,positive",false,
+185,Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,178370,Passed,2026-12-19 06:44:02,"1. Open checkout and apply QA_FIX1M
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_FIX1M (fixed 1,000,000, min order 1,000, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Giảm giá shows -800,000 and Tổng cộng 30,000
+2. 
+3. Newest order: discountAmount 800,000, totalAmount 30,000
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,tech-bva,negative",false,
+186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,68115,Passed,2026-12-19 06:45:11,"1. Open checkout and apply QA_SHIP
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_SHIP (free shipping, min order 1, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Vận chuyển shows 0 (or 'Miễn phí'), item price 800,000, Tổng cộng 800,000
+2. 
+3. Newest order: shippingFee 30,000 and discountAmount 30,000, or shippingFee 0; totalAmount 800,000 either way
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC3,tech-dt,positive",false,
+123,Verify a successful reset signs out other devices,US-M1-03 Forgot and Reset password,12,Nguyen Thong,384529,Passed,2026-12-19 07:09:22,"1. In browser B, reset the password
+2. In browser A, open any page that needs sign-in
+","1. NewPass123 / NewPass123
+2. 
+","1. 
+2. Browser A is redirected to the sign-in page
+","1. Passed
+2. Passed
+","1. UI as expected
+2. UI as expected",,,High,Critical,To be automated,Security,"BR-15,tech-st,negative",false,
+197,Verify the server refuses to add a product with sizes when no size is sent,US-M5-01 Add to cart (LQ-31),14,Nguyen Thong,4000,Passed,2026-12-18 13:43:59,"1. In Postman, send `C09 [LQ-31 AC7]` (folder Cart): `POST /cart` with the productId of the product and **no** `variantId`
+2. Run SQL-C
+","1. 
+2. Lệnh SQL-C tương ứng: <br/>SELECT p.name, v.sku, ci.quantity FROM cart\_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product\_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa\_a';
+","1. Refused (400) with a message asking to choose a variant (""chọn biến thể"")
+2. *No row ""Lắc tay Bạc đính đá 060275"" with sku NULL*.
+","1. Untested
+2. Untested
+","1. 
+2. ","Newman C09: 400 ""Vui lòng chọn biến thể cho sản phẩm này"", evidence/LQ-68/newman-Cart.html.",,Medium,Normal,Automated,Functional,"LQ-31-AC7,tech-ep,negative,api",false,
+141,Verify guest cart items are added to an empty account cart on sign-in,US-M5-03 Cart across sign-in and sign-out (LQ-34),16,Nguyen Thong,132192,Passed,2026-12-19 02:26:31,"1. As guest, add {variant_low} quantity 2
+2. Sign in as {customer_b}
+3. Open the cart page
+4. Run the cart SQL in DBeaver
+","1. 
+2. {customer_b}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. 1 line {variant_low} quantity 2
+4. 1 row for {customer_b}: {variant_low} quantity 2 (added once)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected
+4. UI as expected",,,High,Critical,Manual,Functional,"LQ-34-AC1,tech-uc,positive",false,
+144,Verify the signed-in cart is the same in another browser,US-M5-03 Cart across sign-in and sign-out (LQ-34),16,Nguyen Thong,221462,Passed,2026-12-19 02:24:26,"1. In Safari, sign in as {customer_b}
+2. Open the cart page
+","1. {customer_b}
+2. 
+","1. 
+2. Cart shows {variant_low} quantity 2, same as Chrome and DB
+","1. Passed
+2. Passed
+","1. UI as expected
+2. UI as expected",,,High,Critical,Manual,Functional,"LQ-34-AC3,tech-uc,positive",false,
+146,Verify the cart on this browser is empty after sign-out and items stay on the account,US-M5-03 Cart across sign-in and sign-out (LQ-34),16,Nguyen Thong,191517,Passed,2026-12-19 02:18:55,"1. Click 'Đăng Xuất'
+2. Open the cart page
+3. Run the cart SQL
+","1. 
+2. 
+3. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. Cart icon has no count; 'Giỏ hàng của bạn đang trống' is shown
+3. {customer_b} still has {variant_low} quantity 2 in the DB
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-34-AC5,tech-st,positive",false,
+147,Verify a second user on the same browser does not get the previous user's items,US-M5-03 Cart across sign-in and sign-out (LQ-34),16,Nguyen Thong,101689,Passed,2026-12-19 02:20:38,"1. Sign out {customer_b}
+2. Sign in as {customer_a}
+3. Open the cart page
+4. Run the cart SQL for {customer_a}
+","1. 
+2. {customer_a}
+3. 
+4. SQL: cart_items of the account (query from Mentor)
+","1. 
+2. 
+3. {customer_a} cart is empty
+4. No cart_items rows for {customer_a}
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected
+4. UI as expected",,,High,Critical,Manual,Security,"LQ-34-AC6,tech-error-guessing,negative",false,
+196,Verify the account cart is restored once after sign-in and does not grow after reloads,US-M5-03 Cart across sign-in and sign-out (LQ-34),16,Nguyen Thong,367791,Passed,2026-12-19 02:32:30,"1. Sign in as qa\_a
+2. Press F5 three times, open the cart after each
+3. Run SQL-C
+4. Sign out, sign in again
+5. Run SQL-C
+","1. 
+2. 
+3. Lệnh SQL-C tương ứng: <br/>SELECT p.name, v.sku, ci.quantity FROM cart\_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product\_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa\_a';
+4. 
+5. Lệnh SQL-C tương ứng: <br/>SELECT p.name, v.sku, ci.quantity FROM cart\_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product\_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa\_a';
+","1. Cart icon 1. Network: `GET /cart` 200, **no** `POST /cart`
+2. Quantity stays 1. No `POST /cart`
+3. quantity = 1
+4. Quantity 1. No `POST /cart`
+5. quantity = 1
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected
+4. UI as expected
+5. UI as expected",,,High,Normal,To be automated,Regression,"LQ-34-AC4,LQ-65,tech-st,regression",false,
+154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,249555,Passed,2026-12-19 06:13:18,"1. Open checkout and write down 'Tạm tính', 'Vận chuyển', 'Tổng cộng' and the amount on the button
+2. Fill in all fields with {valid_form} (phone {valid_phone}), choose COD, click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver
+","1. 
+2. 
+3. 
+","1. Vận chuyển = 30,000; Tổng cộng = Tạm tính + 30,000; button shows the same total
+2. 
+3. subtotal, shippingFee, totalAmount of the new order = the amounts written down; discountAmount = 0
+","1. Passed
+2. Passed
+3. Passed
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-45-AC3,tech-data,positive",false,
+161,Verify checkout blocks an address or phone that contains only spaces,S2 Regression - exploratory bugs,21,Nguyen Thong,167000,Failed,2026-12-19 06:50:30,"1. Open checkout and fill {valid_form}, but type 3 spaces in the address field
+2. Click 'Hoàn tất đơn hàng'
+3. Fix the address, type 3 spaces in the phone field, click 'Hoàn tất đơn hàng'
+4. In DBeaver (linea_test) run: SELECT ""orderCode"", ""recipientPhone"", ""shippingAddress"", ""createdAt"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 3; (shows the 3 newest orders, to confirm no new order was created)
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. Order is blocked; a Vietnamese message names the address field
+3. Order is blocked; a Vietnamese message names the phone field
+4. No new order created in steps 2-3
+","1. Passed
+2. Failed
+3. Untested
+4. Untested
+","1. UI as expected
+2. Failed
+3. 
+4. ",The address field is not validated: 3 spaces are accepted and the order is placed (LQ-47 still open).,,High,Major,Manual,Regression,"LQ-47,regression,tech-ep",false,
+162,Verify admin can remove a product's sale price,S2 Regression - exploratory bugs,21,Nguyen Thong,1000,Skipped,2026-12-18 13:44:58,"1. Open the product in admin, clear 'Giá khuyến mãi', click save
+2. Reopen the product in admin
+3. Open the product page in the shop
+4. In DBeaver run: SELECT name, price, ""discountPrice"" FROM products WHERE name = '<test product name>'; (shows the saved prices of the test product)
+","1. 
+2. 
+3. 
+4. 
+","1. 
+2. 'Giá khuyến mãi' is empty
+3. Only the normal price is shown, no sale price
+4. discountPrice is NULL
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ",Not run: bug not fixed and the case changes admin data (D34).,,High,Major,Manual,Regression,"LQ-49,regression,admin",false,
+163,Verify deleting a variant does not leave an orphan cart row or unlink past orders,S2 Regression - exploratory bugs,21,Nguyen Thong,9000,Skipped,2026-12-18 13:45:09,"1. As admin, delete the test variant
+2. As {customer_a}, open the cart
+3. In DBeaver run: SELECT ci.id, ci.""variantId"" FROM cart_items ci JOIN users u ON u.id = ci.""userId"" WHERE u.username = 'qa_a'; (lists the cart rows of qa_a and their variant)
+4. In DBeaver run: SELECT o.""orderCode"", oi.""variantId"", oi.""variantAttributes"" FROM order_items oi JOIN orders o ON o.id = oi.""orderId"" ORDER BY o.""createdAt"" DESC LIMIT 5; (shows if past order lines still point to a variant)
+","1. 
+2. 
+3. 
+4. 
+","1. Delete is blocked with a message, or the variant is hidden instead of deleted
+2. Cart shows no broken line; any line can be removed
+3. No row with variantId NULL for a product that has variants
+4. Past order lines keep their variantId
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ",Not run: bug not fixed and the case changes admin data (D34).,,High,Major,Manual,Regression,"LQ-50,regression,data-integrity",false,
+164,Verify order detail shows the items subtotal as 'Tạm tính',S2 Regression - exploratory bugs,21,Nguyen Thong,383000,Failed,2026-12-19 07:00:24,"1. Open 'Đơn hàng của tôi' and open the order
+2. Compare 'Tạm tính', shipping fee and total
+3. In DBeaver run: SELECT ""orderCode"", subtotal, ""shippingFee"", ""totalAmount"" FROM orders WHERE ""orderCode"" = 'ORD-20261213-004'; (shows the stored amounts of that order)
+","1. 
+2. 
+3. 
+","1. 
+2. 'Tạm tính' = items only; Tạm tính + shipping fee - discount = total
+3. UI values match subtotal, shippingFee, totalAmount
+","1. Passed
+2. Failed
+3. Untested
+","1. UI as expected
+2. 
+3. ","DB subtotal = items only (correct), but the UI shows the total as 'Tạm tính' (LQ-51 still open).",,Medium,Minor,Manual,Regression,"LQ-51,regression,gui",false,
+165,Verify an out-of-stock size looks unavailable even when it is selected by default,S2 Regression - exploratory bugs,21,Nguyen Thong,100000,Failed,2026-12-19 07:03:04,"1. Open the product page
+2. Look at the first (auto-selected) size
+3. Hover over it
+","1. 
+2. 
+3. 
+","1. 
+2. The size is greyed out and crossed out like other out-of-stock sizes
+3. Cursor shows it cannot be chosen
+","1. Passed
+2. Failed
+3. Passed
+","1. UI as expected
+2. 
+3. ","The out-of-stock first size is not greyed out, crossed out and hovers like an available size (LQ-52 still open).",,Medium,Minor,Manual,Regression,"LQ-52,regression,gui",false,

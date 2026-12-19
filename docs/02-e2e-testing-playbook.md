@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **18/12/2026**, sau vòng sửa 5 bug critical ở vai Dev (D26) và kiểm thử xác nhận.
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **19/12/2026**, sau Run #6 (kiểm thử xác nhận + hồi quy cho đợt sửa D26).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -35,7 +35,7 @@
 | Quy ước tên, severity, Definition of Done | [TESTING-COMPASS](TESTING-COMPASS.md) §5, §8 |
 | Điều kiện vào/ra một chu kỳ test | [Test Plan](01-test-plan.md) §6.2 |
 | Ai làm gì giữa AI và tester | [Roadmap](FULLSTACK-TESTER-ROADMAP.md) §0.2 |
-| Kế hoạch và quyết định của sprint | [S2-planning](reports/S2-planning.md) (mỗi sprint 1 file) |
+| Kế hoạch và quyết định của sprint | [S2-planning](reports/S2-planning.md), [S3-planning](reports/S3-planning.md) (mỗi sprint 1 file) |
 | Lý thuyết kỹ thuật thiết kế case | slide 04–08 (thư mục knowledge của project) + ISTQB CTFL v4.0.1 chương 4 |
 
 [↑ Về mục lục](#mục-lục)
@@ -88,6 +88,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 2. **Bản ghi sprint** (`reports/S2-planning.md`): đầu vào, khoảng trống, bảng quyết định (ai quyết), mục tiêu, backlog có point, kế hoạch theo ngày, rủi ro (rule 10).
 3. **Ước lượng:** story point Fibonacci, 1 point ≈ 2–3 giờ. Sprint 2 có 23 point. Đến 13/12, khi biết Thong có 5 giờ/ngày, kế hoạch được cắt lại thành **Day plan v2**.
 4. **Ưu tiên theo rủi ro:** chỉ chạy P1 cho M6/M8 (D3). Có sẵn thứ tự cắt khi trễ: IDOR → API M6.
+5. **Sprint sau No-Go** ([S3-planning](reports/S3-planning.md), 18/12): đưa việc sửa bug critical vào sprint như một task có point (D30), rồi lên lịch ngay **Run xác nhận + hồi quy** (Run #6, D34) trước khi làm module mới.
 
 **Lỗi hay gặp:** chồng việc trễ hạn lên sprint sau mà không lập lại kế hoạch · không ghi ai quyết định.
 **Insight thực tế:** Sprint 1 dự kiến làm M1, M5, M6, M8, M9 nhưng chỉ xong M1 + M5 (M1 mất 4 ngày, M5 mất 3 ngày). Vì vậy Sprint 2 đo **velocity** bằng point.
@@ -142,6 +143,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
    - **Đúng chỗ:** tồn kho và giá tính **theo biến thể**, không theo số tổng của sản phẩm trên trang admin. Giá khách trả = giá KM cấp sản phẩm nếu thấp hơn giá biến thể (`utils/pricing.ts`).
    - **Tồn tại:** kiểm dữ liệu có thật trước khi viết bước cần nó (16/12: DB chưa có đơn của thành viên nào ngoài qa_a, nên test IDOR phải dùng đơn khách).
    - **Không sửa dữ liệu cho vừa điều kiện:** chọn dữ liệu khác. Mọi thay đổi dữ liệu phải thống nhất trước và ghi vào learning-log (ai, sửa gì, trước → sau).
+   - **Để ý request làm thay đổi dữ liệu:** Newman Cart (C01, C08) xoá sạch giỏ qa_a, nên sau Newman phải dựng lại điều kiện đầu của case UI (19/12).
+7. **Migration và bí mật:** migration DB của bản sửa chỉ chạy trên `linea_test`; Neon chỉ chạy `prisma migrate deploy` khi Thong quyết định trước demo (D32). File `postman/environments/Line_local.environment.yaml` có thể bị Postman ghi secret thật: **không bao giờ commit** khi nó có thay đổi.
 
 **Lỗi hay gặp:** tồn kho của biến thể test giảm dần qua các case · thao tác admin giữa chừng làm hỏng dữ liệu test (xem LQ-50).
 **Insight thực tế:** ghi commit hash của app vào mô tả Run trên Qase (Test Plan §6.2.1). Khi dev hỏi "bản nào?", bạn trả lời được ngay.
@@ -165,6 +168,12 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 3. Case sai → ghi Actual bằng tiếng Anh vào comment của Qase → **Thong tái hiện** → Mentor nháp bug → Thong log lên Jira → *Add defect* trên Qase (dán link Jira).
 4. Bug theo mẫu Compass §12.2. Tiêu đề `[Module][FE/BE] hành vi sai`. Label `sev-*` + label module. **Không đặt parent** (D14). Priority ghi trong Description.
 5. Một nguyên nhân gốc = một bug, dù làm fail nhiều case. Nếu điều kiện tiên quyết bị chính bug đang test làm hỏng thì case là *Failed*, không phải *Blocked*.
+6. **Sau khi dev sửa bug (ISTQB 2.2.3, Run #6 19/12):**
+   - **Kiểm thử xác nhận (confirmation testing):** chạy lại đúng case đã tìm ra bug. Case của bug **chưa sửa** (LINEA-161..165) không phải hồi quy: chạy chỉ để ghi "still reproduces".
+   - **Phân tích ảnh hưởng (impact analysis):** đọc diff của bản sửa (giá, đồng bộ giỏ, token) để chọn case **từng Passed** quanh code bị sửa. Đó mới là **kiểm thử hồi quy (regression testing)**.
+   - **Chạy smoke API trước (Newman):** ô đỏ của bug chưa sửa là **known failures** (đường nền). Chỉ một ô **ngoài** danh sách đó đỏ mới là hồi quy.
+   - **Bất thường ngoài Expected:** case vẫn chấm theo Expected của nó (Passed), rồi log **bug riêng** và gắn vào case. Ví dụ LQ-72: bản sửa LQ-55 làm API trả `minOrderValue`, đánh thức một đoạn code ngủ quên nên toast "gỡ mã" hiện sau khi đặt hàng xong. Cùng nguyên nhân đó sửa luôn LQ-60 (*fixed as a side effect*).
+   - **Bước đối chứng (control step):** muốn chứng minh "bị chặn" thì phải chứng minh **ngay trước đó vẫn làm được**. Lần kiểm khoá tài khoản đầu tiên ra 401 vì token đã hết hạn 15 phút, nên chưa kết luận được. Lần hai có bước đối chứng (201 → khoá → 200) mới chứng minh được LQ-73.
 
 **Lỗi hay gặp:** lọc SQL theo tên nên bỏ sót đơn (nên lọc theo khoảng thời gian) · case Failed nhưng một bước vẫn đánh Passed (case 159) · severity trên Qase lệch với Jira · tiêu đề bug thiếu tiền tố.
 **Insight thực tế:** hỏi **"dòng dữ liệu này từ đâu ra?"**. Một dòng giỏ hàng có `variantId` NULL đã dẫn tới bug LQ-50: xoá biến thể làm mất liên kết của cả 5 đơn cũ. Cách "đi vòng" của admin (xoá rồi tạo lại biến thể vì không xoá được giá khuyến mãi, LQ-49) đã che một bug thứ hai.
@@ -185,7 +194,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 3. Export repository + run export từ Qase, che email, rồi đưa vào `test-cases/<module>_qase-export.csv` và `<module>_run<n>_qase-export.csv`.
 4. Thong tự chạy lệnh Git: branch `test/LQ-<n>-…` → commit một dòng `test(LQ-n): …` → PR (body `## What` + `## Jira`) → squash merge → Jira Done.
 5. Cuối module/sprint: chạy `python3 tools/build-traceability.py` để sinh **ma trận truy vết** (traceability matrix). Chiều xuôi AC → case → kết quả → bug (`test-cases/<module>_traceability.csv`) cho biết AC nào chưa có case. Chiều ngược bug → nguồn (`test-cases/defect_traceability.csv`) cho biết bug nào chưa có case hồi quy. Bảng nối case → bug nằm ở `test-cases/case-defect-links.csv`.
-6. Cuối sprint: export bug Jira (List → JQL `project = LQ AND type = Bug`, thêm **cột** Labels → CSV - visible fields), soát label module + `sev-*` từng bug trước khi đếm; Test Summary (`reports/S<n>-summary.md` + `S<n>_*.csv`), cập nhật Test Plan từng mục theo §13.4 + build `.docx`, gắn tag `v0.<n>.0`.
+6. **Go/No-Go cuối sprint:** còn bug critical thì No-Go và ghi quyết định cùng người quyết (Sprint 2: D26, có 5 critical → sprint sau dành khoảng 2 ngày vai Dev sửa, rồi Run xác nhận).
+7. Cuối sprint: export bug Jira (List → JQL `project = LQ AND type = Bug`, thêm **cột** Labels → CSV - visible fields), soát label module + `sev-*` từng bug trước khi đếm; Test Summary (`reports/S<n>-summary.md` + `S<n>_*.csv`), cập nhật Test Plan từng mục theo §13.4 + build `.docx`, gắn tag `v0.<n>.0`.
 
 **Lỗi hay gặp:** `#4` trên GitHub tự thành link tới PR #4 (viết "Run 4") · CSV dùng CRLF trong khi repo yêu cầu LF · email thật lọt vào comment của export (06/12) · sau squash merge, `git branch -d` báo "not fully merged" (kiểm bằng `git cherry main <nhánh>` rồi mới `-D`) · Sprint Review chỉ sửa ngày trong Test Plan.
 **Insight thực tế:** case regression LINEA-149 đã bắt lại bug LQ-38 ở Run #3. Regression là "lưới an toàn" cho lần sửa sau. Ma trận truy vết 17/12 cho thấy **độ phủ AC 100% chưa phải là đủ**: bug critical LQ-30 nằm ở case chỉ gắn BR-15 (không AC nào), và 10/31 bug được tìm ngoài Qase (charter, checklist, Postman).
@@ -207,8 +217,9 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **M6 Checkout** · 12–13/12 · LQ-17 | Bảng rủi ro, 2 charter, 3 quyết định PO, story LQ-45 | Use case, EP, BVA (9/10/11 số), data testing | 11 case LINEA-150..160 · Run #4: 8 Passed / 3 Failed · bug LQ-46..52 · regression LINEA-161..165 · PR #18 | Phần lớn bug nằm ở dữ liệu nhập và toàn vẹn dữ liệu, không ở luồng chính |
 | **M8 Voucher** · 14/12 · LQ-18 | Bảng rủi ro V1–V10 từ code, 1 charter khám phá (2 đơn thật), 3 quyết định PO (D18–D20), story LQ-54 | Decision table, BVA, EP, data testing (SQL đối chiếu tiền) | 15 case LINEA-181..195 · Run #5: 11 Passed / 4 Failed · bug LQ-55..60 (2 critical sai tiền) | API kiểm mã trả thiếu `maxDiscount`/`minOrderValue` nên 1 lỗi thiết kế sinh ra 2 bug; FE = DB vẫn có thể cùng sai, oracle là lời hứa với khách |
 | **API Postman + Newman** · 15–16/12 · LQ-42 | 4 collection (Auth, Cart, Checkout, Voucher) gọi thẳng API để chia lỗi FE/BE; kiểm tra sẵn sàng dữ liệu (rule 12) | API testing, RBAC, IDOR, parameter tampering, control test (test xanh chứng minh BE đúng) | Newman 16/12: Cart 13 assertion/3 fail, Checkout 17/6, Voucher 23/8, khớp 100% dự đoán · tầng lỗi: BE = LQ-25, 27, 28, 30, 38, 46, 47, 48, 55, 56, 57; FE = LQ-26, 32, 36, 37, 60 · bug mới LQ-61 (phí ship lấy từ client, critical), LQ-62..64 · báo cáo HTML `evidence/LQ-42/` | 4 lần chạy hỏng vì dữ liệu (kho hết, giá bị sửa, token): kiểm dữ liệu trước khi chạy và đọc lý do của mọi ô xanh |
-
 | **Traceability + Sprint Review 2** · 17/12 · LQ-43, LQ-44 | Sinh ma trận AC × case × kết quả × bug bằng script từ export Qase; soát Jira trước khi báo cáo | Requirements coverage, defect clustering | AC phủ M1 20/20, M5 20/21 (LQ-31 AC7 thiếu case), M6 7/7, M8 7/7 · 10 bug sai/thiếu label được sửa trên Jira rồi export lại · Sprint 2 xong 24/24 điểm, tag v0.2.0 | Ma trận chỉ ra chỗ hở mà con số pass rate không thấy; số liệu báo cáo chỉ đúng khi dữ liệu Jira đúng |
+| **Sửa bug vai Dev (D26)** · 17–18/12 · LQ-67 | Sửa 5 bug critical trên nhánh `bugfix/LQ-n-…` của app, tối đa nửa ngày/bug, có unit test cho đồng bộ giỏ | Code review, unit test (Vitest), retest nhiều tầng | App PR #1 (LQ-61/55/56), #2 (LQ-35 + LQ-65 mới), #3 (LQ-30, migration `passwordChangedAt`) · bug mới LQ-66 (đa tab) | Retest chỉ nhìn UI sẽ bỏ sót *masked defect*; chức năng đồng bộ phải test lặp lại |
+| **Run #6 xác nhận + hồi quy** · 18–19/12 · LQ-68 | Phạm vi theo phân tích ảnh hưởng (D34), Newman làm smoke, kiểm khoá tài khoản theo luật PO (D35) | Confirmation, regression, impact analysis, control step | Newman: LQ-61/55/56 xanh, không hồi quy · Qase Run 6: 13 Passed / 3 Failed (bug chưa sửa LQ-47/51/52) / 2 Skipped · LQ-60 fixed as a side effect · bug mới LQ-72 (toast sau khi đặt hàng, regression), LQ-73 (tài khoản bị khoá vẫn dùng token cũ ≤ 15 phút) | Hồi quy thật nằm quanh code vừa sửa: 1 bản sửa đúng vẫn có thể đánh thức code cũ |
 
 **Sprint 2 tổng:** 31 case mới (M6 11, M8 15, regression 5), đã chạy 26, Passed 19 / Failed 7; API 4 collection (53 assertion, 17 fail đều là bug đã biết); 17 bug mới (3 critical sai tiền, 10 major, 4 minor), tổng 31 bug mở. Khuyến nghị: *chưa sẵn sàng phát hành* ([S2-summary](reports/S2-summary.md)).
 
@@ -226,7 +237,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | Ch5 Data testing | SQL đối chiếu giao diện và DB | ✅ Đang dùng |
 | Ch6 Visual | GUI checklist (thủ công) | ✅ Sprint 1 |
 | Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12) |
-| API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML | ✅ LQ-42 (15–16/12) |
+| API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML; smoke hồi quy sau bản sửa | ✅ LQ-42 (15–16/12), Run #6 (18/12) |
+| Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
 | Ch3 Automated functional + Ch4 Continuous testing | Playwright + GitHub Actions | ⏳ Sprint 3 (18–25/12) |
 
 [↑ Về mục lục](#mục-lục)
@@ -277,6 +289,12 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 17/12 | 5 | Đăng nhập lại 1 lần thấy giỏ đúng 1 món, tưởng đã sửa xong | Chức năng **đồng bộ** phải test **lặp lại** (F5 ×3, đăng nhập 2 lần) để chứng minh **idempotent**: số lượng trên server tăng 1 → 2 → 4 → 8 chỉ lộ ra ở lần thứ hai |
 | 17/12 | 5 | Chỉ test 1 tab | Thử **đa tab** cùng tài khoản (đặt hàng ở tab 1, thêm hàng ở tab 2): tìm ra LQ-66, giỏ server bị xoá sạch |
 | 18/12 | 5 | Runner chạy A08–A12 một mạch, A10 dùng `resetToken` cũ nên 400, A11 200 "xanh" nhưng vô nghĩa | Bước cần dữ liệu **chép tay** (token trong email) thì bấm Send **từng bước**. Đọc từ bước đỏ đầu tiên: bước chuẩn bị đỏ thì mọi kết quả sau đều không tính |
+| 18/12 | 1 | Thiết kế case AC7 qua Wishlist vì thấy API + trang `/yeu-thich` trong code, nhưng UI không có nút ❤️ nào gọi API | **Code có ≠ người dùng làm được**: tìm lối vào trên UI (component nào gọi hàm đó) trước khi viết bước. Không có lối vào thì test ở tầng API (C09) |
+| 18/12 | 6 | App PR #1–#3 merge bằng *merge commit* ("Merge pull request #n"), khác quy ước squash của repo QA | Chọn một kiểu merge cho mỗi repo và ghi vào quy ước; với repo QA luôn *Squash and merge* |
+| 18/12 | 6 | Đặt tên nhánh `bugFix/…` (chữ hoa giữa) | Tên nhánh chữ thường theo loại việc: `bugfix/LQ-n-mo-ta`, `test/LQ-n-…`, `docs/…` |
+| 19/12 | 5 | Định đánh Failed cho case 181 vì có toast sai sau khi đặt hàng | Case chấm theo **Expected của nó**; bất thường ngoài Expected = bug riêng (LQ-72) gắn vào case. Đánh Failed sẽ làm báo cáo tưởng LQ-55 chưa sửa |
+| 19/12 | 5 | Kết luận "khoá tài khoản có tác dụng" từ một 401 mà token đã hết hạn | Có **bước đối chứng**: ngay trước khi khoá, thao tác phải thành công (201). Đọc message: "hết hạn" ≠ "bị khoá" |
+| 19/12 | 5 | Ghi chú từng bước và Actual trên Qase bằng tiếng Việt, kể cả bước Passed | Bước Passed để trống; Actual Failed viết tiếng Anh. Export cũ dịch bằng `tools/translate-qase-notes.py` + bảng `test-cases/qase-notes-glossary.csv` (D36) |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -305,5 +323,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 16/12/2026 | §3: case study API (LQ-42); §4: Security + API thành ✅; §5: squash 1 commit, Postman v12 không export, errored ≠ failed, che dữ liệu nhạy cảm trong báo cáo; thêm dòng trống trước bảng (Obsidian) | LQ-42 |
 | 17/12/2026 | §2.6: bước 5 ma trận truy vết + bước 6 export Jira có soát label; insight độ phủ AC ≠ đủ; §3: case study Traceability + Sprint Review 2, tổng Sprint 2; §5: 3 bài học (label Jira, filter ≠ cột, tên file macOS) | LQ-43, LQ-44 |
 | 18/12/2026 | §5: 5 bài học kiểm thử xác nhận sau khi sửa bug (guard dữ liệu test, masked defect nhiều tầng, test lặp idempotent, đa tab, bước chép tay không chạy Runner) | D26: LQ-61/55/56/35/30, LQ-65, LQ-66 |
+| 19/12/2026 | §0/§2.2 link S3-planning; §2.4 request làm đổi dữ liệu + migration/secret; §2.5 bước 6 confirmation vs regression, impact analysis, known failures, bất thường ngoài Expected, control step; §2.6 Go/No-Go; §3 case study D26 + Run #6; §4 unit test + smoke hồi quy; §5: 6 bài học (wishlist, merge commit, tên nhánh, case 181, kiểm khoá, ghi chú tiếng Việt) | LQ-68 |
 
 [↑ Về mục lục](#mục-lục)

@@ -1,5 +1,5 @@
 case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
-181,"Verify a percentage voucher below its maximum gives the full percentage","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",218131,Passed,"2026-12-14 12:08:08","1. Open checkout and apply QA_PCT10
+181,Verify a percentage voucher below its maximum gives the full percentage,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,218131,Passed,2026-12-14 12:08:08,"1. Open checkout and apply QA_PCT10
 2. Choose COD and click 'Hoàn tất đơn hàng'
 3. Run SQL-1 in DBeaver (full query in Input data)
 ","1. Code QA_PCT10 (10%, max discount 100,000, min order 1, limit 100)
@@ -11,10 +11,10 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 ","1. Passed
 2. Passed
 3. Passed
-","1. Giao diện hiển thị như mong đợi
-2. Giao diện hiển thị như mong đợi
-3. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,positive",false,
-182,"Verify a percentage voucher is capped at its maximum discount","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",119000,Failed,"2026-12-14 12:19:56","1. Open checkout and apply QA_PCT50
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,positive",false,
+182,Verify a percentage voucher is capped at its maximum discount,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,119000,Failed,2026-12-14 12:19:56,"1. Open checkout and apply QA_PCT50
 2. Choose COD and click 'Hoàn tất đơn hàng'
 3. Run SQL-1 in DBeaver (full query in Input data)
 ","1. Code QA_PCT50 (50%, max discount 50,000, min order 100,000, limit 100)
@@ -28,13 +28,13 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 3. Untested
 ","1. 
 2. 
-3. ","Actual result: Với mã giảm giá ở mức ""Loại phần trăm"" cụ thể là giảm giá 50% với giới hạn tối đa có thể giảm /sản phẩm là 50k. Sản phẩm với giá gốc là 800k nhưng khi giảm 50% lại còn 400k.",,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,tech-bva,negative",false,
-183,"Verify a percentage discount exactly equal to the maximum is given in full","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",119106,Passed,"2026-12-14 11:57:52","1. Open checkout and apply QA_PCT10C80
+3. ","Actual: with a ""Phần trăm"" voucher of 50% and a maximum discount of 50k, an 800k product gets 400k off.",,High,Critical,Manual,Functional,"LQ-54-AC1,tech-dt,tech-bva,negative",false,
+183,Verify a percentage discount exactly equal to the maximum is given in full,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,119106,Passed,2026-12-14 11:57:52,"1. Open checkout and apply QA_PCT10C80
 ","1. Code QA_PCT10C80 (10%, max discount 80,000, min order 1, limit 100)
 ","1. Giảm giá shows -80,000 and Tổng cộng 750,000
 ","1. Passed
-","1. Giao diện hiển thị đúng như mong đợi",,,Medium,Major,Manual,Functional,"LQ-54-AC1,tech-bva,positive",false,
-184,"Verify a fixed voucher smaller than the subtotal is deducted in full","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",162998,Passed,"2026-12-14 12:22:42","1. Open checkout and apply QA_FIX100K
+",1. UI as expected,,,Medium,Major,Manual,Functional,"LQ-54-AC1,tech-bva,positive",false,
+184,Verify a fixed voucher smaller than the subtotal is deducted in full,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,162998,Passed,2026-12-14 12:22:42,"1. Open checkout and apply QA_FIX100K
 2. Choose COD and click 'Hoàn tất đơn hàng'
 3. Run SQL-1 in DBeaver (full query in Input data)
 ","1. Code QA_FIX100K (fixed 100,000, min order 1, limit 100)
@@ -46,10 +46,10 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 ","1. Passed
 2. Passed
 3. Passed
-","1. Giao diện hiển thị như mong đợi
-2. Giao diện hiển thị như mong đợi
-3. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,positive",false,
-185,"Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",175000,Failed,"2026-12-14 12:29:10","1. Open checkout and apply QA_FIX1M
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,positive",false,
+185,Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,175000,Failed,2026-12-14 12:29:10,"1. Open checkout and apply QA_FIX1M
 2. Choose COD and click 'Hoàn tất đơn hàng'
 3. Run SQL-1 in DBeaver (full query in Input data)
 ","1. Code QA_FIX1M (fixed 1,000,000, min order 1,000, limit 100)
@@ -63,8 +63,8 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 3. Failed
 ","1. 
 2. 
-3. ","Actual result: Với mã giảm giá thuộc loại ""Số tiền cố định"" với giá trị 1000k, sản phẩm 800k --> sau khi áp dụng mã thì trừ còn 0k --> tính thiếu 30k tiền ship (không hề áp dụng miễn phí vận chuyển \*và không biết ứng dụng có cho áp dụng 2 mã cho một đơn hàng hay không)",,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,tech-bva,negative",false,
-186,"Verify a free-shipping voucher sets shipping to 0 and keeps item prices","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",100435,Passed,"2026-12-14 12:30:59","1. Open checkout and apply QA_SHIP
+3. ","Actual: with a ""Số tiền cố định"" voucher of 1,000k on an 800k product, the total becomes 0k, so the 30k shipping is not charged (it is not a free-shipping voucher; unknown whether 2 codes can be used on one order)",,High,Critical,Manual,Functional,"LQ-54-AC2,tech-dt,tech-bva,negative",false,
+186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,100435,Passed,2026-12-14 12:30:59,"1. Open checkout and apply QA_SHIP
 2. Choose COD and click 'Hoàn tất đơn hàng'
 3. Run SQL-1 in DBeaver (full query in Input data)
 ","1. Code QA_SHIP (free shipping, min order 1, limit 100)
@@ -76,20 +76,20 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 ","1. Passed
 2. Passed
 3. Passed
-","1. Giao diện hiển thị như mong đợi
-2. Giao diện hiển thị như mong đợi
-3. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC3,tech-dt,positive",false,
-187,"Verify a voucher is accepted when the subtotal equals the minimum order value","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",64679,Passed,"2026-12-14 11:59:04","1. Open checkout and apply QA_MIN800
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC3,tech-dt,positive",false,
+187,Verify a voucher is accepted when the subtotal equals the minimum order value,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,64679,Passed,2026-12-14 11:59:04,"1. Open checkout and apply QA_MIN800
 ","1. Code QA_MIN800 (fixed 10,000, min order 800,000, limit 100)
 ","1. Voucher is applied: Giảm giá -10,000, Tổng cộng 820,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC4,tech-bva,positive",false,
-188,"Verify a voucher is rejected when the subtotal is 1 below the minimum order value","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",131352,Passed,"2026-12-14 12:32:44","1. Open checkout and apply QA_MIN800K1
+",1. UI as expected,,,High,Critical,Manual,Functional,"LQ-54-AC4,tech-bva,positive",false,
+188,Verify a voucher is rejected when the subtotal is 1 below the minimum order value,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,131352,Passed,2026-12-14 12:32:44,"1. Open checkout and apply QA_MIN800K1
 ","1. Code QA_MIN800K1 (fixed 10,000, min order 800,001, limit 100)
 ","1. Message 'Giá trị đơn hàng tối thiểu để áp dụng mã này là 800.001₫'; Giảm giá not shown; Tổng cộng 830,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC4,tech-bva,negative",false,
-189,"Verify an applied voucher is removed when the quantity drops below the minimum order value","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",395000,Failed,"2026-12-14 12:44:58","1. Open checkout and apply QA_MIN1M
+",1. UI as expected,,,High,Critical,Manual,Functional,"LQ-54-AC4,tech-bva,negative",false,
+189,Verify an applied voucher is removed when the quantity drops below the minimum order value,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,395000,Failed,2026-12-14 12:44:58,"1. Open checkout and apply QA_MIN1M
 2. On the checkout page, click '−' to change quantity to 1
 ","1. Code QA_MIN1M (fixed 10,000, min order 1,000,000, limit 100)
 2. 
@@ -97,24 +97,24 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 2. Voucher is removed with a message showing 1.000.000₫; Giảm giá not shown; Tổng cộng 830,000
 ","1. Passed
 2. Failed
-","1. Giao diện hiển thị như mong đợi
-2. Khi -1 sản phẩm và đơn còn 800k giao diện vẫn hiển thị chấp nhận mà không remove mã giảm giá. Chỉ khi tiến hành thanh toán thì giao diện mới hiển thị thông báo ""Giá trị đơn hàng tối thiểu để áp dụng mã này là 1.000.000₫"" và HTTP response code 400","Dù step 1 Passed nhưng khi tới Step 2 thì Failed",,High,Critical,Manual,Functional,"LQ-54-AC4,tech-dt,edge-stale,negative",false,
-190,"Verify a code that does not exist is rejected","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",34203,Passed,"2026-12-14 12:45:40","1. Open checkout and apply code NOPE123
+","1. UI as expected
+2. After removing 1 item the order is 800k and the voucher is still accepted, not removed. Only at payment does the UI show ""Giá trị đơn hàng tối thiểu để áp dụng mã này là 1.000.000₫"" with HTTP 400","Step 1 passed, but step 2 failed",,High,Critical,Manual,Functional,"LQ-54-AC4,tech-dt,edge-stale,negative",false,
+190,Verify a code that does not exist is rejected,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,34203,Passed,2026-12-14 12:45:40,"1. Open checkout and apply code NOPE123
 ","1. Code NOPE123 (does not exist)
 ","1. Vietnamese error message, e.g. 'Mã giảm giá không hợp lệ hoặc đã bị vô hiệu hóa'; Tổng cộng stays 830,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Major,Manual,Functional,"LQ-54-AC5,tech-ep,negative",false,
-191,"Verify an inactive voucher is rejected","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",42081,Passed,"2026-12-14 12:46:23","1. Open checkout and apply QA_OFF
+",1. UI as expected,,,High,Major,Manual,Functional,"LQ-54-AC5,tech-ep,negative",false,
+191,Verify an inactive voucher is rejected,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,42081,Passed,2026-12-14 12:46:23,"1. Open checkout and apply QA_OFF
 ","1. Code QA_OFF (fixed 10,000, min order 1, status OFF)
 ","1. Vietnamese error message (invalid or disabled); Tổng cộng stays 830,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-dt,negative",false,
-192,"Verify a voucher is rejected after its end time","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",118696,Passed,"2026-12-14 12:02:45","1. Open checkout and apply QA_EXP
+",1. UI as expected,,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-dt,negative",false,
+192,Verify a voucher is rejected after its end time,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,118696,Passed,2026-12-14 12:02:45,"1. Open checkout and apply QA_EXP
 ","1. Code QA_EXP (fixed 10,000, min order 1, end time = 1 hour before the run)
 ","1. Message 'Mã giảm giá đã hết hạn'; Tổng cộng stays 830,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-dt,edge-time,negative",false,
-193,"Verify a voucher is rejected once its usage limit is reached","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",118727,Passed,"2026-12-14 12:48:17","1. Open checkout, apply QA_LIM1 and place a COD order
+",1. UI as expected,,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-dt,edge-time,negative",false,
+193,Verify a voucher is rejected once its usage limit is reached,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,118727,Passed,2026-12-14 12:48:17,"1. Open checkout, apply QA_LIM1 and place a COD order
 2. Add Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) to the cart again and open checkout
 3. Apply QA_LIM1
 ","1. Code QA_LIM1 (fixed 10,000, min order 1, limit 1, used 0)
@@ -126,24 +126,24 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 ","1. Passed
 2. Passed
 3. Passed
-","1. Giao diện hiển thị như mong đợi
-2. Giao diện hiển thị như mong đợi
-3. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-bva,tech-dt,negative",false,
-194,"Verify a code typed in lower case with spaces around it is applied","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",87227,Passed,"2026-12-14 12:04:20","1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
+","1. UI as expected
+2. UI as expected
+3. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC5,tech-bva,tech-dt,negative",false,
+194,Verify a code typed in lower case with spaces around it is applied,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,87227,Passed,2026-12-14 12:04:20,"1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
 ","1. Typed value: 2 spaces + qa_pct10 + 2 spaces
 ","1. Voucher QA_PCT10 is applied: Giảm giá -80,000
 ","1. Passed
-","1. Giao diện hiển thị như mong đợi",,,High,Minor,Manual,Functional,"LQ-54-AC6,tech-ep,edge-input,positive",false,
-194,"Verify a code typed in lower case with spaces around it is applied","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",0,Retest,"2026-12-14 13:02:47","1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
+",1. UI as expected,,,High,Minor,Manual,Functional,"LQ-54-AC6,tech-ep,edge-input,positive",false,
+194,Verify a code typed in lower case with spaces around it is applied,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,0,Retest,2026-12-14 13:02:47,"1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
 ","1. Typed value: 2 spaces + qa_pct10 + 2 spaces
 ","1. Voucher QA_PCT10 is applied: Giảm giá -80,000
 ",,,,,High,Minor,Manual,Functional,"LQ-54-AC6,tech-ep,edge-input,positive",false,
-194,"Verify a code typed in lower case with spaces around it is applied","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",46000,Failed,"2026-12-14 13:04:41","1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
+194,Verify a code typed in lower case with spaces around it is applied,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,46000,Failed,2026-12-14 13:04:41,"1. Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply
 ","1. Typed value: 2 spaces + qa_pct10 + 2 spaces
 ","1. Voucher QA_PCT10 is applied: Giảm giá -80,000
 ","1. Failed
-","1. ","Hệ thống không chấp nhận lower case with spaces",,High,Minor,Manual,Functional,"LQ-54-AC6,tech-ep,edge-input,positive",false,
-195,"Verify amounts and used count match on checkout, order detail and database","US-M8-01 Apply a voucher at checkout (LQ-54)",23,"Nguyen Thong",300099,Passed,"2026-12-14 12:53:10","1. Run SQL-2 in DBeaver (full query in Input data) and note usedCount of QA_FIX100K
+",1. ,The system does not accept the code in lower case with spaces,,High,Minor,Manual,Functional,"LQ-54-AC6,tech-ep,edge-input,positive",false,
+195,"Verify amounts and used count match on checkout, order detail and database",US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,300099,Passed,2026-12-14 12:53:10,"1. Run SQL-2 in DBeaver (full query in Input data) and note usedCount of QA_FIX100K
 2. Open checkout, apply QA_FIX100K, note Tạm tính / Vận chuyển / Giảm giá / Tổng cộng
 3. Choose COD and click 'Hoàn tất đơn hàng'
 4. Open 'Đơn hàng của tôi' and the new order
@@ -167,9 +167,9 @@ case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,ste
 4. Untested
 5. Passed
 6. Passed
-","1. Đã query ở DB\_test
-2. Giao diện hiển thị như mong đợi
-3. Giao diện hiển thị như mong đợi
+","1. Queried the test DB
+2. UI as expected
+3. UI as expected
 4. 
-5. Giao diện hiển thị như mong đợi
-6. Giao diện hiển thị như mong đợi",,,High,Critical,Manual,Functional,"LQ-54-AC7,tech-uc,edge-consistency,positive",false,
+5. UI as expected
+6. UI as expected",,,High,Critical,Manual,Functional,"LQ-54-AC7,tech-uc,edge-consistency,positive",false,
