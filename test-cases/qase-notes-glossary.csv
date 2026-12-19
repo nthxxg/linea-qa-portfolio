@@ -1,0 +1,76 @@
+vi,en
+Tạo tài khoản thành công website chuyển sang trang với URL /xac-thuc-email,Account created; the site goes to /xac-thuc-email
+"Tạo tài khoản thành công website chuyển sang trang với URL /xac-thuc-email và hiển thị giao diện thông báo yêu cầu ""Kiểm tra email của bạn""","Account created; the site goes to /xac-thuc-email and shows ""Kiểm tra email của bạn"""
+"Mở email, nhận được link xác thực từ Linea.",Opened the email and received the verification link from Linea.
+"Xác thực thành công, giao diện hiển thị thông báo thành công",Verification succeeded; a success message is shown
+Tài khoản đã được xác thực và đăng nhập thành công,The account is verified and signed in
+"Tạo tài khoản mới với username đã tạo trước đó nhưng UPPER CASE ""QA\_A"" vẫn tạo được thành công như thường","A new account with the existing username in UPPER CASE ""QA\_A"" is still created normally"
+"Giao diện hiển thị thông báo ""Tên đăng nhập phải có ít nhất 3 ký tự""","The UI shows ""Tên đăng nhập phải có ít nhất 3 ký tự"""
+"Điền username đã tạo trước đó nhưng UPPER CASE ""QA\_A""","Entered the existing username in UPPER CASE ""QA\_A"""
+Hệ thống vẫn chấp nhận tài khoản với username đã tồn tại với UPPER CASE,The system still accepts an account whose username already exists in UPPER CASE
+"Giao diện hiển thị thông báo ở textbox ""Tên đăng nhập phải có ít nhất 3 ký tự""","The textbox shows ""Tên đăng nhập phải có ít nhất 3 ký tự"""
+Nhập được thông tin như input data,Input entered as in the input data
+"Giao diện thông báo ""Tên đăng nhập đã tồn tại"" và HTTP status trả về là 400 thay vì HTTP 409","The UI shows ""Tên đăng nhập đã tồn tại"" and the HTTP status is 400 instead of 409"
+"Với email đã tồn tại ,tạo một tài khoản mới với emai đó nhưng UPPER CASE '{customer_b_email_UPPERCASE}' vẫn tạo được thành công với HTTP code là 201","With an existing email, a new account with the same email in UPPER CASE '{customer_b_email_UPPERCASE}' is still created (HTTP 201)"
+"Giao diện hiển thị thông báo như sau: ""Địa chỉ email không hợp lệ""","The UI shows ""Địa chỉ email không hợp lệ"""
+Nhập vào textbox Email với '{redacted_email},Typed '{redacted_email} into the Email textbox
+Actual result hệ thống trả HTTP response code khác với mô tả của Expected Result,Actual: the HTTP response code differs from the Expected Result
+"Giao diện thông báo lỗi ""Địa chỉ email không hợp lệ""","The UI shows the error ""Địa chỉ email không hợp lệ"""
+Input đúng theo input data ' '{customer_b_email_UPPERCASE}' ',Input as in the input data ' '{customer_b_email_UPPERCASE}' '
+"Giao diện thông báo ""Email đã được đăng ký"" và HTTP code trả về là 400 thay vì 409","The UI shows ""Email đã được đăng ký"" and the HTTP code is 400 instead of 409"
+"Giao diện thông báo ""Mật khẩu phải có ít nhất 6 ký tự""","The UI shows ""Mật khẩu phải có ít nhất 6 ký tự"""
+Giao diện hiển thị đăng ký tài khoản thành công HTTP code trả về 201,"The UI shows a successful sign-up, HTTP 201"
+"Giao diện thông báo ""Tên đăng nhập đã tồn tại"" và HTTP code trả về là 400","The UI shows ""Tên đăng nhập đã tồn tại"" and the HTTP code is 400"
+Expected Result là 409 nhưng Actual result lại là 401,Expected 409 but actual is 401
+Với Expected Result HTTP code là 401 nhưng Actual Result lại là 403,Expected HTTP 401 but actual is 403
+"Giao diện hiển thị thông báo ""Email chưa được xác minh. Vui lòng kiểm tra hộp thư của bạn."" HTTP code trả về 403","The UI shows ""Email chưa được xác minh. Vui lòng kiểm tra hộp thư của bạn."" with HTTP 403"
+HTTP code Expected result là 401 nhưng actual result là 400,Expected HTTP 401 but actual is 400
+HTTP Expected Result là 401 nhưng Actual result là 403,Expected HTTP 401 but actual is 403
+"Giao diện thông báo ""Mã xác minh không hợp lệ hoặc đã hết hạn""![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/00c16a84e74ca11a1699df17eeba3af685670fbc/image.png)","The UI shows ""Mã xác minh không hợp lệ hoặc đã hết hạn""![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/00c16a84e74ca11a1699df17eeba3af685670fbc/image.png)"
+Đăng nhập thành công với tài khoản đã được xác thực email và giao diện hiện thị trang thông tin,Signed in with the verified account; the account page is shown
+Trở về trang 'home' thay vì trở về trang 'My order',Goes back to the 'home' page instead of 'My order'
+Trở về trang home mà không phải trở về trang 'My orders'![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/6d1ca2438fdb35733a1f419239e610e202385c39/image.png)rang 'My orders',"Goes back to the home page, not to 'My orders'![image.png](https://attachments.qase.io/public/team/13ef20cbc16618972e26fd044bb53a5bb99e11e5/attachment/6d1ca2438fdb35733a1f419239e610e202385c39/image.png)"
+"Giao diện thông báo ""Thông tin tài khoản không chính xác"" và HTTP code trả về là 401","The UI shows ""Thông tin tài khoản không chính xác"" and the HTTP code is 401"
+"Giao diện hiển thị thông báo ""Thông tin tài khoản không chính xác' và HTTP code trả về là 401","The UI shows ""Thông tin tài khoản không chính xác"" and the HTTP code is 401"
+Giao diện hiển thị sai thông tin cho người dùng dù backend trả message đúng,The UI shows the wrong message to the user although the backend message is correct
+"Trước đó tài khoản đã bị admin khóa và dù đã cố thử đăng nhập lại với trường việc nhập sai mật khẩu nhưng HTTP response lại hiển thị message ""Tài khoản bị khóa""nhập sai mật khẩu nhưng HTTP response lại hiển thị message ""Tài khoản bị khóa""","The account was locked by an admin; signing in with a wrong password still returns the message ""Tài khoản bị khóa"""
+Giao diện chuyển hướng với tài khoản chưa đăng nhập về trang đăng nhập,An unsigned user is redirected to the sign-in page
+"Giao diện hiển thị thông báo ""Kiểm tra email của bạn"" vào Gmail và đã nhận được email với link kèm token thông báo khôi phục","The UI shows ""Kiểm tra email của bạn""; Gmail received the email with the reset link and token"
+"Giao diện hiển thị thông báo ""Kiểm tra email của bạn"" nhưng kiểm tra Network trên devtools đôi khi hiện HTTP 200 đôi khi không hiển thị một response nào cả","The UI shows ""Kiểm tra email của bạn"", but DevTools Network sometimes shows HTTP 200 and sometimes no response at all"
+Vì bước ở trên không thể đăng nhập nên không thể làm được bước cuối này,"Could not sign in in the previous step, so this last step could not be done"
+Giao diện hiển thị đúng theo yêu cầu,The UI is as required
+Giao diện hiển thị đúng theo yêu cầu nhưng khi lấy link và dán vào trình duyệt (Chrome) thì phần Load: 644ms khá chậm,"The UI is as required, but opening the link in Chrome is slow (Load: 644 ms)"
+"Giao diện hiển thị trang đăng nhập, tiến hành đăng nhập với mật khẩu mới nhưng thất bại và giao diện hiển thị thông báo ""Thông tin tài khoản không chính xác""","The sign-in page is shown; signing in with the new password fails with ""Thông tin tài khoản không chính xác"""
+"Giao diện hiển thị thông báo ""Thông tin đăng nhập không chính xác""","The UI shows ""Thông tin đăng nhập không chính xác"""
+"Giao diện hiển thị sonner thông báo ""Mã đặt lại không hợp lệ hoặc đã hết hạn""","A toast shows ""Mã đặt lại không hợp lệ hoặc đã hết hạn"""
+Dù đã đăng nhập trước ở brower A rồi ở brower B tiến hành reset password mới nhưng khi quay lại brower A thì load vẫn bình thường mà không có yêu cầu đăng nhập lại từ giao diện lẫn hệ thống,"Signed in on browser A, reset the password on browser B; back on browser A pages still load and no new sign-in is asked by the UI or the system"
+Giao diện hiển thị sản phẩm như mong đợi,Products are shown as expected
+Giao diện xem chi tiết sản phẩm hiển thị sản phẩm như mong đợi,The product detail page is shown as expected
+"Thêm sản phẩm vào giỏ hàng thành công, giao diện hiển thị như mong đợi",Product added to the cart; UI as expected
+Giao diện giỏ hàng hiển thị 1 sản phẩm như mong đợi,The cart shows 1 product as expected
+Giao diện không hiển thị số lượng sản phẩm = 2 khi thêm sản phẩm cùng biến thể đã có ở giao diện giỏ hàng trước đó.,The cart does not show quantity 2 after adding the same variant that is already in the cart
+Giao diện hiển thị như mong đợi,UI as expected
+Giao diện không hề hiển thị giải thích đã đạt stock limit như mong đợi mà hiển thị thêm sản phẩm vào giỏ hàng thành công mặc dù số lượng sản phẩm vẫn ở mức stock limit.,No stock-limit message is shown; the UI says the product was added although the quantity stays at the stock limit
+Dù cố thêm sản phẩm vượt stock nhưng giao diện vẫn hiển thị thêm thành công,Adding more than the stock still shows a success message
+"Giao diện giỏ hàng, và xem chi tiết giỏ hàng hiển thị như mong đợi",The cart and the cart detail are as expected
+Giao diện giỏ hàng hiển thị như mong đợi,The cart is as expected
+"Giao diện giỏ hàng hiển thị như mong đợi. <br/>Lưu ý: nếu bạn vẫn đang ở giao diện sản phẩm thì vẫn có thể dùng nút ""+"" để thêm vào giỏ hàng dù số lượng trong giỏ hàng lúc này = 5 vẫn không thể tăng lên 6 (nên có toast sonner hiển thị chạm stock limit)","The cart is as expected. Note: on the product page the ""+"" button can still be used to add, although the cart quantity (5) cannot go to 6 (a stock-limit toast is expected)"
+Giao diện không hề hiển thị thông báo stock limit như mong đợi (có vẻ như việc lưu cart ở localStoge không thể đồng bộ được khi đăng nhập mà trước đó tài khoản có),No stock-limit message is shown as expected (the cart saved in localStorage seems not to sync on sign-in when the account already had items)
+Việc đăng nhập ở 2 trình duyệt không hề được đồng bộ giỏ hàng,The cart is not synced between the 2 browsers where the account is signed in
+Đăng nhập thành công tài khoản trên Safari,Signed in on Safari
+Mặc dù trong database\_test vẫn hiển thị số lượng sản phẩm nằm trong giỏ nhưng khi đăng nhập (bằng tab ẩn danh ở trình duyệt Chrome - trước đó đăng nhập bằng tab thường với tài khoản qa\_05 đã lưu số lượng giỏ hàng ở cả localStoge và database\_test) thì vẫn không thể đồng bộ số lượng sản phẩm ở giỏ hàng.,"The test DB still holds the cart quantity, but after signing in (Chrome incognito; earlier signed in on a normal tab as qa\_05 with the cart in both localStorage and the test DB) the cart quantity is not synced."
+Trước đó tui đăng nhập bằng tab thường (không phải tab ẩn danh nên chắc có lưu localStorge tui không biết kiểm tra bằng devtool) và khi tiến hành đăng xuất thành công --> kiểm tra lại thì số lượng sản phẩm ở giỏ hàng vẫn là 2,"I signed in on a normal tab earlier (not incognito, so localStorage may hold data; I did not check it in DevTools); after signing out, the cart still shows quantity 2"
+Không thể thực hiện được test case này vì cùng một tab ẩn danh nếu đã đăng nhập và thêm 2 sản phẩm vào giỏ thì nó sẽ lưu vào db\_test và dù có đăng xuất thì giỏ hảng vẫn còn 2 sản phẩm ở đó trừ khi tắt tab. Nên cần bàn lại về test case này vì pre-conditions đã có vấn đề rồi,"Cannot run this case: in the same incognito tab, after signing in and adding 2 products, they are saved in the test DB and the cart keeps 2 products after sign-out unless the tab is closed. The case needs review because its preconditions are wrong"
+"Dù trước đã đã đăng xuất tài khoản {customer\_a} nhưng giỏ hàng vẫn không hề tự clear và vẫn giữ 2 sản phẩm ở cart, db\_test vẫn giữ số lượng của cart. Sau đó đăng nhập {customer\_b} giỏ hàng lại tự động thêm 2 sản phẩm vào db. Nhưng nếu tại giao diện giỏ hàng mà tiến  hành xóa sản phẩm thì db\_test lại hiển thị xóa hết các sản phẩm.","After signing out {customer\_a} the cart is not cleared and keeps 2 products, and the test DB keeps the cart. Then signing in {customer\_b} adds 2 products to the DB automatically. Removing the product on the cart page deletes all products in the test DB."
+Giao diện hiển thị đăng xuất {customer\_b} thành công.,Signed out {customer\_b}.
+Giao diện hiển thị đăng nhập {customer\_a} thành công.,Signed in {customer\_a}.
+Giao diện không hề cập nhập chỉ ở phía DB cập nhật số lượng sản phẩm của {account\_b},The UI is not updated; only the DB updates the quantity of {account\_b}
+Đã thực hiện 3 lần và giao diện giỏ hàng vẫn hiển thị sản phẩm = 1 nhưng DB\_test lại hiển thị 3 (không đồng bộ đúng với nhau).,Done 3 times: the cart UI still shows quantity 1 but the test DB shows 3 (not in sync).
+"Actual result: Với mã giảm giá ở mức ""Loại phần trăm"" cụ thể là giảm giá 50% với giới hạn tối đa có thể giảm /sản phẩm là 50k. Sản phẩm với giá gốc là 800k nhưng khi giảm 50% lại còn 400k.","Actual: with a ""Phần trăm"" voucher of 50% and a maximum discount of 50k, an 800k product gets 400k off."
+Giao diện hiển thị đúng như mong đợi,UI as expected
+"Actual result: Với mã giảm giá thuộc loại ""Số tiền cố định"" với giá trị 1000k, sản phẩm 800k --> sau khi áp dụng mã thì trừ còn 0k --> tính thiếu 30k tiền ship (không hề áp dụng miễn phí vận chuyển \*và không biết ứng dụng có cho áp dụng 2 mã cho một đơn hàng hay không)","Actual: with a ""Số tiền cố định"" voucher of 1,000k on an 800k product, the total becomes 0k, so the 30k shipping is not charged (it is not a free-shipping voucher; unknown whether 2 codes can be used on one order)"
+Dù step 1 Passed nhưng khi tới Step 2 thì Failed,"Step 1 passed, but step 2 failed"
+"Khi -1 sản phẩm và đơn còn 800k giao diện vẫn hiển thị chấp nhận mà không remove mã giảm giá. Chỉ khi tiến hành thanh toán thì giao diện mới hiển thị thông báo ""Giá trị đơn hàng tối thiểu để áp dụng mã này là 1.000.000₫"" và HTTP response code 400","After removing 1 item the order is 800k and the voucher is still accepted, not removed. Only at payment does the UI show ""Giá trị đơn hàng tối thiểu để áp dụng mã này là 1.000.000₫"" with HTTP 400"
+Hệ thống không chấp nhận lower case with spaces,The system does not accept the code in lower case with spaces
+Đã query ở DB\_test,Queried the test DB
+Giao diện hiển thị như mong đợiGiao diện hiển thị như mong đợi,UI as expected

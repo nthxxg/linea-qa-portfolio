@@ -1,0 +1,33 @@
+$kind: http-request
+description: "LQ-31 AC7 at API level (the UI always preselects a size, and the wishlist has no UI entry point). Expected: 400 asking to choose a variant, and no cart row is created."
+url: "{{baseUrl}}/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{m8ProductId}}",
+      "quantity": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Guard: without the product id the request would test nothing
+      if (!pm.environment.get("m8ProductId")) {
+        throw new Error("Env var m8ProductId is empty: set it before this run (rule 12)");
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      console.log(pm.info.requestName, pm.response.code, pm.response.text());
+
+      pm.test("LQ-31 AC7: API refuses an item with sizes but no variant (400)", () => { pm.response.to.have.status(400); });
+      pm.test("400 is about the missing variant, not a malformed body", () => { pm.expect(pm.response.json().message).to.match(/biến thể/i); });
+    language: text/javascript
+order: 8500

@@ -36,6 +36,9 @@
 | D31 | 18/12 | LQ-66 (order empties the whole server cart, multi-tab) | Fix now vs Backlog | **Backlog, not fixed in S3**: D26 limit already reached (LQ-65 was an extra bug); sev-minor | PO |
 | D32 | 18/12 | Migration on the demo DB (Neon) | Run now vs before the demo | **Not now.** Thong runs `prisma migrate deploy` on Neon himself before any demo on Neon (Sprint 4). No test or migration from the mentor touches Neon | Thong (production rule) |
 | D33 | 18/12 | "AI QA harness" (Test Plan §7.6) | S3 vs S4 | **S4, optional**, only if the portfolio work leaves time | PO, to confirm at Review 3 |
+| D34 | 18/12 | Run #6 scope (LINEA-161..165 belong to bugs that are not fixed, so they are not regression) | (A) confirmation 7 (LINEA-123, 146, 147, 182, 185 + 2 new) + regression by impact analysis of the D26 code changes (LINEA-141, 144, 154, 181, 184, 186) + LINEA-161, 164, 165 as "still open" checks; 162, 163 Not run (they change admin data) · (B) old plan · (C) confirmation only | **(A)** | Thong |
+| D35 | 18/12 | When an admin locks a customer account (`isActive = false`) | (A) the lock works at the customer's next action · (B) accept up to 15 min until the access token expires | **(A)**: a lock is used to stop fraud, so it must work at once. Checked in Run #6; a bug is logged if the old token still works | Thong (PO rule) |
+| D36 | 19/12 | Vietnamese tester notes in committed Qase run exports are translated by `tools/translate-qase-notes.py` with a reviewed glossary (75 rows); raw `qase-export/` untouched; from now on Passed steps have no comment and Failed Actual is English | Thong (card) |
 
 ## 4. Sprint goal
 
