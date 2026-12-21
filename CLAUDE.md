@@ -37,6 +37,8 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
     - **Enough for a retest:** needed amount = what one run uses × 2 + 1 (one retest plus a spare). State what one run uses (e.g. Checkout folder = 5 units of stock).
     - **Fits every precondition** (price range, category, active, stock per variant, not per product). If it does not fit, pick other data. Never ask the intern to edit data to fit a condition. Any data change is agreed first and logged in the learning log (who, what, before → after).
     - **Agree before running:** post a short readiness table (item · needed · current · OK?) and wait for the intern's OK. After the run, re-check and restore what was used.
+    - **Test data per step, in the step's Data field (added 20/12, corrected 20/12, Thong):** every step's Data says exactly what to use in that step: real order code, product + size + quantity, voucher code, reason text, account, URL + body, or the full SQL. Pick concrete records from the DB before writing the cases (one record per case, plus spares) and write their codes in. Preconditions = only the starting state in 1–3 lines (app, who is signed in, setup that already exists). No long data block in Preconditions; no placeholders like {order} unless the value is created during the run (then the step says "order code from step N").
+    - **Step 1 of every case is a data check (added 20/12, Thong):** run the SQL in Input data and compare with the expected values written in the step result (e.g. status PENDING, stock ≥ 1, voucher active). If anything does not match: mark the case Blocked, tell Claude, do not change data to make it fit.
 
 ## File formats (rule, set 02/12/2026)
 

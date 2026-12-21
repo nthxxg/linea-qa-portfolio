@@ -34,6 +34,7 @@ MODULES = {
     },
     "M6-checkout": {"LQ-45": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
     "M8-voucher": {"LQ-54": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
+    "M9-order": {"LQ-80": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
 }
 # Known reason an AC has no case (shown in the Note column).
 AC_NOTES = {
@@ -145,6 +146,8 @@ OTHER_SOURCES = {
     "LQ-62": ("M6-checkout", "Postman Checkout O02 (LQ-42)"),
     "LQ-63": ("M8-voucher", "Postman Voucher V08-V09 (LQ-42)"),
     "LQ-64": ("M8-voucher", "Postman Voucher V10 (LQ-42)"),
+    "LQ-75": ("M9-order", "Exploratory charter M9 (20/12)"),
+    "LQ-77": ("M9-order", "Exploratory charter M9 (20/12)"),
 }
 
 
