@@ -68,7 +68,10 @@ jobs:
       - name: Install app
         run: |
           npm ci --prefix app/backend
-          npm ci --prefix app/frontend
+          # Frontend lock file is out of sync with package.json in the app repo
+          # (npm ci refuses: missing baseline-browser-mapping, old caniuse-lite).
+          # Until the app repo regenerates it, install without the strict lock check.
+          npm install --prefix app/frontend --no-audit --no-fund
 
       - name: Database — migrate, app seed, E2E test data
         working-directory: app/backend
