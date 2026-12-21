@@ -145,4 +145,6 @@
 - Decision D45: CI = Playwright only; Newman stays out (red by design on open bugs) → Sprint 4.
 - Learned: CI is a clean machine every time; test data must be created by code (`ci/e2e-fixture.sql`) with a readiness check that stops the run; an install-step failure is an environment problem, not an app bug.
 - Environment changes: CI database only (throwaway, per run). Local `linea_test` unchanged by CI.
-- Tomorrow: refill VTB-001-36-SILV local stock (9) via admin Kho hàng; delete merged branches; LQ-71 Sprint Review 3 prep (app lock-file debt + Newman-in-CI as findings).
+- Evening (LQ-71, Sprint Review 3): sprint closed 4 days early (D46), 20/20 points. `docs/reports/S3-summary.md` + `S3_test-summary.csv` + `S3_defect-severity.csv`, Sprint Review in `S3-planning.md` §8, Test Plan v1.4 (+ .docx), Jira export `bug-reports/jira-export_S3.csv` (42 bugs, 35 open, 0 critical). Tag `v0.3.0`.
+- Learned: a sprint can close early when the goal is met; the review still checks the plan section by section (Test Plan §13.4) and the Jira labels before the export.
+- Tomorrow: Sprint 4 planning (22–31/12): portfolio + public repo, Newman in CI, performance smoke, M10 exploratory; refill VTB-001-36-SILV local stock (9) via admin Kho hàng.
