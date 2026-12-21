@@ -22,3 +22,6 @@ qase-export/
 
 # Obsidian vault settings (personal, per machine)
 .obsidian/
+
+# Playwright example env must be committed
+!e2e/.env.example

@@ -1,0 +1,6 @@
+# Saved sign-in state holds real tokens: never commit
+.auth/
+.env
+test-results/
+playwright-report/
+node_modules/
