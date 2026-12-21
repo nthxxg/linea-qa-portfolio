@@ -1,0 +1,4 @@
+No.,Items,Tested,Passed,Failed,Blocked,Skipped,Not yet tested,Total,Test Coverage
+1,S3 Confirmation + regression (Run #6),16,13,3,0,2,0,18,89%
+2,M9 Order status (Run #7 P1),17,13,4,0,0,0,17,100%
+3,Playwright E2E (LQ-69 local + LQ-70 CI),8,8,0,0,0,0,8,100%

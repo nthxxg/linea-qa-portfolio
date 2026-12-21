@@ -347,5 +347,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12/2026 | Mục lục §3 + tiêu đề §1 theo M1 → M9; §1 phase 4 thêm rule 12; §5: 2 bài học (dữ liệu có hạn dùng, Qase tự xoá run) | LQ-69 |
 | 21/12/2026 | §4: Playwright ✅ (LQ-69), CI tách dòng riêng; §5: 6 bài học Playwright (đọc error-context, strict mode, thứ tự chạy, NaN dẫn tới gốc LQ-51, repeat-each không lặp dependency, report HTML lộ giá trị nhập) | LQ-69 |
 | 21/12/2026 | §4: CI ✅ (LQ-70, Playwright only, D45); §5: 2 bài học CI (máy sạch cần fixture + kiểm dữ liệu, lock file lệch) | LQ-70 |
+| 21/12/2026 | Sprint Review 3: sprint đóng sớm (D46), số liệu S3 ở `docs/reports/S3-summary.md` | LQ-71 |
 
 [↑ Về mục lục](#mục-lục)

@@ -2,7 +2,7 @@
 
 **Sprint:** Sprint 3 "Automation & CI" · 18/12/2026 – 25/12/2026 · target tag `v0.3.0`
 **Planning date:** Fri 18/12/2026 · **People:** Thong (Intern Tester and, for D26 only, Developer; final decision maker), Claude (Test Lead + PO, Mentor)
-**Purpose of this file:** evidence of what we planned, discussed and decided. The "Sprint Review" section at the end is filled on 25/12 (planned vs actual).
+**Purpose of this file:** evidence of what we planned, discussed and decided. The "Sprint Review" section at the end was filled on 21/12, when the sprint closed early (D46).
 
 ## 1. Inputs checked before planning
 
@@ -48,6 +48,7 @@
 | D43 | 20/12 | M9: customer cancels an order that used a voucher | (A) the voucher use is returned, the code can be used again · (B) the use is lost | **(A)** | Thong (PO) |
 | D44 | 20/12 | Max length of the "Lý do khác" cancel note: (A) 200, as the UI counter shows · (B) 300 | **(A)** | Thong (PO) |
 | D45 | 21/12 | LQ-70 CI scope tonight | (A) Playwright only gates PRs · (B) add Newman as report-only job | **(A)** (Newman collections are red by design on open bugs LQ-46/47/48/62/63/64 → Sprint 4) | Thong |
+| D46 | 21/12 | Close Sprint 3 early (all planned work done 21/12) | (A) close tonight, Sprint 4 from 22/12 · (B) keep the sprint open until 25/12 | **(A)**: goal met; Sprint 4 gets 10 days instead of 6 | Thong |
 
 ## 4. Sprint goal
 
@@ -102,6 +103,27 @@ Cut order if late: Playwright flow 5 → M9 P1 reduced to valid transitions only
 | R4 | Demo DB (Neon) not migrated (`passwordChangedAt`) → every signed-in request fails on Neon | D32: Thong migrates Neon before any demo; noted in app PR #3 |
 | R5 | Playwright and CI are new skills | Mentor drafts code, Thong runs and reviews; one flow fully explained before the next |
 
-## 8. Sprint Review (25/12)
+## 8. Sprint Review (21/12, closed 4 days early)
+**Held:** Mon 21/12/2026 evening, Thong + Claude. Results: [S3-summary.md](S3-summary.md).
 
-To be filled at Sprint Review 3.
+| Planned | Points | Actual | PR |
+|---|---|---|---|
+| LQ-67 Fix 5 critical bugs (D26) | 3 | Done 18/12 (app PR #1–#3) + LQ-65 | app repo |
+| LQ-68 Run #6 confirmation + regression | 2 | Done 19/12: 13P/3F/2S, all fixed bugs confirmed, Newman rerun, new LQ-72, LQ-73 | #26 |
+| LQ-19 M9 Order status | 5 | Done 21/12 (plan 20–21/12): charter, D37–D44, story LQ-80, 17 cases, Run #7 13P/4F, bugs LQ-74..79, 81 | #27 |
+| LQ-69 Playwright POM + 5 flows | 5 | Done 21/12 (plan 22–23/12): 8 tests, 19/19 × 3, root cause of LQ-51 | #28 |
+| LQ-70 CI GitHub Actions | 3 | Done 21/12 (plan 24/12): Playwright only (D45), 8/8 green in CI | #29 |
+| LQ-71 Sprint Review 3 | 2 | Done 21/12: S3 summary, Test Plan v1.4, Jira export, tag `v0.3.0` | #30 |
+| **Total** | **20** | **20 done in 4 days** (velocity 20 pts / 4 days, capacity 5 h/day + evening sessions) | |
+
+**What went well**
+- Fixing the critical bugs ourselves (Dev role) and confirming them in Run #6 turned the S2 No-Go into "no critical bug open" in two days.
+- Each Playwright flow is a fixed critical bug, so the E2E suite is also the regression net for D26; it now runs on every push.
+- Charter → PO decisions → story → cases worked again for M9: 7 new bugs, 6 of them found before the first test case was written.
+
+**What to change (Sprint 4)**
+- Mentor errors cost reruns: 2 wrong expected results in M9 (banner, 300 vs 200), slug not filled before the first Playwright run, a git command from the mentor's shell left `.git/index.lock`. Rule: mentor reads the screen/FE limit first, fills data before handing over, never runs git on the device.
+- Record real values in data-check comments (LINEA-231 had to be rebuilt from SQL history).
+- Local stock of VTB-001-36-SILV drains with every E2E run (−3); refill through admin Kho hàng and log it.
+
+**Carry-over to Sprint 4 (22–31/12):** Newman in CI as report-only (D45) · performance smoke (D29) · portfolio README/CV + make the repo public (history scan for emails/secrets first) · M10 Return (order ORD-20261219-011 kept for it) · regression cases for LQ-58, 59 · Neon migration before any demo (D32) · app lock-file debt (frontend `npm ci`).
