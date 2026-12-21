@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **19/12/2026**, sau Run #6 (kiểm thử xác nhận + hồi quy cho đợt sửa D26).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **21/12/2026**, sau Run #7 (M9 trạng thái đơn hàng).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -220,6 +220,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **Traceability + Sprint Review 2** · 17/12 · LQ-43, LQ-44 | Sinh ma trận AC × case × kết quả × bug bằng script từ export Qase; soát Jira trước khi báo cáo | Requirements coverage, defect clustering | AC phủ M1 20/20, M5 20/21 (LQ-31 AC7 thiếu case), M6 7/7, M8 7/7 · 10 bug sai/thiếu label được sửa trên Jira rồi export lại · Sprint 2 xong 24/24 điểm, tag v0.2.0 | Ma trận chỉ ra chỗ hở mà con số pass rate không thấy; số liệu báo cáo chỉ đúng khi dữ liệu Jira đúng |
 | **Sửa bug vai Dev (D26)** · 17–18/12 · LQ-67 | Sửa 5 bug critical trên nhánh `bugfix/LQ-n-…` của app, tối đa nửa ngày/bug, có unit test cho đồng bộ giỏ | Code review, unit test (Vitest), retest nhiều tầng | App PR #1 (LQ-61/55/56), #2 (LQ-35 + LQ-65 mới), #3 (LQ-30, migration `passwordChangedAt`) · bug mới LQ-66 (đa tab) | Retest chỉ nhìn UI sẽ bỏ sót *masked defect*; chức năng đồng bộ phải test lặp lại |
 | **Run #6 xác nhận + hồi quy** · 18–19/12 · LQ-68 | Phạm vi theo phân tích ảnh hưởng (D34), Newman làm smoke, kiểm khoá tài khoản theo luật PO (D35) | Confirmation, regression, impact analysis, control step | Newman: LQ-61/55/56 xanh, không hồi quy · Qase Run 6: 13 Passed / 3 Failed (bug chưa sửa LQ-47/51/52) / 2 Skipped · LQ-60 fixed as a side effect · bug mới LQ-72 (toast sau khi đặt hàng, regression), LQ-73 (tài khoản bị khoá vẫn dùng token cũ ≤ 15 phút) | Hồi quy thật nằm quanh code vừa sửa: 1 bản sửa đúng vẫn có thể đánh thức code cũ |
+| **M9 Trạng thái đơn hàng** · 19–21/12 · LQ-19 | Bảng rủi ro R1–R6 từ code, charter khám phá 5 nhánh (A–E) trên 6 đơn thật, 8 quyết định PO (D37–D44), story LQ-80 (7 AC) | State transition (0-switch + mũi tên cấm), decision table (vai trò), BVA (200/201), IDOR, race test bằng `curl &` | 17 case LINEA-215..231, data từng bước gán sẵn mã đơn · Run #7: 13 Passed / 4 Failed (sau retest 222) · AC 7/7 covered, 5 AC failed · bug LQ-74..79 (charter) + LQ-81 (khách vãng lai không nhận email "đã giao") | Expected phải đọc từ **đúng màn hình** (banner chỉ có ở admin) và đúng **giới hạn FE** (200, không phải 300 của BE); race "Passed" chỉ nói *chưa thấy lỗi*, không nói *an toàn* |
 
 **Sprint 2 tổng:** 31 case mới (M6 11, M8 15, regression 5), đã chạy 26, Passed 19 / Failed 7; API 4 collection (53 assertion, 17 fail đều là bug đã biết); 17 bug mới (3 critical sai tiền, 10 major, 4 minor), tổng 31 bug mở. Khuyến nghị: *chưa sẵn sàng phát hành* ([S2-summary](reports/S2-summary.md)).
 
@@ -236,7 +237,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | Ch2 Manual exploratory | Charter M5, M6 | ✅ Đang dùng mỗi module |
 | Ch5 Data testing | SQL đối chiếu giao diện và DB | ✅ Đang dùng |
 | Ch6 Visual | GUI checklist (thủ công) | ✅ Sprint 1 |
-| Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12) |
+| Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API), LQ-73 (tài khoản bị khoá vẫn dùng token cũ, luật PO D35); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12), Run #6 (19/12) |
 | API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML; smoke hồi quy sau bản sửa | ✅ LQ-42 (15–16/12), Run #6 (18/12) |
 | Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
 | Ch3 Automated functional + Ch4 Continuous testing | Playwright + GitHub Actions | ⏳ Sprint 3 (18–25/12) |
@@ -295,6 +296,12 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 19/12 | 5 | Định đánh Failed cho case 181 vì có toast sai sau khi đặt hàng | Case chấm theo **Expected của nó**; bất thường ngoài Expected = bug riêng (LQ-72) gắn vào case. Đánh Failed sẽ làm báo cáo tưởng LQ-55 chưa sửa |
 | 19/12 | 5 | Kết luận "khoá tài khoản có tác dụng" từ một 401 mà token đã hết hạn | Có **bước đối chứng**: ngay trước khi khoá, thao tác phải thành công (201). Đọc message: "hết hạn" ≠ "bị khoá" |
 | 19/12 | 5 | Ghi chú từng bước và Actual trên Qase bằng tiếng Việt, kể cả bước Passed | Bước Passed để trống; Actual Failed viết tiếng Anh. Export cũ dịch bằng `tools/translate-qase-notes.py` + bảng `test-cases/qase-notes-glossary.csv` (D36) |
+| 19/12 | 6 | Bug đã sửa (LQ-55, LQ-56, LQ-60) vẫn **Open** ở trang Defects của Qase; vài defect đặt tên theo tiêu đề case và severity khác label Jira | Qase **không tự đóng** defect khi case Passed. Sau Run xác nhận: defect của bug đã sửa → *Resolve*; tên defect = link Jira; severity Qase = label `sev-*` trên Jira |
+| 19/12 | 4 | `git status` báo file env Postman đổi, tưởng lộ mật khẩu | Mở `git diff` xem **đổi gì**: lần này chỉ là biến đổi kiểu `secret` → thường (giá trị vẫn rỗng). Đưa về bằng `git restore`; file env **không bao giờ** nằm trong commit |
+| 20/12 | 3 | Test data trong case viết tắt ("SQL-PICK", "{order}") rồi dồn thành khối dài trong Preconditions: tester phải kéo lên đọc lại ở mỗi bước | **Data của từng bước nằm trong ô Data của bước đó**, giá trị thật (mã đơn gán sẵn từ DB, sản phẩm/size/SL, voucher, lý do, body API, SQL đầy đủ). Preconditions chỉ 1–3 dòng trạng thái ban đầu. **Bước 1 luôn là Data check** trên đúng các bản ghi đó; lệch → Blocked, báo mentor, không sửa data (CLAUDE.md rule 12) |
+| 21/12 | 4 | Bước 2 Failed (thiếu banner) nên dừng, bước 3 (kiểm kho/voucher) để Untested | Kết quả case = bước tệ nhất, nhưng **vẫn chạy tiếp** các bước không bị chặn để không bỏ sót bug nặng hơn; chỉ Blocked khi bước trước làm bước sau không chạy được |
+| 21/12 | 4 | Comment mọi bước "UI displays as expected", bước Data check không ghi S → không chứng minh được bước 5 của LINEA-231, phải dựng lại bằng SQL lịch sử | Bước Passed để trống; bước Data check **ghi số thật** (ví dụ `S = 21`, `usedCount 1 → 0`) |
+| 20/12 | 3 | Mentor viết Expected "banner đỏ" cho trang khách (chỉ có ở admin) và giới hạn 300 (FE cắt ở 200) | Expected lấy từ **màn hình đang test**, đọc cả FE lẫn BE; lệch FE/BE nhỏ hơn giới hạn thì hỏi PO (D44), không phải bug |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -324,5 +331,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 17/12/2026 | §2.6: bước 5 ma trận truy vết + bước 6 export Jira có soát label; insight độ phủ AC ≠ đủ; §3: case study Traceability + Sprint Review 2, tổng Sprint 2; §5: 3 bài học (label Jira, filter ≠ cột, tên file macOS) | LQ-43, LQ-44 |
 | 18/12/2026 | §5: 5 bài học kiểm thử xác nhận sau khi sửa bug (guard dữ liệu test, masked defect nhiều tầng, test lặp idempotent, đa tab, bước chép tay không chạy Runner) | D26: LQ-61/55/56/35/30, LQ-65, LQ-66 |
 | 19/12/2026 | §0/§2.2 link S3-planning; §2.4 request làm đổi dữ liệu + migration/secret; §2.5 bước 6 confirmation vs regression, impact analysis, known failures, bất thường ngoài Expected, control step; §2.6 Go/No-Go; §3 case study D26 + Run #6; §4 unit test + smoke hồi quy; §5: 6 bài học (wishlist, merge commit, tên nhánh, case 181, kiểm khoá, ghi chú tiếng Việt) | LQ-68 |
+| 19/12/2026 (tối) | §4: LQ-73 vào tầng Security; §5: 2 bài học (đóng defect Qase sau khi bug được sửa, đọc `git diff` của file env Postman) | LQ-19 |
+| 20–21/12/2026 | §3 case study M9; §5: data từng bước + Data check, chạy tiếp sau bước Failed, ghi số thật ở Data check, Expected theo đúng màn hình/giới hạn FE | LQ-19 |
 
 [↑ Về mục lục](#mục-lục)

@@ -39,6 +39,14 @@
 | D34 | 18/12 | Run #6 scope (LINEA-161..165 belong to bugs that are not fixed, so they are not regression) | (A) confirmation 7 (LINEA-123, 146, 147, 182, 185 + 2 new) + regression by impact analysis of the D26 code changes (LINEA-141, 144, 154, 181, 184, 186) + LINEA-161, 164, 165 as "still open" checks; 162, 163 Not run (they change admin data) · (B) old plan · (C) confirmation only | **(A)** | Thong |
 | D35 | 18/12 | When an admin locks a customer account (`isActive = false`) | (A) the lock works at the customer's next action · (B) accept up to 15 min until the access token expires | **(A)**: a lock is used to stop fraud, so it must work at once. Checked in Run #6; a bug is logged if the old token still works | Thong (PO rule) |
 | D36 | 19/12 | Vietnamese tester notes in committed Qase run exports are translated by `tools/translate-qase-notes.py` with a reviewed glossary (75 rows); raw `qase-export/` untouched; from now on Passed steps have no comment and Failed Actual is English | Thong (card) |
+| D37 | 19/12 | M9: admin cancels an order that is already SHIPPING | (A) not allowed (current code) · (B) allowed | **(A)**: cancel only up to PACKAGING; after that the return flow (M10) applies | Thong (PO) |
+| D38 | 19/12 | M9: admin picks a wrong status by mistake | (A) no step back, admin writes a note · (B) allow one step back | **(A)** for S3; a step-back feature is an improvement idea, not a bug | Thong (PO) |
+| D39 | 19/12 | M9: customer cancels while admin confirms the same order (race) | (A) first action wins, the other gets "order was updated, reload" · (B) admin always wins | **(A)**: an order cancelled with stock returned must never come back as Confirmed | Thong (PO) |
+| D40 | 20/12 | M9: customer cancels an order that the shop already CONFIRMED | (A) admin gets a notification · (B) only when cancelled during PACKAGING (current code) | **(A)**: the shop has started work on the order | Thong (PO) |
+| D41 | 20/12 | M9: payment label of a cancelled COD order (shows "Chờ thanh toán") | (A) wrong, must show cancelled / nothing to collect · (B) accept | **(A)** | Thong (PO) |
+| D42 | 20/12 | M9: guest order delivered or cancelled | (A) send the email to the address typed at checkout · (B) no email | **(A)** (code only emails account orders → check in M9 run) | Thong (PO) |
+| D43 | 20/12 | M9: customer cancels an order that used a voucher | (A) the voucher use is returned, the code can be used again · (B) the use is lost | **(A)** | Thong (PO) |
+| D44 | 20/12 | Max length of the "Lý do khác" cancel note: (A) 200, as the UI counter shows · (B) 300 | **(A)** | Thong (PO) |
 
 ## 4. Sprint goal
 

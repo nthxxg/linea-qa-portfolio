@@ -1,0 +1,457 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+215,"Verify an admin moves a COD order forward one step at a time until ""Đã giao hàng""","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",475685,Passed,"2026-12-20 12:44:50","1. Data check: run the SQL in DBeaver
+2. Admin opens the order and sets the next status
+3. Customer refreshes the order page
+4. Admin sets the next 3 statuses one at a time (F5 on the customer page after each)
+5. Check the history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-001') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-001 (admin → ""Đơn hàng"" → search the code → ""Xem"") · Menu ""Chọn trạng thái mới…"": ""Đã xác nhận"" → ""Cập nhật""
+3. Order: ORD-20261214-001 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+4. Order: ORD-20261214-001 · Statuses in order: ""Đang đóng gói"" → ""Đang giao hàng"" → ""Đã giao hàng""
+5. SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261214-001' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast success; badge ""Đã xác nhận""; history ""Chờ xử lý → Đã xác nhận""
+3. Progress bar shows ""Đã xác nhận"" with its time
+4. After each update both pages show the new status; no step skipped
+5. 4 new rows: PENDING→CONFIRMED, CONFIRMED→PACKAGING, PACKAGING→SHIPPING, SHIPPING→DELIVERED; createdAt increasing
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC1,tech-st,positive",false,
+216,"Verify the status menu offers only the allowed next status in each state","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",193000,Failed,"2026-12-20 12:50:49","1. Data check: run the SQL in DBeaver
+2. Admin opens the order and opens the status menu
+3. Set the status, open the menu again
+4. Set the status, open the menu again
+5. Set the status, open the menu again
+6. Set the status, look at the status card
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-002') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-002 (admin → ""Đơn hàng"" → search the code → ""Xem"") · click ""Chọn trạng thái mới…""
+3. Choose ""Đã xác nhận"" → ""Cập nhật""
+4. Choose ""Đang đóng gói"" → ""Cập nhật""
+5. Choose ""Đang giao hàng"" → ""Cập nhật""
+6. Choose ""Đã giao hàng"" → ""Cập nhật""
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Menu has exactly: ""Đã xác nhận"", ""Đã hủy""
+3. Menu has exactly: ""Đang đóng gói"", ""Đã hủy""
+4. Menu has exactly: ""Đang giao hàng"", ""Đã hủy""
+5. Menu has exactly: ""Đã giao hàng"" (no ""Đã hủy"")
+6. No menu; text ""Không còn trạng thái tiếp theo."" (a return is started by the customer only)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Failed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected
+6. ","UI does not display as expected and show dropdown with title ""Yêu cầu đổi trả""",,High,Major,Manual,Functional,"LQ-80-AC1,LQ-80-AC2,tech-st,negative",false,
+217,"Verify the server refuses skipping a step or going back a step","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",646179,Passed,"2026-12-20 13:01:59","1. Data check: run the SQL in DBeaver; copy the id column (long text like cmxu…) as orderId
+2. Send the request: skip from PENDING to SHIPPING
+3. Send the request: cancel through the status endpoint
+4. Admin moves the order in the UI
+5. Send the request: go back from SHIPPING
+6. Check the history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-003') ORDER BY o.""orderCode"";
+2. Postman: send ""00b Sign in admin"" first ({{adminToken}} valid 15 min). New request · Method PUT · Authorization: Bearer Token {{adminToken}} · Body: raw JSON · URL {{baseUrl}}/orders/<orderId>/status · Body {""status"":""SHIPPING""}
+3. Same URL and token · Body {""status"":""CANCELLED""}
+4. Order: ORD-20261214-003 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng""
+5. Same URL and token · Body {""status"":""PACKAGING""}
+6. SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261214-003' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. 400 ""Không thể chuyển trạng thái từ PENDING sang SHIPPING""; status unchanged
+3. 400 validation error on body.status; status unchanged
+4. Badge ""Đang giao hàng""
+5. 400 ""Không thể chuyển trạng thái từ SHIPPING sang PACKAGING""
+6. Only the 3 UI changes are in the history
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected
+6. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC2,tech-st,negative",false,
+218,"Verify a cancelled or delivered order cannot be moved to another status","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",256177,Passed,"2026-12-20 13:06:21","1. Data check: run the SQL in DBeaver; copy the id of each order
+2. Admin cancels the first order in the UI
+3. Send the request on the cancelled order
+4. Admin moves the second order to the end in the UI
+5. Send the request on the delivered order
+6. Try to cancel the delivered order
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-004','ORD-20261214-005') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-004 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã hủy"" → ""Cập nhật""
+3. Postman: send ""00b Sign in admin"" first ({{adminToken}} valid 15 min). New request · Method PUT · Authorization: Bearer Token {{adminToken}} · Body: raw JSON · URL {{baseUrl}}/orders/<id of ORD-20261214-004>/status · Body {""status"":""CONFIRMED""}
+4. Order: ORD-20261214-005 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng"" → ""Đã giao hàng""
+5. Same token · URL {{baseUrl}}/orders/<id of ORD-20261214-005>/status · Body {""status"":""SHIPPING""}
+6. Same token · URL {{baseUrl}}/orders/<id of ORD-20261214-005>/cancel · Body {""reason"":""test""}
+","1. 2 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đã hủy""; text ""Không còn trạng thái tiếp theo.""
+3. 400 ""Không thể chuyển trạng thái từ CANCELLED sang CONFIRMED""; still CANCELLED
+4. Badge ""Đã giao hàng""
+5. 400 ""Không thể chuyển trạng thái từ DELIVERED sang SHIPPING""
+6. Refused (4xx) with a Vietnamese message; still DELIVERED, payment PAID
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected
+6. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC2,tech-st,negative",false,
+219,"Verify an out-of-date admin page cannot confirm an order the customer already cancelled","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",235576,Passed,"2026-12-20 13:10:18","1. Data check: run the SQL in DBeaver
+2. Admin prepares the change but does NOT click ""Cập nhật""
+3. Customer cancels the order
+4. Without F5, admin clicks ""Cập nhật""
+5. Check history and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-006') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-006 (admin → ""Đơn hàng"" → search the code → ""Xem"") · choose ""Đã xác nhận"" in the menu
+3. Order: ORD-20261214-006 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+4. Admin page from step 2 (not refreshed)
+5. SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261214-006' ORDER BY h.""createdAt""; SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV';
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Menu shows ""Đã xác nhận""
+3. Badge ""Đã hủy""
+4. Refused; Vietnamese message that the order changed and the page must be reloaded; after F5 badge ""Đã hủy""
+5. History ends with PENDING→CANCELLED (actor qa_a), no CONFIRMED row; stockQuantity = S + 1
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC2,tech-st,edge-stale,negative",false,
+220,"Verify delivering a member COD order saves the delivery date, marks it paid and informs the customer","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",212291,Passed,"2026-12-20 13:13:52","1. Data check: run the SQL in DBeaver
+2. Admin moves the order to ""Đang giao hàng""
+3. Check the order in DBeaver
+4. Admin sets ""Đã giao hàng""
+5. Check the order in DBeaver again
+6. Open qa_a Gmail and the qa_a bell
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-007') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-007 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng""
+3. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261214-007';
+4. Order: ORD-20261214-007 · ""Đã giao hàng"" → ""Cập nhật""
+5. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261214-007';
+6. Mailbox: Gmail of qa_a
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đang giao hàng""
+3. deliveredAt NULL, method COD, pay_status PENDING
+4. Payment card ""Đã thanh toán"" and ""Giao thành công: <time>""
+5. deliveredAt = now (UTC, 7 h behind VN); pay_status PAID
+6. Email ""Linea Jewelry — Đơn hàng ORD-20261214-007 đã giao thành công""; notification ""Đơn hàng #ORD-20261214-007 đã giao thành công""
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected
+6. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC3,tech-st,positive",false,
+221,"Verify a guest receives the delivered email at the email typed at checkout","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",312000,Failed,"2026-12-20 13:22:41","1. Data check: run the SQL in DBeaver
+2. As guest add the item to cart
+3. Check out and place the order
+4. Admin moves the order to the end
+5. Open your Gmail
+","1. SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV';
+2. Product: ""Lắc tay Bạc đính đá 060275"" · Size: 36 · Quantity: 1
+3. Họ: Guest · Tên: M9 · Email: <your Gmail name>+guestm9@gmail.com (Gmail delivers it to your inbox) · SĐT: 0912345678 · Địa chỉ: 12 Nguyễn Du, Phường Phúc Xá, Quận Ba Đình, Hà Nội · Payment: COD → ""Hoàn tất đơn hàng""
+4. Order: code from step 3 · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng"" → ""Đã giao hàng""
+5. Mailbox: <your Gmail name>+guestm9@gmail.com
+","1. stockQuantity ≥ 1. If 0: Blocked
+2. Cart has 1 item
+3. Success page with the order code; write it in the comment; confirmation email arrives in your Gmail
+4. Badge ""Đã giao hàng""
+5. Email ""Đơn hàng <code> đã giao thành công"" arrives
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Failed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. ","Email: +guestm9 did not receive the ""Đơn hàng #ORD-20261220-001"" notification email  as expected",,Medium,Major,Manual,Functional,"LQ-80-AC3,tech-uc,edge-session,positive",false,
+222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",264000,Failed,"2026-12-20 13:29:43","1. Data check: run the SQL in DBeaver (2 queries)
+2. Customer cancels the order
+3. Check stock, voucher and history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-008') ORDER BY o.""orderCode""; SELECT v.code, v.""usedCount"", (SELECT COUNT(*) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS usage_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261214-008';
+2. Order: ORD-20261214-008 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+3. SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV'; SELECT v.code, v.""usedCount"", (SELECT COUNT(*) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS usage_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261214-008'; SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261214-008' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING, has_voucher = true. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data. Second result: usage_rows = 1; write usedCount as U.
+2. Toast success; badge ""Đã hủy""; red banner ""Đơn hàng đã bị huỷ ngày …""
+3. stockQuantity = S + 1; usedCount = U − 1; usage_rows = 0; last history row PENDING→CANCELLED, actor qa_a
+","1. Passed
+2. Failed
+3. Untested
+","1. UI displays as expected
+2. 
+3. ","UI customer order did not displays red banner ""Đơn hàng đã bị huỷ ngày 20 thg 12, 2026"" as admin UI order management",,High,Critical,Manual,Functional,"LQ-80-AC4,LQ-80-AC6,tech-st,positive",false,
+222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",0,Retest,"2026-12-21 05:26:57","1. Data check: run the SQL in DBeaver (2 queries)
+2. Customer cancels the order
+3. Check stock, voucher and history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has\_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order\_items oi ON oi.""orderId"" = o.id LEFT JOIN product\_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261218-010') ORDER BY o.""orderCode""; SELECT v.code, v.""usedCount"", (SELECT COUNT(\*) FROM voucher\_usages vu WHERE vu.""orderId"" = o.id) AS usage\_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261218-010';
+2. Order: ORD-20261218-010 (qa\_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+3. SELECT sku, ""stockQuantity"" FROM product\_variants WHERE sku = 'VTB-001-36-SILV'; SELECT v.code, v.""usedCount"", (SELECT COUNT(\*) FROM voucher\_usages vu WHERE vu.""orderId"" = o.id) AS usage\_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261218-010'; SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order\_status\_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261218-010' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING, has_voucher = true. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data. Second result: usage_rows = 1; write usedCount as U.
+2. Badge ""Đã hủy""; ""Hủy đơn"" button gone
+3. stockQuantity = S + 1; usedCount = U − 1; usage_rows = 0; last history row PENDING→CANCELLED, actor qa_a
+",,,,,High,Critical,Manual,Functional,"LQ-80-AC4,LQ-80-AC6,tech-st,positive",false,
+222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",386783,Passed,"2026-12-21 05:33:25","1. Data check: run the SQL in DBeaver (2 queries)
+2. Customer cancels the order
+3. Check stock, voucher and history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has\_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order\_items oi ON oi.""orderId"" = o.id LEFT JOIN product\_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261218-010') ORDER BY o.""orderCode""; SELECT v.code, v.""usedCount"", (SELECT COUNT(\*) FROM voucher\_usages vu WHERE vu.""orderId"" = o.id) AS usage\_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261218-010';
+2. Order: ORD-20261218-010 (qa\_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+3. SELECT sku, ""stockQuantity"" FROM product\_variants WHERE sku = 'VTB-001-36-SILV'; SELECT v.code, v.""usedCount"", (SELECT COUNT(\*) FROM voucher\_usages vu WHERE vu.""orderId"" = o.id) AS usage\_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261218-010'; SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order\_status\_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261218-010' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING, has_voucher = true. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data. Second result: usage_rows = 1; write usedCount as U.
+2. Badge ""Đã hủy""; ""Hủy đơn"" button gone
+3. stockQuantity = S + 1; usedCount = U − 1; usage_rows = 0; last history row PENDING→CANCELLED, actor qa_a
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. 1. Before stockQuantity = 26 - Before usedCount = 1
+2. After stockQuantity = 27    - After userdCount = 0",,,High,Critical,Manual,Functional,"LQ-80-AC4,LQ-80-AC6,tech-st,positive",false,
+223,"Verify a customer cancel in ""Đang đóng gói"" adds a warehouse note and notifies the admin","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",354407,Passed,"2026-12-20 13:35:45","1. Data check: run the SQL in DBeaver
+2. Admin moves the order to ""Đang đóng gói""
+3. Customer refreshes and cancels
+4. Admin refreshes the order and opens the bell
+5. Check order, stock and notifications in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-009') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-009 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói""
+3. Order: ORD-20261214-009 (qa_a → ""Đơn hàng của tôi"" → click the code) · F5 · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+4. Order: ORD-20261214-009 · F5 · bell icon (top right)
+5. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261214-009'; SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV'; SELECT n.title, n.""createdAt"" FROM notifications n JOIN users u ON u.id = n.""userId"" WHERE u.role = 'ADMIN' ORDER BY n.""createdAt"" DESC LIMIT 3;
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đang đóng gói""
+3. ""Hủy đơn"" was visible; badge ""Đã hủy""
+4. Note ""[AUTO …] Đơn bị hủy khi đang đóng gói — vui lòng kiểm tra và xếp hàng lại lên kệ.""; bell ""Đơn #ORD-20261214-009 bị hủy khi đang đóng gói""
+5. status CANCELLED; internalNotes has the AUTO line; stockQuantity = S + 1; newest admin notification is about ORD-20261214-009
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,High,Major,Manual,Functional,"LQ-80-AC4,LQ-80-AC6,tech-st,tech-bva,positive",false,
+224,"Verify a customer cannot cancel an order in ""Đang giao hàng""","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",180179,Passed,"2026-12-20 13:38:46","1. Data check: run the SQL in DBeaver
+2. Customer opens the order and leaves the page open (no F5 until step 5)
+3. Admin moves the order to ""Đang giao hàng""
+4. Without F5, customer tries to cancel
+5. Customer presses F5 and checks DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261214-010') ORDER BY o.""orderCode"";
+2. Order: ORD-20261214-010 (qa_a → ""Đơn hàng của tôi"" → click the code)
+3. Order: ORD-20261214-010 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng""
+4. Customer page from step 2 · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+5. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261214-010';
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. ""Hủy đơn"" button visible
+3. Badge ""Đang giao hàng""
+4. Refused; toast ""Chỉ có thể hủy đơn hàng khi đang chờ xử lý, đã xác nhận hoặc đang đóng gói""
+5. Page: ""Đang giao hàng"", no ""Hủy đơn""; DB status SHIPPING
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC4,tech-st,tech-bva,edge-stale,negative",false,
+225,"Verify the cancel reason ""Khác"" accepts a 200-character note and stops at 200","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",672473,Passed,"2026-12-20 13:50:11","1. Data check: run the SQL in DBeaver
+2. Customer tries to cancel with a spaces-only note
+3. Customer pastes a 201-character note, then closes the dialog
+4. Customer cancels with a 200-character note
+5. Check the history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261216-016','ORD-20261216-018','ORD-20261216-021') ORDER BY o.""orderCode"";
+2. Order: ORD-20261216-021 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason ""Khác"" · Note: 5 spaces
+3. Order: ORD-20261216-018 · Reason ""Khác"" · Note: ""Lý do test "" typed 18 times + ""12"" + ""X"" (201) · then ""Giữ đơn hàng""
+4. Order: ORD-20261216-016 · Reason ""Khác"" · Note: ""Lý do test "" typed 18 times + ""12"" (200) · ""Có, hủy đơn""
+5. SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261216-016' ORDER BY h.""createdAt"";
+","1. 3 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. ""Có, hủy đơn"" stays disabled
+3. Box keeps only 200 characters, counter ""200/200""; order not cancelled
+4. Badge ""Đã hủy"" (a reason of 200 characters is accepted)
+5. Last row note = ""OTHER: "" + the full 200-character text
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,Medium,Normal,Manual,Functional,"LQ-80-AC4,tech-bva,edge-input,negative",false,
+226,"Verify an admin cancel sends a cancellation email without a payment request and clears ""Chờ thanh toán""","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",213000,Failed,"2026-12-20 13:56:52","1. Data check: run the SQL in DBeaver
+2. Admin confirms then cancels the order
+3. Open qa_a Gmail
+4. Look at the admin payment card
+5. Check order and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261219-001') ORDER BY o.""orderCode"";
+2. Order: ORD-20261219-001 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Cập nhật"" · then ""Đã hủy"" → ""Cập nhật""
+3. Mailbox: Gmail of qa_a · email ""Đơn hàng ORD-20261219-001 đã bị hủy""
+4. Order: ORD-20261219-001 (admin page)
+5. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261219-001'; SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV';
+","1. 1 row(s), every status = PENDING, quantity = 2, no voucher. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đã hủy""; history ""Đã xác nhận → Đã hủy""
+3. Email has NO sentence ""Vui lòng chuẩn bị số tiền … khi nhận hàng""
+4. Payment badge is not ""Chờ thanh toán""
+5. status CANCELLED; pay_status not PENDING; stockQuantity = S + 2
+","1. Passed
+2. Passed
+3. Failed
+4. Untested
+5. Untested
+","1. UI displays as expected
+2. UI displays as expected
+3. 
+4. 
+5. ","Even though the order was canceled, ""ORD-20261219-001"" still received ""Vui lòng chuẩn bị tiền ..."" in notification email.",,High,Major,Manual,Functional,"LQ-80-AC5,LQ-80-AC6,tech-st,negative",false,
+227,"Verify a STAFF user can move an order forward but cannot cancel it","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",631516,Passed,"2026-12-20 14:07:31","1. Data check: run the SQL in DBeaver; copy the id
+2. STAFF opens the order and the status menu
+3. STAFF confirms the order
+4. Get a STAFF token in Postman
+5. Send the cancel request with the STAFF token
+6. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261216-022') ORDER BY o.""orderCode""; SELECT username, role, ""isActive"" FROM users WHERE username = 'staff';
+2. Account: staff · Order: ORD-20261216-022 (admin → ""Đơn hàng"" → search → ""Xem"") · click ""Chọn trạng thái mới…""
+3. Choose ""Đã xác nhận"" → ""Cập nhật""
+4. Postman: duplicate ""00b Sign in admin"" · Body username ""staff"" + its password · Send · copy data.accessToken
+5. New request · PUT {{baseUrl}}/orders/<id>/cancel · Authorization: Bearer <STAFF token> · Body {""reason"":""staff test""}
+6. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261216-022';
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data. Second result: role STAFF, isActive true.
+2. Menu has ""Đã xác nhận"" only, no ""Đã hủy""
+3. Success; badge ""Đã xác nhận""
+4. 200 with an accessToken
+5. 403 forbidden
+6. status CONFIRMED (not cancelled)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected
+6. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC5,tech-dt,negative",false,
+228,"Verify the admin is notified when a customer cancels a confirmed order","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",344000,Failed,"2026-12-21 01:18:00","1. Data check: run the SQL in DBeaver
+2. Admin confirms the order
+3. Customer cancels the order
+4. Admin opens the bell and checks DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261216-025') ORDER BY o.""orderCode"";
+2. Order: ORD-20261216-025 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Cập nhật""
+3. Order: ORD-20261216-025 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+4. SELECT n.title, n.""createdAt"" FROM notifications n JOIN users u ON u.id = n.""userId"" WHERE u.role = 'ADMIN' ORDER BY n.""createdAt"" DESC LIMIT 3;
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đã xác nhận""
+3. Badge ""Đã hủy""
+4. Newest notification is about ORD-20261216-025 being cancelled by the customer
+","1. Passed
+2. Passed
+3. Passed
+4. Failed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. ","Even though the order management UI in admin panel displays a red banner that says ""Đơn hàng đã bị huỷ ngày 21 thg 12, 2026"", the bell UI notification still does not display the message.",,Medium,Normal,Manual,Functional,"LQ-80-AC6,tech-st,negative",false,
+229,"Verify a customer can use the same voucher again after cancelling the order","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",427646,Passed,"2026-12-21 01:24:56","1. Data check: run the SQL in DBeaver (2 queries)
+2. Customer orders with the voucher
+3. Customer cancels that order
+4. Check voucher use in DBeaver
+5. Customer uses the same voucher again
+","1. SELECT v.code, v.""isActive"", v.""usageLimitPerUser"", v.""validTo"", (SELECT COUNT(*) FROM voucher_usages vu JOIN users u ON u.id = vu.""userId"" WHERE vu.""voucherId"" = v.id AND u.username = 'qa_a') AS qa_a_uses FROM vouchers v WHERE v.code = 'QA_ONCE'; SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV';
+2. Product: ""Lắc tay Bạc đính đá 060275"" · Size: 36 · Quantity: 1 · Voucher: QA_ONCE → ""Áp dụng"" · Payment: COD · default address → ""Hoàn tất đơn hàng""
+3. Order: code from step 2 (qa_a → ""Đơn hàng của tôi"") · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+4. SELECT v.code, v.""isActive"", v.""usageLimitPerUser"", v.""validTo"", (SELECT COUNT(*) FROM voucher_usages vu JOIN users u ON u.id = vu.""userId"" WHERE vu.""voucherId"" = v.id AND u.username = 'qa_a') AS qa_a_uses FROM vouchers v WHERE v.code = 'QA_ONCE';
+5. Product: ""Lắc tay Bạc đính đá 060275"" · Size: 36 · Quantity: 1 · Voucher: QA_ONCE → ""Áp dụng""
+","1. QA_ONCE: isActive true, usageLimitPerUser 1, validTo after today, qa_a_uses 0; stockQuantity ≥ 2. If not: Blocked
+2. Order placed; ""Giảm giá"" −10.000; write the order code in the comment
+3. Badge ""Đã hủy""
+4. qa_a_uses = 0
+5. Code accepted; ""Giảm giá"" −10.000 (not refused as already used). Leave the cart, no need to order
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,Medium,Major,Manual,Functional,"LQ-80-AC6,tech-uc,edge-ref,positive",false,
+230,"Verify a customer cannot cancel another customer's order","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",348932,Passed,"2026-12-21 01:30:13","1. Data check: run the SQL in DBeaver; copy the id and write orderCode + username in the comment
+2. Get the qa_a token
+3. Send the cancel request on the other member order
+4. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", u.username, o.status FROM orders o JOIN users u ON u.id = o.""userId"" WHERE u.username <> 'qa_a' AND o.status = 'PENDING' ORDER BY o.""createdAt"" DESC LIMIT 1;
+2. Postman: send ""00 Sign in qa user""
+3. New request · PUT {{baseUrl}}/orders/me/<id from step 1>/cancel · Authorization: Bearer Token {{token}} · Body {""reason"":""CHANGED_MIND: idor test""}
+4. SELECT o.id, o.""orderCode"", u.username, o.status FROM orders o JOIN users u ON u.id = o.""userId"" WHERE u.username <> 'qa_a' AND o.status = 'PENDING' ORDER BY o.""createdAt"" DESC LIMIT 1;
+","1. 1 row, username is not qa_a, status PENDING. If 0 rows: Blocked
+2. 200; {{token}} saved
+3. 404 ""Không tìm thấy đơn hàng""; no order data in the body
+4. Same order still PENDING
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC4,tech-eg,edge-session,negative",false,
+231,"Verify only a consistent result is kept when the customer cancels and the admin confirms at the same moment","US-M9-01 Order status and cancel (LQ-80)",25,"Nguyen Thong",1468463,Passed,"2026-12-21 01:54:43","1. Data check: run the SQL in DBeaver; copy the 5 ids
+2. Get 2 fresh tokens (valid 15 min)
+3. Run the race command once for each of the 5 ids in Terminal
+4. Check the 5 orders in DBeaver
+5. Check stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261216-031','ORD-20261216-034','ORD-20261217-017','ORD-20261217-020','ORD-20261218-007') ORDER BY o.""orderCode"";
+2. Postman: send ""00 Sign in qa user"" and ""00b Sign in admin"" · environment → Current value of token and adminToken
+3. Command (replace <id>, <token>, <adminToken>, no < > left): curl -s -X PUT http://localhost:3001/api/orders/me/<id>/cancel -H ""Authorization: Bearer <token>"" -H ""Content-Type: application/json"" -d '{""reason"":""CHANGED_MIND: race""}' & curl -s -X PUT http://localhost:3001/api/orders/<id>/status -H ""Authorization: Bearer <adminToken>"" -H ""Content-Type: application/json"" -d '{""status"":""CONFIRMED""}' & wait
+4. SELECT o.""orderCode"", o.status, string_agg(h.""toStatus""::text, ' > ' ORDER BY h.""createdAt"") AS path FROM orders o JOIN order_status_history h ON h.""orderId"" = o.id WHERE o.""orderCode"" IN ('ORD-20261216-031','ORD-20261216-034','ORD-20261217-017','ORD-20261217-020','ORD-20261218-007') GROUP BY o.""orderCode"", o.status;
+5. SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV';
+","1. 5 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. 2 long tokens copied
+3. Each run prints 2 JSON answers
+4. For every order: if CANCELLED appears it is the last step and status = CANCELLED (never CANCELLED > CONFIRMED)
+5. stockQuantity = S + number of orders whose status is CANCELLED
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. UI displays as expected
+2. UI displays as expected
+3. UI displays as expected
+4. UI displays as expected
+5. UI displays as expected",,,High,Critical,Manual,Functional,"LQ-80-AC7,edge-concurrency,negative",false,
