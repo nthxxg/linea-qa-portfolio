@@ -9,7 +9,7 @@
 > File `.md` không có số trang, nên mỗi mục dùng **số mục (§)** cố định và **thời gian đọc** ước tính. Bấm vào tên mục để nhảy tới. Trong Obsidian, bật plugin *GFM Heading Links* để link chạy giống trên GitHub (xem §0).
 
 - [§0 Cách dùng](#0-cách-dùng) · ⏱ 1 phút: bắt đầu từ đâu, câu hỏi nào thì đọc file nào
-- [§1 Vòng lặp một module](#1-vòng-lặp-một-module-bản-thực-tế-sau-m1--m6) · ⏱ 2 phút: nhìn toàn cảnh 6 phase, mỗi phase ra sản phẩm gì, ai làm
+- [§1 Vòng lặp một module](#1-vòng-lặp-một-module-bản-thực-tế-sau-m1--m9) · ⏱ 2 phút: nhìn toàn cảnh 6 phase, mỗi phase ra sản phẩm gì, ai làm
 - [§2 Sáu phase STLC](#2-6-phase-lý-thuyết--làm-ở-linea--lỗi-hay-gặp--phỏng-vấn): làm từng phase thế nào trên Linea
   - [§2.1 Requirement analysis](#21-phase-1--requirement-analysis) · ⏱ 2 phút: tài liệu sơ sài → tìm rủi ro, khám phá app, hỏi PO, viết AC
   - [§2.2 Test planning](#22-phase-2--test-planning) · ⏱ 2 phút: ít thời gian → chọn phạm vi theo rủi ro, ước lượng point, ghi quyết định
@@ -17,7 +17,7 @@
   - [§2.4 Environment setup](#24-phase-4--environment-setup) · ⏱ 2 phút: dữ liệu test bị lệch, kết quả không lặp lại được
   - [§2.5 Test execution](#25-phase-5--test-execution) · ⏱ 2 phút: chấm Pass/Fail, đối chiếu DB bằng SQL, tái hiện và log bug
   - [§2.6 Test cycle closure](#26-phase-6--test-cycle-closure) · ⏱ 2 phút: khi nào xong một chu kỳ: regression, export, PR, report
-- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6, M8 kèm số liệu
+- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6, M8, API, sửa bug D26, Run #6, M9 kèm số liệu
 - [§4 Full-stack](#4-full-stack-các-tầng-test-theo-sách-full-stack-testing) · ⏱ 1 phút: tầng test nào đã làm, tầng nào sắp làm
 - [§5 Sổ tay sai lầm](#5-sổ-tay-sai-lầm-đã-gặp) · ⏱ 2 phút: lỗi đã mắc và cách tránh, đọc trước phỏng vấn
 - [§6 Nhật ký cập nhật](#6-nhật-ký-cập-nhật) · ⏱ 1 phút: tài liệu đã thêm gì sau mỗi module
@@ -42,7 +42,7 @@
 
 ---
 
-## 1. Vòng lặp một module (bản thực tế sau M1 → M6)
+## 1. Vòng lặp một module (bản thực tế sau M1 → M9)
 Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6 Checkout…) đi trọn 6 phase trong khoảng 2–3 ngày. Quy trình này **chi tiết hơn** vòng 6 bước của ROADMAP §0.3, vì đã bổ sung thêm bảng rủi ro, khám phá, SQL và regression sau thực tế M5–M6.
 
 | Phase STLC | Bước ở Linea | Đầu ra | Ai |
@@ -50,7 +50,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 1. Requirement analysis | 1.1 Bảng rủi ro (đọc docs + code) · 1.2 Khám phá theo charter · 1.3 ≤ 5 câu hỏi A/B cho PO · 1.4 Story + AC trên Jira | Danh sách nghi vấn, bug ứng viên, story | AI soạn, Thong khám phá và quyết định |
 | 2. Test planning | Ước lượng point, chọn P1 theo rủi ro, ghi quyết định | `S<n>-planning.md`, Jira sprint | Cả hai, Thong chốt |
 | 3. Test case design | Chọn kỹ thuật → viết case (CSV) → Thong review → import Qase | Suite Qase `LINEA-xxx` | AI viết, Thong review |
-| 4. Environment setup | `linea_test`, tài khoản `qa_*`, bảng dữ liệu test, SQL kiểm dữ liệu trước Run | `test-data.md`, kết quả smoke | Thong |
+| 4. Environment setup | `linea_test`, tài khoản `qa_*`, bảng dữ liệu test, SQL kiểm dữ liệu trước Run (rule 12: đủ × 2 + 1, bước 1 của mỗi case = Data check) | `test-data.md`, kết quả smoke | Thong |
 | 5. Test execution | Run trên Qase → SQL trước/sau → tái hiện → log bug | Run export, bug Jira | Thong chạy, AI nháp bug |
 | 6. Test cycle closure | Kiểm điều kiện kết thúc → case regression → export → PR → Done | PR merge, Jira Done | Thong, AI hỗ trợ |
 
@@ -240,7 +240,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API), LQ-73 (tài khoản bị khoá vẫn dùng token cũ, luật PO D35); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12), Run #6 (19/12) |
 | API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML; smoke hồi quy sau bản sửa | ✅ LQ-42 (15–16/12), Run #6 (18/12) |
 | Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
-| Ch3 Automated functional + Ch4 Continuous testing | Playwright + GitHub Actions | ⏳ Sprint 3 (18–25/12) |
+| Ch3 Automated functional | Playwright TS trong `e2e/`: POM, fixture, phiên lưu sẵn (`storageState`), API làm setup/oracle, mock dịch vụ tỉnh thành bên ngoài; 5 luồng critical = 8 test, 8/8 xanh và lặp ×3 19/19 xanh local 21/12 (`evidence/LQ-69/`) | ✅ LQ-69 (21/12) |
+| Ch4 Continuous testing | GitHub Actions: app + Postgres, Newman + Playwright mỗi lần push | ⏳ LQ-70 (24/12) |
 
 [↑ Về mục lục](#mục-lục)
 
@@ -302,6 +303,14 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12 | 4 | Bước 2 Failed (thiếu banner) nên dừng, bước 3 (kiểm kho/voucher) để Untested | Kết quả case = bước tệ nhất, nhưng **vẫn chạy tiếp** các bước không bị chặn để không bỏ sót bug nặng hơn; chỉ Blocked khi bước trước làm bước sau không chạy được |
 | 21/12 | 4 | Comment mọi bước "UI displays as expected", bước Data check không ghi S → không chứng minh được bước 5 của LINEA-231, phải dựng lại bằng SQL lịch sử | Bước Passed để trống; bước Data check **ghi số thật** (ví dụ `S = 21`, `usedCount 1 → 0`) |
 | 20/12 | 3 | Mentor viết Expected "banner đỏ" cho trang khách (chỉ có ở admin) và giới hạn 300 (FE cắt ở 200) | Expected lấy từ **màn hình đang test**, đọc cả FE lẫn BE; lệch FE/BE nhỏ hơn giới hạn thì hỏi PO (D44), không phải bug |
+| 21/12 | 4 | Voucher test `QA_*` tạo ngày 18/12 hết hạn 00:00 21/12, đúng ngày cần dùng lại cho Playwright | Dữ liệu có **hạn dùng** (voucher, token, link reset) là dữ liệu theo thời gian: khi tạo, đặt hạn qua hết sprint; tốt hơn nữa là test tự tạo dữ liệu ở bước setup và tắt ở teardown. Bảng readiness có cột "hết hạn khi nào" |
+| 21/12 | 6 | Qase tự xoá run sau ~30 ngày (Run #1 còn 14 ngày) | Export run **ngay khi đóng run** vào `qase-export/` rồi bản đã che vào `test-cases/`; export là bằng chứng lâu dài, Qase chỉ là nơi làm việc |
+| 21/12 | 5 | Chạy Playwright khi `test-data.ts` còn `FILL_FROM_SQL`: 4 test đỏ cùng một dòng `ProductPage.ts:9` | Nhiều test đỏ ở **cùng dòng code** → tìm 1 nguyên nhân chung. Mở `error-context.md` (cây trang lúc lỗi): trang hiện "Không tìm thấy sản phẩm" → lỗi dữ liệu test, không log bug |
+| 21/12 | 5 | Locator đếm link tên sản phẩm ra 2 (ảnh có alt = tên + link chữ); `.or()` khớp cả tiêu đề lẫn ô nhập → *strict mode violation* | Strict mode là bảo vệ: locator phải trỏ đúng 1 phần tử. Làm locator rõ hơn (dòng giỏ theo **SKU**, ô theo `#id`/label), không dùng `.first()` cho qua |
+| 21/12 | 4 | Test LQ-30 đổi mật khẩu sẽ giết phiên đã lưu (`.auth/customer.json`) mà luồng 4–5 dùng lại | **Thứ tự chạy cũng là dữ liệu**: test làm hỏng trạng thái chung chạy ở project riêng, `dependencies` để chạy **cuối** (`session-killers`) |
+| 21/12 | 5 | Oracle API trả `subtotal = NaN`: API đơn hàng bỏ trường `subtotal` (hàm `serializeOrder`), FE trang đơn hàng in `totalAmount` dưới chữ "Tạm tính" | Đọc kỹ `NaN`/`undefined` trước khi sửa test: lần này tìm ra **nguyên nhân gốc của LQ-51** ở cả 2 tầng. Test tự động cũng là công cụ khám phá |
+| 21/12 | 5 | Chạy `--repeat-each=3` để chống flaky nhưng chỉ test LQ-30 chạy 3 lần | Playwright **không lặp project dependency**. Lặp riêng project chính: `--project=chromium --repeat-each=3` (19/19 xanh). Xanh 1 lần chưa phải ổn định |
+| 21/12 | 6 | Định commit báo cáo HTML của Playwright làm bằng chứng | Danh sách bước của report ghi lại giá trị đã gõ (`Fill "…"`), kể cả mật khẩu. Bằng chứng = bảng kết quả trong `evidence/LQ-69/README.md`; report HTML để gitignore |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -333,5 +342,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 19/12/2026 | §0/§2.2 link S3-planning; §2.4 request làm đổi dữ liệu + migration/secret; §2.5 bước 6 confirmation vs regression, impact analysis, known failures, bất thường ngoài Expected, control step; §2.6 Go/No-Go; §3 case study D26 + Run #6; §4 unit test + smoke hồi quy; §5: 6 bài học (wishlist, merge commit, tên nhánh, case 181, kiểm khoá, ghi chú tiếng Việt) | LQ-68 |
 | 19/12/2026 (tối) | §4: LQ-73 vào tầng Security; §5: 2 bài học (đóng defect Qase sau khi bug được sửa, đọc `git diff` của file env Postman) | LQ-19 |
 | 20–21/12/2026 | §3 case study M9; §5: data từng bước + Data check, chạy tiếp sau bước Failed, ghi số thật ở Data check, Expected theo đúng màn hình/giới hạn FE | LQ-19 |
+| 21/12/2026 | Mục lục §3 + tiêu đề §1 theo M1 → M9; §1 phase 4 thêm rule 12; §5: 2 bài học (dữ liệu có hạn dùng, Qase tự xoá run) | LQ-69 |
+| 21/12/2026 | §4: Playwright ✅ (LQ-69), CI tách dòng riêng; §5: 6 bài học Playwright (đọc error-context, strict mode, thứ tự chạy, NaN dẫn tới gốc LQ-51, repeat-each không lặp dependency, report HTML lộ giá trị nhập) | LQ-69 |
 
 [↑ Về mục lục](#mục-lục)
