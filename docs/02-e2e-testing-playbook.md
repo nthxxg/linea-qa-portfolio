@@ -241,7 +241,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML; smoke hồi quy sau bản sửa | ✅ LQ-42 (15–16/12), Run #6 (18/12) |
 | Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
 | Ch3 Automated functional | Playwright TS trong `e2e/`: POM, fixture, phiên lưu sẵn (`storageState`), API làm setup/oracle, mock dịch vụ tỉnh thành bên ngoài; 5 luồng critical = 8 test, 8/8 xanh và lặp ×3 19/19 xanh local 21/12 (`evidence/LQ-69/`) | ✅ LQ-69 (21/12) |
-| Ch4 Continuous testing | GitHub Actions: app + Postgres, Newman + Playwright mỗi lần push | ⏳ LQ-70 (24/12) |
+| Ch4 Continuous testing | GitHub Actions `.github/workflows/e2e.yml`: Postgres mới + app repo (token read-only) + `ci/e2e-fixture.sql` → Playwright mỗi push/PR (~2 phút). Newman chưa vào CI (D45, đỏ theo thiết kế vì bug còn mở) | ✅ LQ-70 (21/12) · Newman → S4 |
 
 [↑ Về mục lục](#mục-lục)
 
@@ -311,6 +311,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12 | 5 | Oracle API trả `subtotal = NaN`: API đơn hàng bỏ trường `subtotal` (hàm `serializeOrder`), FE trang đơn hàng in `totalAmount` dưới chữ "Tạm tính" | Đọc kỹ `NaN`/`undefined` trước khi sửa test: lần này tìm ra **nguyên nhân gốc của LQ-51** ở cả 2 tầng. Test tự động cũng là công cụ khám phá |
 | 21/12 | 5 | Chạy `--repeat-each=3` để chống flaky nhưng chỉ test LQ-30 chạy 3 lần | Playwright **không lặp project dependency**. Lặp riêng project chính: `--project=chromium --repeat-each=3` (19/19 xanh). Xanh 1 lần chưa phải ổn định |
 | 21/12 | 6 | Định commit báo cáo HTML của Playwright làm bằng chứng | Danh sách bước của report ghi lại giá trị đã gõ (`Fill "…"`), kể cả mật khẩu. Bằng chứng = bảng kết quả trong `evidence/LQ-69/README.md`; report HTML để gitignore |
+| 21/12 | 5 | Định chạy CI ngay với seed của app: seed **không có** `qa_pw`, không có sản phẩm có biến thể (VTB) → test sẽ đỏ vì thiếu dữ liệu | CI = **máy sạch mỗi lần**: mọi dữ liệu máy mình "có sẵn" phải tạo bằng code (`ci/e2e-fixture.sql`, id cố định `ci_*`) và có **bước kiểm dữ liệu** dừng run nếu sai (rule 12 tự động hoá) |
+| 21/12 | 6 | CI lần 1 đỏ ở `npm ci` frontend: `package-lock.json` của app không khớp `package.json` (máy local không lộ vì đã có `node_modules`) | Đỏ ở bước **cài đặt** = lỗi môi trường, không phải bug app hay test sai. Đọc dòng `npm error` đầu tiên có nghĩa (`Missing:`/`Invalid:`). Tạm dùng `npm install` cho frontend, ghi nợ kỹ thuật cho Dev (regenerate lock) |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -344,5 +346,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 20–21/12/2026 | §3 case study M9; §5: data từng bước + Data check, chạy tiếp sau bước Failed, ghi số thật ở Data check, Expected theo đúng màn hình/giới hạn FE | LQ-19 |
 | 21/12/2026 | Mục lục §3 + tiêu đề §1 theo M1 → M9; §1 phase 4 thêm rule 12; §5: 2 bài học (dữ liệu có hạn dùng, Qase tự xoá run) | LQ-69 |
 | 21/12/2026 | §4: Playwright ✅ (LQ-69), CI tách dòng riêng; §5: 6 bài học Playwright (đọc error-context, strict mode, thứ tự chạy, NaN dẫn tới gốc LQ-51, repeat-each không lặp dependency, report HTML lộ giá trị nhập) | LQ-69 |
+| 21/12/2026 | §4: CI ✅ (LQ-70, Playwright only, D45); §5: 2 bài học CI (máy sạch cần fixture + kiểm dữ liệu, lock file lệch) | LQ-70 |
 
 [↑ Về mục lục](#mục-lục)
