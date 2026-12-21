@@ -47,6 +47,7 @@
 | D42 | 20/12 | M9: guest order delivered or cancelled | (A) send the email to the address typed at checkout · (B) no email | **(A)** (code only emails account orders → check in M9 run) | Thong (PO) |
 | D43 | 20/12 | M9: customer cancels an order that used a voucher | (A) the voucher use is returned, the code can be used again · (B) the use is lost | **(A)** | Thong (PO) |
 | D44 | 20/12 | Max length of the "Lý do khác" cancel note: (A) 200, as the UI counter shows · (B) 300 | **(A)** | Thong (PO) |
+| D45 | 21/12 | LQ-70 CI scope tonight | (A) Playwright only gates PRs · (B) add Newman as report-only job | **(A)** (Newman collections are red by design on open bugs LQ-46/47/48/62/63/64 → Sprint 4) | Thong |
 
 ## 4. Sprint goal
 

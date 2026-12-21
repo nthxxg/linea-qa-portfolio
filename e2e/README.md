@@ -34,3 +34,16 @@ WHERE pv.sku = 'VTB-001-36-SILV'
 GROUP BY p.slug, p.name, pv.sku, pv."stockQuantity", pv.price, pv."discountPrice", pv."isActive";
 ```
 Needed: stock ≥ 7 (3 per run × 2 + 1), price between 110,000 and 990,000. Refill stock by SQL when low (decision 3B) and log it in the learning log.
+
+## CI (LQ-70)
+
+`.github/workflows/e2e.yml` runs this suite on every push to `main`, every PR, and on demand (Actions → *E2E (Playwright)* → *Run workflow*).
+
+1. Starts a new, empty Postgres 16 (lives only for that run).
+2. Checks out the private app repo (`main`) with the secret `APP_REPO_TOKEN` (fine-grained token, Contents: read-only, app repo only).
+3. `prisma migrate deploy` → app seed (`admin` / `admin123`) → `ci/e2e-fixture.sql` (qa_pw + product VTB-001-36-SILV, stock 100) → readiness check that stops the run if the data is wrong.
+4. Starts backend (:3001) and frontend (:8080), waits for `/api/health`.
+5. `npx playwright test` (1 retry in CI; a test that passes on retry is marked *flaky* in the report).
+6. Uploads `playwright-report` (14 days) and, on failure, the app logs.
+
+Passwords in the workflow are throwaway values for that run's database only, never local or Neon passwords.
