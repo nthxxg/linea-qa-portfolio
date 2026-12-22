@@ -1,7 +1,7 @@
-| **Linea Jewelry** | Version: **1.4** |
+| **Linea Jewelry** | Version: **1.4.1** |
 |---|---|
 | **Master Test Plan** | Date: **21/Dec/26** |
-| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: 🟡 v1.4 (Sprint Review 3), waiting for Tester review |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: 🟡 v1.4.1 (Sprint 4 planning), waiting for Tester review |
 
 # Linea Jewelry — Master Test Plan
 
@@ -20,6 +20,7 @@
 | 14/Dec/26 | 1.2.1 | Field glossary in §1.4 (severity, defect priority, test-case priority, tags); severity names aligned with Jira labels: S1 Critical, S2 Major, S3 Minor, S4 Cosmetic (decision D22) | Test Manager / PO (Mentor) |
 | 17/Dec/26 | 1.3 | Sprint Review 2 (LQ-44), plan aligned with how Sprint 2 was really run: API layer check with Postman + Newman and test-data readiness in the approach and module loop (§1.2, §5); S2 results and S3 scope, M9 moved to S3 (§4.1); results of data, function, business cycle and security testing (§5.2.1–§5.2.3, §5.2.9); Run #4/#5 and S3 run numbering (§6.2); S2 export files, API assets, traceability matrices (§7.6.1, §7.6.2, §7.6.4); Qase on Free plan, Postman v12 Git + Newman, accounts (§9.3, §9.4); tester capacity 5 h/day (§10.1); actual S2 dates (§11); risks that happened and new risks (§12); S2 results reference (§1.5) | Test Manager / PO (Mentor) |
 | 21/Dec/26 | 1.4 | Sprint Review 3 (LQ-71), sprint closed 4 days early (D46): automation of fixed flows in the approach and module loop (§1.2, §5); S3 results, S4 scope incl. Newman in CI (D45) and M10 (§4.1, §4.2); S3 results of function and business cycle testing (§5.2.2, §5.2.3); Run #6/#7 and S4 run numbering, CI runs (§6.2); S3 exports, Playwright `e2e/`, CI workflow and fixture, M9 traceability (§7.6.1, §7.6.2, §7.6.4); Node 22, Playwright 1.57, GitHub Actions, ci environment (§9.2–§9.4); actual S3 dates and S4 start 22/12 (§11); risks that happened and new risks (§12); S3 results reference (§1.5) | Test Manager / PO (Mentor) |
+| 22/Dec/26 | 1.4.1 | Sprint 4 planning: M10 Returns P1 moves from candidate to S4 scope (D47), rules D48–D50 (§4.1, §4.2) | Test Manager / PO (Mentor) |
 | | | *Next: v1.5 at Sprint Review 4 (31/Dec/26)* | |
 
 ## Table of Contents
@@ -141,11 +142,12 @@ Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5
 | S2 | API for M1, M5, M6, M8 + RBAC/IDOR | API functional, security | EP/BVA on payloads, parameter tampering, RBAC and IDOR spot checks |
 | S2 | Data integrity after order / voucher use | Data & DB integrity | SQL reconciliation |
 | S3 | 5 critical E2E flows (one per fixed critical bug), done 21/12: 8 tests | Automated regression (Playwright) + CI (GitHub Actions) | Derived from the fixed bugs and their Run #6 cases |
+| S4 | **M10 Returns & refunds**, P1 only (D47); 7-day window, refund capped at the goods paid, shipping fee not refunded (D48–D50) | Functional, data integrity | Exploratory charter, State Transition, BVA, SQL reconciliation |
 | ~~S3~~ S4 | API suite (Newman) in CI, report-only (D45) | Automated API regression | Existing Postman collections |
 | ~~S3~~ S4 | Product list page | Performance + accessibility **smoke** (moved to S4, D29) | Lighthouse, k6 smoke with pre-set KPI |
 
 ## 4.2 Outline of Other Candidates for Potential Inclusion
-- **M10 Returns & refunds** and **M7 VNPay callbacks**: high risk; not reached in S1–S3; M10 exploratory session in S4 if time allows (order ORD-20261219-011 kept in "Yêu cầu đổi trả" for it).
+- **M7 VNPay callbacks**: high risk; not reached in S1–S3. **M10 Returns & refunds** is in the S4 scope since 22/12 (§4.1, D47).
 - **M11 Inventory / GRN** and **M12 Reports**: SQL reconciliation in S2 if time allows.
 - Cross-browser check (Firefox, Safari) on checkout.
 

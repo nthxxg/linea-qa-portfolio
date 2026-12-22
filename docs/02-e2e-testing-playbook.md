@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **21/12/2026**, sau Run #7 (M9 trạng thái đơn hàng).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **22/12/2026**, sau Sprint Review 3 (Playwright, CI, đóng Sprint 3).
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -17,7 +17,7 @@
   - [§2.4 Environment setup](#24-phase-4--environment-setup) · ⏱ 2 phút: dữ liệu test bị lệch, kết quả không lặp lại được
   - [§2.5 Test execution](#25-phase-5--test-execution) · ⏱ 2 phút: chấm Pass/Fail, đối chiếu DB bằng SQL, tái hiện và log bug
   - [§2.6 Test cycle closure](#26-phase-6--test-cycle-closure) · ⏱ 2 phút: khi nào xong một chu kỳ: regression, export, PR, report
-- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6, M8, API, sửa bug D26, Run #6, M9 kèm số liệu
+- [§3 Case study theo module](#3-case-study-theo-module-số-liệu-thật) · ⏱ 2 phút: ví dụ thật M1, M5, GUI, M6, M8, API, sửa bug D26, Run #6, M9, Playwright, CI, Sprint Review 3 kèm số liệu
 - [§4 Full-stack](#4-full-stack-các-tầng-test-theo-sách-full-stack-testing) · ⏱ 1 phút: tầng test nào đã làm, tầng nào sắp làm
 - [§5 Sổ tay sai lầm](#5-sổ-tay-sai-lầm-đã-gặp) · ⏱ 2 phút: lỗi đã mắc và cách tránh, đọc trước phỏng vấn
 - [§6 Nhật ký cập nhật](#6-nhật-ký-cập-nhật) · ⏱ 1 phút: tài liệu đã thêm gì sau mỗi module
@@ -35,7 +35,7 @@
 | Quy ước tên, severity, Definition of Done | [TESTING-COMPASS](TESTING-COMPASS.md) §5, §8 |
 | Điều kiện vào/ra một chu kỳ test | [Test Plan](01-test-plan.md) §6.2 |
 | Ai làm gì giữa AI và tester | [Roadmap](FULLSTACK-TESTER-ROADMAP.md) §0.2 |
-| Kế hoạch và quyết định của sprint | [S2-planning](reports/S2-planning.md), [S3-planning](reports/S3-planning.md) (mỗi sprint 1 file) |
+| Kế hoạch và quyết định của sprint | [S2-planning](reports/S2-planning.md), [S3-planning](reports/S3-planning.md), [S4-planning](reports/S4-planning.md) (mỗi sprint 1 file) |
 | Lý thuyết kỹ thuật thiết kế case | slide 04–08 (thư mục knowledge của project) + ISTQB CTFL v4.0.1 chương 4 |
 
 [↑ Về mục lục](#mục-lục)
@@ -194,7 +194,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 3. Export repository + run export từ Qase, che email, rồi đưa vào `test-cases/<module>_qase-export.csv` và `<module>_run<n>_qase-export.csv`.
 4. Thong tự chạy lệnh Git: branch `test/LQ-<n>-…` → commit một dòng `test(LQ-n): …` → PR (body `## What` + `## Jira`) → squash merge → Jira Done.
 5. Cuối module/sprint: chạy `python3 tools/build-traceability.py` để sinh **ma trận truy vết** (traceability matrix). Chiều xuôi AC → case → kết quả → bug (`test-cases/<module>_traceability.csv`) cho biết AC nào chưa có case. Chiều ngược bug → nguồn (`test-cases/defect_traceability.csv`) cho biết bug nào chưa có case hồi quy. Bảng nối case → bug nằm ở `test-cases/case-defect-links.csv`.
-6. **Go/No-Go cuối sprint:** còn bug critical thì No-Go và ghi quyết định cùng người quyết (Sprint 2: D26, có 5 critical → sprint sau dành khoảng 2 ngày vai Dev sửa, rồi Run xác nhận).
+6. **Go/No-Go cuối sprint:** còn bug critical thì No-Go và ghi quyết định cùng người quyết (Sprint 2: D26, có 5 critical → sprint sau dành khoảng 2 ngày vai Dev sửa, rồi Run xác nhận). Sprint 3: 0 critical mở → đủ để demo portfolio trên local, chưa phát hành thật vì còn 18 major ([S3-summary](reports/S3-summary.md)).
 7. Cuối sprint: export bug Jira (List → JQL `project = LQ AND type = Bug`, thêm **cột** Labels → CSV - visible fields), soát label module + `sev-*` từng bug trước khi đếm; Test Summary (`reports/S<n>-summary.md` + `S<n>_*.csv`), cập nhật Test Plan từng mục theo §13.4 + build `.docx`, gắn tag `v0.<n>.0`.
 
 **Lỗi hay gặp:** `#4` trên GitHub tự thành link tới PR #4 (viết "Run 4") · CSV dùng CRLF trong khi repo yêu cầu LF · email thật lọt vào comment của export (06/12) · sau squash merge, `git branch -d` báo "not fully merged" (kiểm bằng `git cherry main <nhánh>` rồi mới `-D`) · Sprint Review chỉ sửa ngày trong Test Plan.
@@ -221,6 +221,11 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **Sửa bug vai Dev (D26)** · 17–18/12 · LQ-67 | Sửa 5 bug critical trên nhánh `bugfix/LQ-n-…` của app, tối đa nửa ngày/bug, có unit test cho đồng bộ giỏ | Code review, unit test (Vitest), retest nhiều tầng | App PR #1 (LQ-61/55/56), #2 (LQ-35 + LQ-65 mới), #3 (LQ-30, migration `passwordChangedAt`) · bug mới LQ-66 (đa tab) | Retest chỉ nhìn UI sẽ bỏ sót *masked defect*; chức năng đồng bộ phải test lặp lại |
 | **Run #6 xác nhận + hồi quy** · 18–19/12 · LQ-68 | Phạm vi theo phân tích ảnh hưởng (D34), Newman làm smoke, kiểm khoá tài khoản theo luật PO (D35) | Confirmation, regression, impact analysis, control step | Newman: LQ-61/55/56 xanh, không hồi quy · Qase Run 6: 13 Passed / 3 Failed (bug chưa sửa LQ-47/51/52) / 2 Skipped · LQ-60 fixed as a side effect · bug mới LQ-72 (toast sau khi đặt hàng, regression), LQ-73 (tài khoản bị khoá vẫn dùng token cũ ≤ 15 phút) | Hồi quy thật nằm quanh code vừa sửa: 1 bản sửa đúng vẫn có thể đánh thức code cũ |
 | **M9 Trạng thái đơn hàng** · 19–21/12 · LQ-19 | Bảng rủi ro R1–R6 từ code, charter khám phá 5 nhánh (A–E) trên 6 đơn thật, 8 quyết định PO (D37–D44), story LQ-80 (7 AC) | State transition (0-switch + mũi tên cấm), decision table (vai trò), BVA (200/201), IDOR, race test bằng `curl &` | 17 case LINEA-215..231, data từng bước gán sẵn mã đơn · Run #7: 13 Passed / 4 Failed (sau retest 222) · AC 7/7 covered, 5 AC failed · bug LQ-74..79 (charter) + LQ-81 (khách vãng lai không nhận email "đã giao") | Expected phải đọc từ **đúng màn hình** (banner chỉ có ở admin) và đúng **giới hạn FE** (200, không phải 300 của BE); race "Passed" chỉ nói *chưa thấy lỗi*, không nói *an toàn* |
+| **Playwright E2E** · 21/12 · LQ-69 | 5 luồng, mỗi luồng canh giữ một nhóm bug critical đã sửa; test tự tạo và tắt voucher | Test tự động E2E, Page Object Model (gom locator và thao tác của một trang vào một file), API làm bước chuẩn bị và oracle | 8 test, 8/8 xanh, lặp ×3 19/19 xanh ([evidence/LQ-69](../evidence/LQ-69/README.md)) · PR #28 · tìm ra gốc của LQ-51 (API đơn hàng thiếu `subtotal`) | Hai lần chạy đầy đủ đầu tiên đều có 4 test đỏ (lần 1 do dữ liệu test, lần 2 do locator), không phải do app: đọc nguyên nhân trước khi log bug |
+| **CI GitHub Actions** · 21/12 · LQ-70 | Mỗi lần push/PR dựng máy sạch: Postgres 16 mới, migrate, seed, `ci/e2e-fixture.sql`, rồi chạy Playwright | Continuous testing, kiểm dữ liệu tự động trước khi test | Lần 1 đỏ ở bước cài frontend (`package-lock.json` lệch), lần 2 xanh 8/8 · PR #29 · Newman chưa vào CI (D45) | Xanh trên máy sạch chứng minh test không dựa vào dữ liệu riêng của máy tester |
+| **Sprint Review 3** · 21/12 · LQ-71 | Soát nhãn Jira rồi mới đếm bug, cập nhật Test Plan v1.4 từng mục, đóng sprint sớm 4 ngày (D46) | Test reporting, defect clustering | 20/20 điểm · PR #30, tag v0.3.0 · 0 critical mở, 35 bug mở ([S3-summary](reports/S3-summary.md)) | 7/11 bug mới nằm ở M9: lỗi dồn vào rìa của máy trạng thái (defect clustering) |
+
+**Sprint 3 tổng:** 19 case mới (LINEA-196, 197 và 215..231), Run #6 + Run #7 có 35 case, đã chạy 33 (94%), Passed 26 / Failed 7 / Skipped 2; 8 test Playwright xanh trong CI; 11 bug mới (3 major, 7 minor, 1 cosmetic), sửa 7 (5 critical, 1 major, 1 minor), còn 35 bug mở. Khuyến nghị: *đủ để demo portfolio trên local, chưa sẵn sàng phát hành* ([S3-summary](reports/S3-summary.md)).
 
 **Sprint 2 tổng:** 31 case mới (M6 11, M8 15, regression 5), đã chạy 26, Passed 19 / Failed 7; API 4 collection (53 assertion, 17 fail đều là bug đã biết); 17 bug mới (3 critical sai tiền, 10 major, 4 minor), tổng 31 bug mở. Khuyến nghị: *chưa sẵn sàng phát hành* ([S2-summary](reports/S2-summary.md)).
 
@@ -234,7 +239,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 
 | Tầng (FST) | Ở Linea | Trạng thái |
 |---|---|---|
-| Ch2 Manual exploratory | Charter M5, M6 | ✅ Đang dùng mỗi module |
+| Ch2 Manual exploratory | Charter M5, M6, M8, M9 | ✅ Đang dùng mỗi module |
 | Ch5 Data testing | SQL đối chiếu giao diện và DB | ✅ Đang dùng |
 | Ch6 Visual | GUI checklist (thủ công) | ✅ Sprint 1 |
 | Ch7 Security | Bug bảo mật LQ-27, LQ-30, LQ-35, LQ-61 (sửa phí ship qua API), LQ-73 (tài khoản bị khoá vẫn dùng token cũ, luật PO D35); RBAC (403) và IDOR (404) đã kiểm đạt; lộ stack trace (chưa log) | ✅ LQ-42 (16/12), Run #6 (19/12) |
@@ -242,6 +247,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
 | Ch3 Automated functional | Playwright TS trong `e2e/`: POM, fixture, phiên lưu sẵn (`storageState`), API làm setup/oracle, mock dịch vụ tỉnh thành bên ngoài; 5 luồng critical = 8 test, 8/8 xanh và lặp ×3 19/19 xanh local 21/12 (`evidence/LQ-69/`) | ✅ LQ-69 (21/12) |
 | Ch4 Continuous testing | GitHub Actions `.github/workflows/e2e.yml`: Postgres mới + app repo (token read-only) + `ci/e2e-fixture.sql` → Playwright mỗi push/PR (~2 phút). Newman chưa vào CI (D45, đỏ theo thiết kế vì bug còn mở) | ✅ LQ-70 (21/12) · Newman → S4 |
+| Performance (Lighthouse, k6) | Chưa chạy. Kế hoạch: smoke trên local, đặt KPI trước (Test Plan §5.2.5) | ⬜ Sprint 4 (D29) |
+| Accessibility (Lighthouse) | Chưa chạy. Làm cùng performance smoke | ⬜ Sprint 4 (D29) |
 
 [↑ Về mục lục](#mục-lục)
 
@@ -300,8 +307,8 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 19/12 | 6 | Bug đã sửa (LQ-55, LQ-56, LQ-60) vẫn **Open** ở trang Defects của Qase; vài defect đặt tên theo tiêu đề case và severity khác label Jira | Qase **không tự đóng** defect khi case Passed. Sau Run xác nhận: defect của bug đã sửa → *Resolve*; tên defect = link Jira; severity Qase = label `sev-*` trên Jira |
 | 19/12 | 4 | `git status` báo file env Postman đổi, tưởng lộ mật khẩu | Mở `git diff` xem **đổi gì**: lần này chỉ là biến đổi kiểu `secret` → thường (giá trị vẫn rỗng). Đưa về bằng `git restore`; file env **không bao giờ** nằm trong commit |
 | 20/12 | 3 | Test data trong case viết tắt ("SQL-PICK", "{order}") rồi dồn thành khối dài trong Preconditions: tester phải kéo lên đọc lại ở mỗi bước | **Data của từng bước nằm trong ô Data của bước đó**, giá trị thật (mã đơn gán sẵn từ DB, sản phẩm/size/SL, voucher, lý do, body API, SQL đầy đủ). Preconditions chỉ 1–3 dòng trạng thái ban đầu. **Bước 1 luôn là Data check** trên đúng các bản ghi đó; lệch → Blocked, báo mentor, không sửa data (CLAUDE.md rule 12) |
-| 21/12 | 4 | Bước 2 Failed (thiếu banner) nên dừng, bước 3 (kiểm kho/voucher) để Untested | Kết quả case = bước tệ nhất, nhưng **vẫn chạy tiếp** các bước không bị chặn để không bỏ sót bug nặng hơn; chỉ Blocked khi bước trước làm bước sau không chạy được |
-| 21/12 | 4 | Comment mọi bước "UI displays as expected", bước Data check không ghi S → không chứng minh được bước 5 của LINEA-231, phải dựng lại bằng SQL lịch sử | Bước Passed để trống; bước Data check **ghi số thật** (ví dụ `S = 21`, `usedCount 1 → 0`) |
+| 21/12 | 5 | Bước 2 Failed (thiếu banner) nên dừng, bước 3 (kiểm kho/voucher) để Untested | Kết quả case = bước tệ nhất, nhưng **vẫn chạy tiếp** các bước không bị chặn để không bỏ sót bug nặng hơn; chỉ Blocked khi bước trước làm bước sau không chạy được |
+| 21/12 | 5 | Comment mọi bước "UI displays as expected", bước Data check không ghi S → không chứng minh được bước 5 của LINEA-231, phải dựng lại bằng SQL lịch sử | Bước Passed để trống; bước Data check **ghi số thật** (ví dụ `S = 21`, `usedCount 1 → 0`) |
 | 20/12 | 3 | Mentor viết Expected "banner đỏ" cho trang khách (chỉ có ở admin) và giới hạn 300 (FE cắt ở 200) | Expected lấy từ **màn hình đang test**, đọc cả FE lẫn BE; lệch FE/BE nhỏ hơn giới hạn thì hỏi PO (D44), không phải bug |
 | 21/12 | 4 | Voucher test `QA_*` tạo ngày 18/12 hết hạn 00:00 21/12, đúng ngày cần dùng lại cho Playwright | Dữ liệu có **hạn dùng** (voucher, token, link reset) là dữ liệu theo thời gian: khi tạo, đặt hạn qua hết sprint; tốt hơn nữa là test tự tạo dữ liệu ở bước setup và tắt ở teardown. Bảng readiness có cột "hết hạn khi nào" |
 | 21/12 | 6 | Qase tự xoá run sau ~30 ngày (Run #1 còn 14 ngày) | Export run **ngay khi đóng run** vào `qase-export/` rồi bản đã che vào `test-cases/`; export là bằng chứng lâu dài, Qase chỉ là nơi làm việc |
@@ -348,5 +355,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12/2026 | §4: Playwright ✅ (LQ-69), CI tách dòng riêng; §5: 6 bài học Playwright (đọc error-context, strict mode, thứ tự chạy, NaN dẫn tới gốc LQ-51, repeat-each không lặp dependency, report HTML lộ giá trị nhập) | LQ-69 |
 | 21/12/2026 | §4: CI ✅ (LQ-70, Playwright only, D45); §5: 2 bài học CI (máy sạch cần fixture + kiểm dữ liệu, lock file lệch) | LQ-70 |
 | 21/12/2026 | Sprint Review 3: sprint đóng sớm (D46), số liệu S3 ở `docs/reports/S3-summary.md` | LQ-71 |
+| 22/12/2026 | Rà toàn bộ playbook từ 13/12: §3 thêm case study Playwright, CI, Sprint Review 3 và tổng Sprint 3; §4 thêm charter M8/M9, dòng Performance + Accessibility (chưa làm); §2.6 kết quả Go/No-Go Sprint 3; §5 sửa phase của 2 bài học Run #7 (4 → 5) | S4 planning |
 
 [↑ Về mục lục](#mục-lục)
