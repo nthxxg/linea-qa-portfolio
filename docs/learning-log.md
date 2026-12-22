@@ -148,3 +148,7 @@
 - Evening (LQ-71, Sprint Review 3): sprint closed 4 days early (D46), 20/20 points. `docs/reports/S3-summary.md` + `S3_test-summary.csv` + `S3_defect-severity.csv`, Sprint Review in `S3-planning.md` §8, Test Plan v1.4 (+ .docx), Jira export `bug-reports/jira-export_S3.csv` (42 bugs, 35 open, 0 critical). Tag `v0.3.0`.
 - Learned: a sprint can close early when the goal is met; the review still checks the plan section by section (Test Plan §13.4) and the Jira labels before the export.
 - Tomorrow: Sprint 4 planning (22–31/12): portfolio + public repo, Newman in CI, performance smoke, M10 exploratory; refill VTB-001-36-SILV local stock (9) via admin Kho hàng.
+
+## D21 · 22/12/2026
+- Done: Sprint 4 planning (`docs/reports/S4-planning.md`): full M10 + portfolio (D47), M10 rules D48–D50 (return within 7 days, refund never above what was paid, shipping fee not refunded), 23 points; Test Plan v1.4.1; playbook checked from 13/12 to today, missing S3 case studies added (LQ-69, LQ-70, LQ-71)
+- Learned: a planning needs a cut order and a checkpoint, not only a task list; two pages of the same site can promise different things (7 vs 30 days for returns), so the PO decides first, then the wrong page becomes the bug
