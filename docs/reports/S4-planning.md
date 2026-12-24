@@ -31,6 +31,16 @@
 | D48 | 22/12 | M10: return window | (A) 30 days · (B) 7 days | **(B) 7 days** after delivery. The code already uses 7; the pages that say 30 days are wrong | Thong (PO) |
 | D49 | 22/12 | M10: highest refund the admin may enter | (A) never more than the customer paid · (B) no limit | **(A)** | Thong (PO) |
 | D50 | 22/12 | M10: shipping fee in a refund | (A) refund goods only · (B) refund shipping too | **(A)**: the shipping fee is not refunded. Mentor's reading of D49 + D50 together: highest refund = order total − shipping fee (voucher discount already taken off) | Thong (PO) |
+| D51 | 22/12 | How the repo is presented and released | (A) README + GitHub Release + one landing page on GitHub Pages · (B) README + Release only · a docs site (Docusaurus) was studied and not chosen | **(A)**, see §4b. Newman in CI is cut first if time runs short | Thong |
+| D52 | 22/12 | M10: who pays to send the goods back | (A) the customer · (B) the shop | **(B) the shop**. The Terms page, which says the customer pays, is wrong | Thong (PO) |
+| D53 | 22/12 | M10: voucher covered all the goods, so the customer paid 0 for them | (A) approve with a 0 refund · (B) no return request allowed | **(B)**: the request is not allowed, there is nothing to refund | Thong (PO) |
+| D54 | 22/12 | M10: new request after a rejection | (A) allowed inside the 7 days · (B) one request only | **(B)**: one request per order | Thong (PO) |
+| D55 | 22/12 | M10: damaged goods after the refund | (A) not put back in stock automatically, the admin chooses · (B) always put back | **(A)** | Thong (PO) |
+| D56 | 22/12 | M10: voucher use after a refund | (A) not given back · (B) given back | **(A)**: the order was completed | Thong (PO) |
+| D57 | 22/12 | M10: new request after the admin cancels an approved return | (A) not allowed, it counts as the one request · (B) allowed inside the 7 days | **(A)**, same as D54 | Thong (PO) |
+| D58 | 22/12 | M10: may a STAFF user refund money | (A) no: STAFF approves or rejects, only an ADMIN refunds · (B) yes, same as ADMIN | **(A)**, in line with M9 (STAFF cannot cancel orders) | Thong (PO) |
+| D59 | 22/12 | How to test the 7-day return limit before 27/12 | (A) change `deliveredAt` of 2 delivered test orders by SQL, only in `linea_test`, logged · (B) wait until 27/12 | **(A)**: tests both sides of the limit (M10-13) | Thong |
+| D60 | 22/12 | Fix LQ-90 (critical) and LQ-91 in this sprint | (A) yes, after Run #8, max half a day on 25/12, Dev role with Claude Code, retest in Run #9 · (B) no fix, Go/No-Go = No-Go | **(A)**; if late, LQ-86 is cut first | Thong |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 
@@ -39,10 +49,38 @@
 | R1 | The site contradicts itself: 7 days in the code, the announcement bar and the home page, 30 days on four pages (wrong after D48) | `env.ts` `RETURN_WINDOW_DAYS`, `AnnouncementBar.tsx`, `TrustSignals.tsx`; `TermsOfService.tsx`, `ShoppingGuide.tsx`, `CustomerCare.tsx`, `FAQ.tsx` |
 | R2 | (D49, D50) The refund form proposes the full order total, shipping included. Refund amount has no upper limit in the admin form or the API; the API does not validate it at all | `ReturnActionDialogs.tsx`, `returnController.ts`, `returnService.ts` |
 | R3 | The refund puts every item of the order back in stock, also for a partial refund or damaged goods | `returnService.ts` `processRefund` |
-| R4 | After a rejection the order goes back to DELIVERED and the customer can send a new request, with no limit | `returnService.ts` |
-| R5 | Who pays to send the goods back: Terms say the customer; the announcement bar, Shopping guide and Customer care say free. PO question for the story | `TermsOfService.tsx`, `AnnouncementBar.tsx`, `ShoppingGuide.tsx`, `CustomerCare.tsx` |
+| R4 | After a rejection the order goes back to DELIVERED and the customer can send a new request, with no limit (against D54) | `returnService.ts` |
+| R5 | Who pays to send the goods back: Terms say the customer; the announcement bar, Shopping guide and Customer care say free. D52: the shop pays, so the Terms page is wrong | `TermsOfService.tsx`, `AnnouncementBar.tsx`, `ShoppingGuide.tsx`, `CustomerCare.tsx` |
 
 Test data: order ORD-20261219-011 (status "Yêu cầu đổi trả", pending request) was kept for this session. More delivered orders are needed; the readiness check (rule 12) comes before the session.
+
+**Result (24/12):** story LQ-99, 16 P1 cases (LINEA-232..247), AC coverage 8/8. Run #8: 5 Passed / 11 Failed after the retest of 24/12. 10 bugs: LQ-90 (critical), LQ-91, LQ-92, LQ-100 (major), LQ-93..98 (minor).
+
+**Not covered yet (known gaps, P2):**
+
+- API called without the form: empty reason, refund amount 0, negative or text (check the amounts in the LQ-90 retest)
+- Two return requests for one order sent at the same time
+- Photo or video as evidence: type, size, number of files
+- Approve or reject from an old page (only the refund was tried from an old page)
+- Refund methods "Hoàn về phương thức thanh toán gốc" and "Tín dụng cửa hàng"; orders with several products
+
+## 4b. Portfolio presentation and release (D51, LQ-83 + LQ-84)
+
+Markdown and CSV stay the source files: GitHub shows them as pages and tables. What is missing is the front door.
+
+| Layer | Content | Jira | When |
+|---|---|---|---|
+| 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 25–27/12 |
+| 2. GitHub Release `v1.0.0` | Test Plan and Test Summary as PDF, sanitized test reports as a zip; notes say it is the QA deliverables at that date, not a release of the app | LQ-89 | 31/12 |
+| 3. Landing page on GitHub Pages | One page with its own link for the CV; opens the sanitized HTML reports | LQ-84 | built 29/12, online after the repo is public (30/12) |
+
+Checks before going public (LQ-84):
+- Internal notes (mentor handoff, learning notes) decided one by one: keep, tidy or move out. Deleting a file does not remove it from old commits.
+- Git history scanned for secrets with a dedicated tool; old Actions runs and logs reviewed; `evidence/d0` screenshots looked at by eye.
+- Reports to publish are opened and read first: Playwright reports can show typed passwords.
+- `APP_REPO_TOKEN` renewed (expires 20/01/2027), read-only, one repo.
+- GitHub Pages needs a public repo on the Free plan, so the page is previewed locally first.
+- After the switch: every README link tested in a private browser window; description, topics, social preview image, repo pinned on the profile.
 
 ## 5. Sprint goal
 
@@ -50,18 +88,19 @@ A recruiter can open the public repo, understand the project in 30 seconds, and 
 
 ## 6. Sprint backlog
 
-| Item | Points | Priority |
-|---|---|---|
-| Sprint 4 planning + playbook audit | 1 | Must |
-| README, 3 bug stories (STAR), clean stale docs | 3 | Must |
-| Go public: scan, screenshots, CI token, app link | 2 | Must |
-| Performance + accessibility smoke (Lighthouse, k6), KPI first | 2 | Should |
-| M10 Returns: charter, story, P1 cases, Run #8, bugs | 5 | Should |
-| Newman in CI, report-only (D45) | 3 | Could |
-| Final regression Run #9 (+ 2 cases for LQ-58, LQ-59) + Test Summary + Go/No-Go | 3 | Must |
-| CV + 2 mock interviews | 3 | Must |
-| Retrospective + tag `v1.0.0` | 1 | Must |
-| **Total** | **23** | |
+Epic: LQ-12.
+
+| Jira | Item | Points | Priority |
+|---|---|---|---|
+| LQ-82 | M10 Returns: charter, story, P1 cases, Run #8, bugs | 5 | Should |
+| LQ-83 | README, 3 bug stories (STAR), clean stale docs | 3 | Must |
+| LQ-84 | Go public: scan, screenshots, CI token, app link, landing page (D51) | 2 | Must |
+| LQ-85 | Performance + accessibility smoke (Lighthouse, k6), KPI first | 2 | Should |
+| LQ-86 | Newman in CI, report-only (D45) | 3 | Could |
+| LQ-87 | Final regression Run #9 (+ 2 cases for LQ-58, LQ-59) + Test Summary + Go/No-Go | 3 | Must |
+| LQ-88 | CV + 2 mock interviews | 3 | Must |
+| LQ-89 | Sprint 4 planning, playbook audit, retrospective + tag `v1.0.0` | 2 | Must |
+| | **Total** | **23** | |
 
 ## 7. Day plan
 
@@ -74,9 +113,9 @@ A recruiter can open the public repo, understand the project in 30 seconds, and 
 | Sat 26/12 | 3 bug stories; performance + accessibility smoke |
 | Sun 27/12 | Newman in CI |
 | Mon 28/12 | Final regression Run #9 + Test Summary + Go/No-Go |
-| Tue 29/12 | CV + mock interview 1; go-public checks |
-| Wed 30/12 | Mock interview 2; repo public |
-| Thu 31/12 | Retrospective, `v1.0.0` (buffer day) |
+| Tue 29/12 | CV + mock interview 1; go-public checks; landing page built and previewed locally |
+| Wed 30/12 | Mock interview 2; repo public; landing page online |
+| Thu 31/12 | Retrospective, GitHub Release `v1.0.0` (buffer day) |
 
 Cut order if late: Newman in CI → performance smoke → M10 cases (keep the charter). Checkpoint on the evening of 24/12: M10 stops there, finished or not, so the portfolio keeps its days. The "Must" items are always kept.
 

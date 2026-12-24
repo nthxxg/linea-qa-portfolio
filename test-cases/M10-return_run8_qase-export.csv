@@ -1,0 +1,923 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+232,Verify a return request without a real reason is refused,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,384268,Passed,2026-12-22 12:18:42,"1. Data check: run the SQL in DBeaver
+2. Send the request with an empty reason
+3. Send the request with only spaces
+4. Check the order in DBeaver again
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Order: ORD-20261212-002 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: leave empty → send
+3. Reason: press Space 3 times → send, then close the dialog
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Message ""Vui lòng nhập lý do đổi trả.""; the dialog stays open
+3. Same message; no request is sent
+4. requests still empty, status DELIVERED
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Stock = 0
+2. 
+3. 
+4. ",,,High,Normal,Manual,Functional,"LQ-99-AC2,tech-ep,negative",false,
+233,Verify the order page updates at once after a return request is sent,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,3801000,Failed,2026-12-22 13:32:05,"1. Data check: run the SQL in DBeaver
+2. Send the request. Do not press F5
+3. Look at the same page, still no F5
+4. Admin opens the return list
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Order: ORD-20261212-002 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Order: ORD-20261212-002 (qa_a → ""Đơn hàng của tôi"" → click the code)
+4. Admin → ""Yêu cầu đổi trả"" → tab ""Chờ duyệt"" → search ORD-20261212-002
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Badge ""Yêu cầu trả hàng""; the button ""Yêu cầu đổi trả"" is gone
+4. The order is listed with status ""Chờ duyệt"" and reason ""Không vừa cỡ""
+","1. Passed
+2. Passed
+3. Failed
+4. Passed
+","1. stock = 0
+2. 
+3. The button ""Yêu cầu đổi trả"" is still on the UI
+4. ","The UI still displays ""Yêu cầu đổi trả"" button even after the user completes the ""Yêu cầu đổi trả"" action.",,High,Normal,Manual,Functional,"LQ-99-AC2,tech-st,positive",false,
+234,Verify the approve form proposes the order total without the shipping fee,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,196000,Failed,2026-12-22 13:39:23,"1. Data check: run the SQL in DBeaver
+2. Admin opens ""Duyệt yêu cầu"" and reads the amount
+3. Close the form without approving
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Request of order ORD-20261212-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu""
+3. Button ""Hủy bỏ""
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. The field shows 1600000 (1630000 - 30000)
+3. Status is still ""Chờ duyệt""
+","1. Passed
+2. Failed
+3. Passed
+","1. 
+2. The ""Tổng đơn"" field shows 1630000
+3. ","The **""Tổng đơn""** field displays **1,630,000** instead of **1,600,000** (shipping fee is not included with item price).",,High,Major,Manual,Functional,"LQ-99-AC3,tech-dt,positive",false,
+235,Verify an amount 1đ above the maximum refund is refused,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,381000,Failed,2026-12-22 13:46:51,"1. Data check: run the SQL in DBeaver
+2. Admin approves with max + 1. Read the number in the field before you click
+3. Only if step 2 was refused: approve with the maximum. If step 2 was accepted: mark step 2 Failed and skip this step
+4. Admin refunds max + 1. Read the number in the field before you click
+5. Check the saved amount in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Request of order ORD-20261212-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600001 → ""Duyệt yêu cầu""
+3. Amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 1600001 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. SELECT r.status, r.""refundAmount"" FROM return_requests r JOIN orders o ON o.id = r.""orderId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused with a message about the maximum; status stays ""Chờ duyệt""
+3. Status ""Đã duyệt""
+4. Refused with a message about the maximum; status stays ""Đã duyệt""
+5. refundAmount is never above 1600000
+","1. Passed
+2. Failed
+3. Blocked
+4. Blocked
+5. Blocked
+","1. 
+2. Web app not refuse the maximum value with a expected message
+3. 
+4. 
+5. ","""The web app **fails to validate** the maximum value and **does not display** the expected error message.""",,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-bva,negative",false,
+235,Verify an amount 1đ above the maximum refund is refused,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:48:32,"1. Data check: run the SQL in DBeaver
+2. Admin approves with max + 1. Read the number in the field before you click
+3. Only if step 2 was refused: approve with the maximum. If step 2 was accepted: mark step 2 Failed and skip this step
+4. Admin refunds max + 1. Read the number in the field before you click
+5. Check the saved amount in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Request of order ORD-20261212-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600001 → ""Duyệt yêu cầu""
+3. Amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 1600001 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. SELECT r.status, r.""refundAmount"" FROM return_requests r JOIN orders o ON o.id = r.""orderId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused with a message about the maximum; status stays ""Chờ duyệt""
+3. Status ""Đã duyệt""
+4. Refused with a message about the maximum; status stays ""Đã duyệt""
+5. refundAmount is never above 1600000
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-bva,negative",false,
+235,Verify an amount 1đ above the maximum refund is refused,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,479000,Failed,2026-12-24 08:40:08,"1. Data check: run the SQL in DBeaver
+2. Admin approves with max + 1. Read the number in the field before you click
+3. Only if step 2 was refused: approve with the maximum. If step 2 was accepted: mark step 2 Failed and skip this step
+4. Admin refunds max + 1. Read the number in the field before you click
+5. Check the saved amount in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+2. Request of order ORD-20261212-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600001 → ""Duyệt yêu cầu""
+3. Amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 1600001 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. SELECT r.status, r.""refundAmount"" FROM return_requests r JOIN orders o ON o.id = r.""orderId"" WHERE o.""orderCode"" = 'ORD-20261212-002';
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused with a message about the maximum; status stays ""Chờ duyệt""
+3. Status ""Đã duyệt""
+4. Refused with a message about the maximum; status stays ""Đã duyệt""
+5. refundAmount is never above 1600000
+","1. Passed
+2. Failed
+3. Skipped
+4. Failed
+5. Failed
+","1. stock = 31
+2. The approve form accepted 750001. The maximum is 750000 and no message was shown.
+3. 
+4. The refund form accepted 750001. The maximum is 750000 and no message was shown.
+5. The field refundAmount = 750001 is saved in the database.","See Actual result in step 2,4 and 5",,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-bva,negative",false,
+236,Verify a full refund at the maximum amount for an order with a voucher,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,348452,Passed,2026-12-22 13:52:50,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin refunds the maximum by bank transfer
+5. Customer presses F5 on the order page
+6. Open the qa_a mailbox
+7. Check order, payment and voucher in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261219-005';
+2. Order: ORD-20261219-005 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không đúng màu mong muốn"" · no photo → send
+3. Request of order ORD-20261219-005 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 750000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 750000 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. Order: ORD-20261219-005 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+6. Gmail of qa_a · search ORD-20261219-005
+7. SELECT o.status, p.status AS pay_status, v.code, (SELECT COUNT(*) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261219-005';
+","1. 1 row: status DELIVERED, total 780000, ship 30000, max_refund 750000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Toast ""Đã duyệt yêu cầu đổi trả""; status ""Đã duyệt""; amount 750,000
+4. Toast ""Đã hoàn tiền thành công""; status ""Hoàn tất""; method ""Chuyển khoản ngân hàng""
+5. Badge ""Đã trả hàng""; no ""Yêu cầu đổi trả"" button (grey timeline = LQ-75, do not log again)
+6. 2 emails for this order: approved, then refund completed; both say 750.000đ; the second one says bank transfer
+7. RETURNED, REFUNDED, QA_PCT50, voucher_uses = 1 (not given back, D56)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+7. Passed
+","1. Stock = 29
+2. 
+3. 
+4. 
+5. 
+6. 
+7. ",,,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-st,positive",false,
+237,Verify damaged goods are not put back in stock by a refund,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,451467,Passed,2026-12-22 14:00:23,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request for a damaged item
+3. Admin approves with the maximum
+4. Prepare M10-07: open the same request in a second tab and open the refund form there. Leave it open
+5. In tab 1, admin refunds
+6. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Order: ORD-20261212-016 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Sản phẩm bị hư, gãy khoá"" · no photo → send
+3. Request of order ORD-20261212-016 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Safari Private, tab 2: same address as tab 1 → ""Hoàn tiền"" → amount: 1600000 · do NOT confirm
+5. Tab 1: ""Hoàn tiền"" → amount: 1600000 · method ""Chuyển khoản ngân hàng"" → choose no restock if there is such a choice → ""Hoàn tiền""
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Tab 2 shows the form ""Xử lý hoàn tiền""
+5. The admin can choose not to put the item back in stock; status ""Hoàn tất""
+6. stock = S (not S + 1). Write the real number in the comment as S2
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. Stock = 0
+2. 
+3. 
+4. 
+5. 
+6. stock = 1",,,High,Major,Manual,Functional,"LQ-99-AC6,tech-dt,negative",false,
+237,Verify damaged goods are not put back in stock by a refund,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:15:06,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request for a damaged item
+3. Admin approves with the maximum
+4. Prepare M10-07: open the same request in a second tab and open the refund form there. Leave it open
+5. In tab 1, admin refunds
+6. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Order: ORD-20261212-016 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Sản phẩm bị hư, gãy khoá"" · no photo → send
+3. Request of order ORD-20261212-016 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Safari Private, tab 2: same address as tab 1 → ""Hoàn tiền"" → amount: 1600000 · do NOT confirm
+5. Tab 1: ""Hoàn tiền"" → amount: 1600000 · method ""Chuyển khoản ngân hàng"" → choose no restock if there is such a choice → ""Hoàn tiền""
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Tab 2 shows the form ""Xử lý hoàn tiền""
+5. The admin can choose not to put the item back in stock; status ""Hoàn tất""
+6. stock = S (not S + 1). Write the real number in the comment as S2
+",,,,,High,Major,Manual,Functional,"LQ-99-AC6,tech-dt,negative",false,
+237,Verify damaged goods are not put back in stock by a refund,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,237000,Failed,2026-12-24 07:19:41,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request for a damaged item
+3. Admin approves with the maximum
+4. Prepare M10-07: open the same request in a second tab and open the refund form there. Leave it open
+5. In tab 1, admin refunds
+6. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Order: ORD-20261212-016 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Sản phẩm bị hư, gãy khoá"" · no photo → send
+3. Request of order ORD-20261212-016 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Safari Private, tab 2: same address as tab 1 → ""Hoàn tiền"" → amount: 1600000 · do NOT confirm
+5. Tab 1: ""Hoàn tiền"" → amount: 1600000 · method ""Chuyển khoản ngân hàng"" → choose no restock if there is such a choice → ""Hoàn tiền""
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Tab 2 shows the form ""Xử lý hoàn tiền""
+5. The admin can choose not to put the item back in stock; status ""Hoàn tất""
+6. stock = S (not S + 1). Write the real number in the comment as S2
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+6. Untested
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. ",Stock went from 0 to 1 after the refund. The damaged item was put back in stock.,,High,Major,Manual,Functional,"LQ-99-AC6,tech-dt,negative",false,
+237,Verify damaged goods are not put back in stock by a refund,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:48:32,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request for a damaged item
+3. Admin approves with the maximum
+4. Prepare M10-07: open the same request in a second tab and open the refund form there. Leave it open
+5. In tab 1, admin refunds
+6. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Order: ORD-20261212-016 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Sản phẩm bị hư, gãy khoá"" · no photo → send
+3. Request of order ORD-20261212-016 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Safari Private, tab 2: same address as tab 1 → ""Hoàn tiền"" → amount: 1600000 · do NOT confirm
+5. Tab 1: ""Hoàn tiền"" → amount: 1600000 · method ""Chuyển khoản ngân hàng"" → choose no restock if there is such a choice → ""Hoàn tiền""
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Tab 2 shows the form ""Xử lý hoàn tiền""
+5. The admin can choose not to put the item back in stock; status ""Hoàn tất""
+6. stock = S (not S + 1). Write the real number in the comment as S2
+",,,,,High,Major,Manual,Functional,"LQ-99-AC6,tech-dt,negative",false,
+237,Verify damaged goods are not put back in stock by a refund,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,876000,Failed,2026-12-24 08:05:19,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request for a damaged item
+3. Admin approves with the maximum
+4. Prepare M10-07: open the same request in a second tab and open the refund form there. Leave it open
+5. In tab 1, admin refunds
+6. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Order: ORD-20261212-016 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Sản phẩm bị hư, gãy khoá"" · no photo → send
+3. Request of order ORD-20261212-016 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Safari Private, tab 2: same address as tab 1 → ""Hoàn tiền"" → amount: 1600000 · do NOT confirm
+5. Tab 1: ""Hoàn tiền"" → amount: 1600000 · method ""Chuyển khoản ngân hàng"" → choose no restock if there is such a choice → ""Hoàn tiền""
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Tab 2 shows the form ""Xử lý hoàn tiền""
+5. The admin can choose not to put the item back in stock; status ""Hoàn tất""
+6. stock = S (not S + 1). Write the real number in the comment as S2
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Failed
+6. Failed
+","1. stock = 30
+2. 
+3. 
+4. 
+5. With the current interface on the “Return and Exchange Requests” management dashboard for admin/staff users, when completing the refund process for a defective order, there is currently no feature to prevent the defective product from being added back to inventory.
+6. S + 1 --> stock = 31","See in Actual result in step 5, 6.<br/>Stock went from 30 to 31 after the refund. The damaged item was put back in stock and the form has no choice to prevent it.",,High,Major,Manual,Functional,"LQ-99-AC6,tech-dt,negative",false,
+238,Verify a second refund from an old page is refused and stock does not move again,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,502855,Passed,2026-12-22 14:09:01,"1. Data check: run the SQL in DBeaver
+2. In tab 2, confirm the refund. Do not press F5 before
+3. Check refund steps and stock in DBeaver
+4. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Tab 2 from M10-06: amount 1600000 → ""Hoàn tiền""
+3. SELECT (SELECT COUNT(*) FROM return_status_history h JOIN return_requests r ON r.id = h.""returnRequestId"" WHERE r.""orderId"" = o.id AND h.""toStatus""::text = 'COMPLETED') AS completed_steps, (SELECT COUNT(*) FROM inventory_transactions t WHERE t.""orderId"" = o.id AND t.type::text = 'RETURN_ADD') AS stock_in FROM orders o WHERE o.""orderCode"" = 'ORD-20261212-016';
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status RETURNED, pay_status REFUNDED, requests = COMPLETED, stock = S2 from M10-06. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused; the message says the request was already handled and to reload. If it is refused with only ""Có lỗi xảy ra, vui lòng thử lại"": Failed, link LQ-98
+3. completed_steps = 1, stock_in = 1 or 0 (never 2)
+4. stock = S2
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Critical,Manual,Functional,"LQ-99-AC7,edge-concurrency,negative",false,
+238,Verify a second refund from an old page is refused and stock does not move again,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:22:42,"1. Data check: run the SQL in DBeaver
+2. In tab 2, confirm the refund. Do not press F5 before
+3. Check refund steps and stock in DBeaver
+4. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Tab 2 from M10-06: amount 1600000 → ""Hoàn tiền""
+3. SELECT (SELECT COUNT(1) FROM return\_status\_history h
+
+        JOIN return\_requests r ON r.id = h.""returnRequestId""
+
+        WHERE r.""orderId"" = o.id AND h.""toStatus""::text = 'COMPLETED') AS completed\_steps,
+
+       (SELECT COUNT(1) FROM inventory\_transactions t
+
+        WHERE t.""orderId"" = o.id AND t.type::text = 'RETURN\_ADD') AS stock\_in
+
+FROM orders o WHERE o.""orderCode"" = 'ORD-20261212-016';
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status RETURNED, pay_status REFUNDED, requests = COMPLETED, stock = S2 from M10-06. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused; the message says the request was already handled and to reload. If it is refused with only ""Có lỗi xảy ra, vui lòng thử lại"": Failed, link LQ-98
+3. completed_steps = 1, stock_in = 1 or 0 (never 2)
+4. stock = S2
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC7,edge-concurrency,negative",false,
+238,Verify a second refund from an old page is refused and stock does not move again,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,89000,Failed,2026-12-24 07:24:59,"1. Data check: run the SQL in DBeaver
+2. In tab 2, confirm the refund. Do not press F5 before
+3. Check refund steps and stock in DBeaver
+4. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Tab 2 from M10-06: amount 1600000 → ""Hoàn tiền""
+3. SELECT (SELECT COUNT(1) FROM return\_status\_history h
+
+        JOIN return\_requests r ON r.id = h.""returnRequestId""
+
+        WHERE r.""orderId"" = o.id AND h.""toStatus""::text = 'COMPLETED') AS completed\_steps,
+
+       (SELECT COUNT(1) FROM inventory\_transactions t
+
+        WHERE t.""orderId"" = o.id AND t.type::text = 'RETURN\_ADD') AS stock\_in
+
+FROM orders o WHERE o.""orderCode"" = 'ORD-20261212-016';
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status RETURNED, pay_status REFUNDED, requests = COMPLETED, stock = S2 from M10-06. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused; the message says the request was already handled and to reload. If it is refused with only ""Có lỗi xảy ra, vui lòng thử lại"": Failed, link LQ-98
+3. completed_steps = 1, stock_in = 1 or 0 (never 2)
+4. stock = S2
+","1. Passed
+2. Failed
+3. Blocked
+4. Blocked
+","1. 
+2. Like expected result
+3. 
+4. ",See in expected result in step 2,,High,Critical,Manual,Functional,"LQ-99-AC7,edge-concurrency,negative",false,
+238,Verify a second refund from an old page is refused and stock does not move again,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:48:33,"1. Data check: run the SQL in DBeaver
+2. In tab 2, confirm the refund. Do not press F5 before
+3. Check refund steps and stock in DBeaver
+4. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Tab 2 from M10-06: amount 1600000 → ""Hoàn tiền""
+3. SELECT (SELECT COUNT(1) FROM return\_status\_history h
+
+        JOIN return\_requests r ON r.id = h.""returnRequestId""
+
+        WHERE r.""orderId"" = o.id AND h.""toStatus""::text = 'COMPLETED') AS completed\_steps,
+
+       (SELECT COUNT(1) FROM inventory\_transactions t
+
+        WHERE t.""orderId"" = o.id AND t.type::text = 'RETURN\_ADD') AS stock\_in
+
+FROM orders o WHERE o.""orderCode"" = 'ORD-20261212-016';
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status RETURNED, pay_status REFUNDED, requests = COMPLETED, stock = S2 from M10-06. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused; the message says the request was already handled and to reload. If it is refused with only ""Có lỗi xảy ra, vui lòng thử lại"": Failed, link LQ-98
+3. completed_steps = 1, stock_in = 1 or 0 (never 2)
+4. stock = S2
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC7,edge-concurrency,negative",false,
+238,Verify a second refund from an old page is refused and stock does not move again,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,145000,Failed,2026-12-24 08:08:54,"1. Data check: run the SQL in DBeaver
+2. In tab 2, confirm the refund. Do not press F5 before
+3. Check refund steps and stock in DBeaver
+4. Check the stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+2. Tab 2 from M10-06: amount 1600000 → ""Hoàn tiền""
+3. SELECT (SELECT COUNT(1) FROM return\_status\_history h
+
+        JOIN return\_requests r ON r.id = h.""returnRequestId""
+
+        WHERE r.""orderId"" = o.id AND h.""toStatus""::text = 'COMPLETED') AS completed\_steps,
+
+       (SELECT COUNT(1) FROM inventory\_transactions t
+
+        WHERE t.""orderId"" = o.id AND t.type::text = 'RETURN\_ADD') AS stock\_in
+
+FROM orders o WHERE o.""orderCode"" = 'ORD-20261212-016';
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-016';
+","1. 1 row: status RETURNED, pay_status REFUNDED, requests = COMPLETED, stock = S2 from M10-06. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused; the message says the request was already handled and to reload. If it is refused with only ""Có lỗi xảy ra, vui lòng thử lại"": Failed, link LQ-98
+3. completed_steps = 1, stock_in = 1 or 0 (never 2)
+4. stock = S2
+","1. Passed
+2. Failed
+3. Passed
+4. Passed
+","1. stock = 31
+2. The second refund was refused, but the message is only ""Có lỗi xảy ra, vui lòng thử lại"". It does not say the request was already handled.
+3. 
+4. ",See Actual result in step 2,,High,Critical,Manual,Functional,"LQ-99-AC7,edge-concurrency,negative",false,
+239,Verify a request can be rejected only with a reason of at least 5 characters,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,69041,Skipped,2026-12-22 14:10:11,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin enters a 4-character reason
+4. Admin enters a 5-character reason and confirms
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+2. Order: ORD-20261212-018 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Đổi ý không mua nữa"" · no photo → send
+3. Request of order ORD-20261212-018 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Từ chối"" → reason: abcd
+4. Reason: abcde → ""Xác nhận từ chối""
+5. Gmail of qa_a · search ORD-20261212-018
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. ""Xác nhận từ chối"" cannot be clicked
+4. Toast ""Đã từ chối yêu cầu đổi trả""; status ""Đã từ chối""
+5. 1 email says the request was not accepted, reason ""abcde""
+6. status DELIVERED, pay_status PAID, requests = REJECTED, stock = S
+","1. Passed
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+6. Untested
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Major,Manual,Functional,"LQ-99-AC4,tech-bva,positive",false,
+239,Verify a request can be rejected only with a reason of at least 5 characters,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-22 14:10:25,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin enters a 4-character reason
+4. Admin enters a 5-character reason and confirms
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+2. Order: ORD-20261212-018 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Đổi ý không mua nữa"" · no photo → send
+3. Request of order ORD-20261212-018 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Từ chối"" → reason: abcd
+4. Reason: abcde → ""Xác nhận từ chối""
+5. Gmail of qa_a · search ORD-20261212-018
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. ""Xác nhận từ chối"" cannot be clicked
+4. Toast ""Đã từ chối yêu cầu đổi trả""; status ""Đã từ chối""
+5. 1 email says the request was not accepted, reason ""abcde""
+6. status DELIVERED, pay_status PAID, requests = REJECTED, stock = S
+",,,,,High,Major,Manual,Functional,"LQ-99-AC4,tech-bva,positive",false,
+239,Verify a request can be rejected only with a reason of at least 5 characters,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,253842,Passed,2026-12-22 14:14:40,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin enters a 4-character reason
+4. Admin enters a 5-character reason and confirms
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+2. Order: ORD-20261212-018 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Đổi ý không mua nữa"" · no photo → send
+3. Request of order ORD-20261212-018 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Từ chối"" → reason: abcd
+4. Reason: abcde → ""Xác nhận từ chối""
+5. Gmail of qa_a · search ORD-20261212-018
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. ""Xác nhận từ chối"" cannot be clicked
+4. Toast ""Đã từ chối yêu cầu đổi trả""; status ""Đã từ chối""
+5. 1 email says the request was not accepted, reason ""abcde""
+6. status DELIVERED, pay_status PAID, requests = REJECTED, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. stock = 1
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Major,Manual,Functional,"LQ-99-AC4,tech-bva,positive",false,
+240,Verify a customer cannot ask again after the request was rejected,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,389000,Failed,2026-12-22 14:23:51,"1. Data check: run the SQL in DBeaver
+2. Customer presses F5 and looks for the button
+3. Only if the button is there: send a second request
+4. Check the requests in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+2. Order: ORD-20261212-018 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+3. Order: ORD-20261212-018 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Gửi lại lần 2"" · no photo → send
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-018';
+","1. 1 row: status DELIVERED, requests = REJECTED (one only). If not: mark Blocked, tell the mentor, do not change data.
+2. No ""Yêu cầu đổi trả"" button
+3. Refused with a clear message
+4. requests = REJECTED (still one)
+","1. Passed
+2. Failed
+3. Failed
+4. Failed
+","1. 
+2. The ""Yêu cầu đổi trả"" button still appears.
+3. The web app does not reject the request; instead, it accepts it.
+4. request = REJECTED, PENDING (have two)","The first return request was rejected, but the customer can still send a second one. The app accepts it and shows a success message.",,High,Major,Manual,Functional,"LQ-99-AC1,tech-st,negative",false,
+241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,241492,Passed,2026-12-22 14:28:08,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin cancels the approved request
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-019 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hủy yêu cầu"" → reason: ""Khách chưa gửi hàng về"" → ""Xác nhận hủy""
+5. Gmail of qa_a · search ORD-20261212-019
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Toast ""Đã hủy yêu cầu đổi trả""; the status says cancelled, not ""Đã từ chối""
+5. The last email says the approved request was cancelled, with the reason; it does not say ""không được chấp nhận""
+6. status DELIVERED, pay_status PAID, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. stock = 0
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Normal,Manual,Functional,"LQ-99-AC4,tech-st,negative",false,
+241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:28:14,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin cancels the approved request
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-019 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hủy yêu cầu"" → reason: ""Khách chưa gửi hàng về"" → ""Xác nhận hủy""
+5. Gmail of qa_a · search ORD-20261212-019
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Toast ""Đã hủy yêu cầu đổi trả""; the status says cancelled, not ""Đã từ chối""
+5. The last email says the approved request was cancelled, with the reason; it does not say ""không được chấp nhận""
+6. status DELIVERED, pay_status PAID, stock = S
+",,,,,High,Normal,Manual,Functional,"LQ-99-AC4,tech-st,negative",false,
+241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,35000,Failed,2026-12-24 07:29:12,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin cancels the approved request
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-019 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hủy yêu cầu"" → reason: ""Khách chưa gửi hàng về"" → ""Xác nhận hủy""
+5. Gmail of qa_a · search ORD-20261212-019
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Toast ""Đã hủy yêu cầu đổi trả""; the status says cancelled, not ""Đã từ chối""
+5. The last email says the approved request was cancelled, with the reason; it does not say ""không được chấp nhận""
+6. status DELIVERED, pay_status PAID, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Failed
+6. Passed
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Normal,Manual,Functional,"LQ-99-AC4,tech-st,negative",false,
+241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:48:32,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin cancels the approved request
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-019 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hủy yêu cầu"" → reason: ""Khách chưa gửi hàng về"" → ""Xác nhận hủy""
+5. Gmail of qa_a · search ORD-20261212-019
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Toast ""Đã hủy yêu cầu đổi trả""; the status says cancelled, not ""Đã từ chối""
+5. The last email says the approved request was cancelled, with the reason; it does not say ""không được chấp nhận""
+6. status DELIVERED, pay_status PAID, stock = S
+",,,,,High,Normal,Manual,Functional,"LQ-99-AC4,tech-st,negative",false,
+241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,2473000,Failed,2026-12-24 08:30:10,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin cancels the approved request
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-019 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hủy yêu cầu"" → reason: ""Khách chưa gửi hàng về"" → ""Xác nhận hủy""
+5. Gmail of qa_a · search ORD-20261212-019
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. Toast ""Đã hủy yêu cầu đổi trả""; the status says cancelled, not ""Đã từ chối""
+5. The last email says the approved request was cancelled, with the reason; it does not say ""không được chấp nhận""
+6. status DELIVERED, pay_status PAID, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Failed
+5. Failed
+6. Passed
+","1. stock = 31
+2. 
+3. 
+4. The request badge status shows ""Đã từ chối"" (rejected) instead of cancelled.
+5. The last email says the request was ""không được chấp nhận"" (not accepted). It does not say that the approved request was cancelled.
+6. ","See Actual result in step 4, 5",,High,Normal,Manual,Functional,"LQ-99-AC4,tech-st,negative",false,
+242,Verify a customer cannot ask again after the request was cancelled by the admin,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,277000,Failed,2026-12-22 14:38:37,"1. Data check: run the SQL in DBeaver
+2. Customer presses F5 and looks for the button
+3. Only if the button is there: send a second request
+4. Check the requests in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+2. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+3. Order: ORD-20261212-019 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Gửi lại lần 2"" · no photo → send
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-019';
+","1. 1 row: status DELIVERED, requests = REJECTED (one only). If not: mark Blocked, tell the mentor, do not change data.
+2. No ""Yêu cầu đổi trả"" button
+3. Refused with a clear message
+4. requests = REJECTED (still one)
+","1. Passed
+2. Failed
+3. Failed
+4. Failed
+","1. 
+2. The ""Yêu cầu đổi trả"" still appears.
+3. The web app does not refuse the action
+4. requests = REJECTED, PENDING (have two)","After the admin closes the request, the order goes back to its earlier status and the customer can send a new request. This can repeat without a limit until an admin accepts one.",,High,Major,Manual,Functional,"LQ-99-AC1,tech-st,negative",false,
+243,Verify a return cannot be requested when the customer paid 0 for the goods,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,520000,Failed,2026-12-22 14:49:38,"1. Data check: run the SQL in DBeaver
+2. Customer looks for the button
+3. Send a request: with the button if it is there, else with the command
+4. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261214-007';
+2. Order: ORD-20261214-007 (qa_a → ""Đơn hàng của tôi"" → click the code)
+3. Button: reason ""Thử đơn 0 đồng"" → send. No button: token of qa_a from DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min), id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Thu don 0 dong""}'
+4. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261214-007';
+","1. 1 row: status DELIVERED, total 0, max_refund 0, requests empty. If not: mark Blocked, tell the mentor, do not change data.
+2. No ""Yêu cầu đổi trả"" button
+3. Refused with a clear message (HTTP 400), no request created
+4. requests still empty, status DELIVERED
+","1. Passed
+2. Failed
+3. Failed
+4. Failed
+","1. 
+2. The ""Yêu cầu đổi trả"" still appears.
+3. The web app still displays  ""Yêu cầu đổi trả"" button and user success to ""Yêu cầu đổi trả"" with the button again.
+4. Request field has ""PENDING"", status = RETURN\_REQUESTED","The customer paid 0đ for this order but can still send a return request, and it reaches the admin like any other request. Nothing blocks it.",,High,Normal,Manual,Functional,"LQ-99-AC1,tech-ep,negative",false,
+244,Verify a return can be requested just before the 7 days end and not just after,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,926001,Passed,2026-12-22 15:05:11,"1. Data check: run both SQL in DBeaver. Write both old deliveredAt values in the comment
+2. Agreed data change (22/12, only linea_test, only these 2 orders): run both UPDATE
+3. Just before the end: customer sends a request
+4. Just after the end: customer looks for the button
+5. Just after the end: send the request with the command
+6. Check both orders in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-020'; SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261213-005';
+2. UPDATE orders SET ""deliveredAt"" = (now() AT TIME ZONE 'UTC') - INTERVAL '6 days 23 hours 30 minutes'
+
+WHERE ""orderCode"" = 'ORD-20261212-020' AND status::text = 'DELIVERED';
+
+UPDATE orders SET ""deliveredAt"" = (now() AT TIME ZONE 'UTC') - INTERVAL '7 days 1 minute'
+
+WHERE ""orderCode"" = 'ORD-20261213-005' AND status::text = 'DELIVERED';
+
+SELECT ""orderCode"", ""deliveredAt"",
+
+       ""deliveredAt"" + INTERVAL '7 days' > (now() AT TIME ZONE 'UTC') AS con\_han
+
+FROM orders WHERE ""orderCode"" IN ('ORD-20261212-020', 'ORD-20261213-005') ORDER BY 1;
+3. Order: ORD-20261212-020 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5 → ""Yêu cầu đổi trả"" → reason: ""Còn hạn 7 ngày"" → send
+4. Order: ORD-20261213-005 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+5. Token of qa_a: DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min). id of ORD-20261213-005 from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Qua han 7 ngay""}'
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-020'; SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261213-005';
+","1. 2 rows: status DELIVERED, max_refund 1600000, requests empty. If not: mark Blocked, tell the mentor, do not change data.
+2. 1 row returned by each UPDATE. Finish steps 3 and 4 within 30 minutes
+3. Button shown; toast ""Yêu cầu đổi trả đã được gửi…""
+4. No ""Yêu cầu đổi trả"" button
+5. HTTP 400, ""Thời hạn hoàn trả đã hết (7 ngày kể từ ngày giao hàng)""
+6. ORD-20261212-020: requests = PENDING; ORD-20261213-005: requests empty
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. Old deliveredAt (UTC): ORD-20261213-005 = 2026-12-15 14:53:06.434; ORD-20261212-020 = 2026-12-15 15:24:06.423
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Major,Manual,Functional,"LQ-99-AC1,tech-bva,positive",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,321543,Passed,2026-12-22 15:11:21,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+","1. Passed
+2. Passed
+3. Passed
+4. Failed
+5. Passed
+","1. stock = 0
+2. 
+3. 
+4. HTTP response 401
+5. ",,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-22 15:11:29,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,49000,Failed,2026-12-22 15:13:53,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+","1. Passed
+2. Passed
+3. Passed
+4. Failed
+5. Passed
+","1. 
+2. 
+3. 
+4. HTTP status code 401
+5. ",The test case failed in step 4 because HTTP status code 401 instead 403,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 07:48:33,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,76745,Skipped,2026-12-24 08:41:30,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+","1. Passed
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+","1. 
+2. 
+3. 
+4. 
+5. ",,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,0,Retest,2026-12-24 08:41:40,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+",,,,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+245,Verify a customer cannot act on returns of other people,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,385565,Passed,2026-12-24 08:48:07,"1. Data check: run the SQL in DBeaver and copy the id
+2. Get the token of another customer
+3. qa_pw asks for a return of qa_a's order
+4. qa_pw calls the admin approve address
+5. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Sign in as qa_pw in a new private window. DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min)
+3. id from step 1. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/orders/me/<id>/return -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""reason"":""Khong phai don cua toi""}'
+4. The id is invented on purpose, so nothing can change. Terminal: curl -s -w ' HTTP %{http_code}' -X PUT http://localhost:3001/api/returns/no-such-id/approve -H ""Authorization: Bearer <qa_pw token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1000}'
+5. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. A long text is copied
+3. HTTP 404, ""Không tìm thấy đơn hàng""
+4. HTTP 403 (not 200, not 404)
+5. requests still empty, status DELIVERED
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. stock = 1
+2. 
+3. 
+4. 
+5. ",,,High,Critical,Manual,Functional,"LQ-99-AC1,LQ-99-AC3,tech-dt,negative",false,
+246,Verify a STAFF user can approve a return but cannot refund money,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,723000,Failed,2026-12-22 15:26:34,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. STAFF approves with the maximum
+4. STAFF looks for the refund button
+5. STAFF tries to refund: with the button if it is there, else with the command
+6. Check the order in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+2. Order: ORD-20261212-015 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không vừa cỡ"" · no photo → send
+3. Request of order ORD-20261212-015 (staff → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600000 → ""Duyệt yêu cầu""
+4. Same page, signed in as staff
+5. Button: amount 1600000 · ""Chuyển khoản ngân hàng"" → ""Hoàn tiền"". No button: token of staff from DevTools → Application → Local Storage → http://localhost:8080 → value of accessToken (valid 15 min), request id = last part of the page address. Terminal: curl -s -w ' HTTP %{http_code}' -X POST http://localhost:3001/api/returns/<request id>/refund -H ""Authorization: Bearer <staff token>"" -H ""Content-Type: application/json"" -d '{""refundAmount"":1600000,""refundMethod"":""BANK_TRANSFER""}'
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261212-015';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Status ""Đã duyệt""
+4. No ""Hoàn tiền"" button
+5. Refused (HTTP 403)
+6. status RETURN_REQUESTED, pay_status PAID, requests = APPROVED, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Failed
+5. Failed
+6. Failed
+","1. stock = 0
+2. 
+3. 
+4. The ""Hoàn tiền"" button appears in dashboard management with staff account.
+5. Staff can use ""Hoàn tiền"" button and approve the request order
+6. status = RETURNED, pay\_status= REFUNDED, requests = COMPLETED","See actual result in step 4, 5, 6.",,High,Critical,Manual,Functional,"LQ-99-AC5,tech-dt,negative",false,
+247,Verify all policy pages say 7 days and that the shop pays the return shipping,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,302000,Failed,2026-12-22 15:32:55,"1. Data check: open the shop
+2. Read the return part of the Terms page
+3. Read the shopping guide
+4. Read the customer care page
+5. Read the FAQ
+","1. http://localhost:8080
+2. http://localhost:8080/dieu-khoan-dich-vu
+3. http://localhost:8080/gioi-thieu/huong-dan-mua-sam
+4. http://localhost:8080/gioi-thieu/cham-soc-khach-hang
+5. http://localhost:8080/gioi-thieu/cau-hoi-thuong-gap
+","1. Home page loads
+2. 7 days; the shop pays the return shipping
+3. 7 days; the shop pays the return shipping
+4. 7 days; nothing against ""the shop pays""
+5. 7 days; nothing against ""the shop pays""
+","1. Passed
+2. Failed
+3. Failed
+4. Failed
+5. Failed
+","1. 
+2. The web app UI displays 30 days.
+3. The web app UI displays 30 days.
+4. The web app UI displays 30 days.
+5. The web app UI displays 30 days.","See actual result in step 2, 3, 4 and 5.",,High,Normal,Manual,Functional,"LQ-99-AC8,tech-dt,positive",false,

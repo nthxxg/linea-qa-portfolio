@@ -1,6 +1,6 @@
 # 02 · Playbook kiểm thử E2E: Linea Jewelry
 
-> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **22/12/2026**, sau Sprint Review 3 (Playwright, CI, đóng Sprint 3).
+> **Tài liệu sống:** được cập nhật trong PR cuối của mỗi module (CLAUDE.md rule 11). Lần cập nhật: **24/12/2026**, sau Run #8 của M10 Đổi trả.
 > **Mục đích:** ghi lại **quy trình đã thực sự làm** trên Linea theo 6 phase của STLC (slide 02 *Software Testing Life Cycle*, slide 03 *Test documentation*), mỗi bước kèm ví dụ thật, lỗi đã gặp và câu hỏi phỏng vấn.
 > **Không thay thế:** `TESTING-COMPASS.md` (quy ước, Definition of Done), `01-test-plan.md` (kế hoạch chính thức), Jira/Qase (dữ liệu thật). Tài liệu này chỉ **dẫn link** tới các nguồn đó, không chép lại.
 
@@ -224,6 +224,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **Playwright E2E** · 21/12 · LQ-69 | 5 luồng, mỗi luồng canh giữ một nhóm bug critical đã sửa; test tự tạo và tắt voucher | Test tự động E2E, Page Object Model (gom locator và thao tác của một trang vào một file), API làm bước chuẩn bị và oracle | 8 test, 8/8 xanh, lặp ×3 19/19 xanh ([evidence/LQ-69](../evidence/LQ-69/README.md)) · PR #28 · tìm ra gốc của LQ-51 (API đơn hàng thiếu `subtotal`) | Hai lần chạy đầy đủ đầu tiên đều có 4 test đỏ (lần 1 do dữ liệu test, lần 2 do locator), không phải do app: đọc nguyên nhân trước khi log bug |
 | **CI GitHub Actions** · 21/12 · LQ-70 | Mỗi lần push/PR dựng máy sạch: Postgres 16 mới, migrate, seed, `ci/e2e-fixture.sql`, rồi chạy Playwright | Continuous testing, kiểm dữ liệu tự động trước khi test | Lần 1 đỏ ở bước cài frontend (`package-lock.json` lệch), lần 2 xanh 8/8 · PR #29 · Newman chưa vào CI (D45) | Xanh trên máy sạch chứng minh test không dựa vào dữ liệu riêng của máy tester |
 | **Sprint Review 3** · 21/12 · LQ-71 | Soát nhãn Jira rồi mới đếm bug, cập nhật Test Plan v1.4 từng mục, đóng sprint sớm 4 ngày (D46) | Test reporting, defect clustering | 20/20 điểm · PR #30, tag v0.3.0 · 0 critical mở, 35 bug mở ([S3-summary](reports/S3-summary.md)) | 7/11 bug mới nằm ở M9: lỗi dồn vào rìa của máy trạng thái (defect clustering) |
+| **M10 Đổi trả** · 22–24/12 · LQ-82 | Charter khám phá 5 nhánh trên đơn thật, 10 luật PO (D48–D50, D52–D58) chốt trước khi viết case, story LQ-99 (8 AC) | State transition, BVA (tối đa + 1đ, 7 ngày ± vài phút), RBAC, IDOR, stale data (2 tab) | 16 case LINEA-232..247 · Run #8: 5 Passed / 11 Failed sau retest 5 case, khớp dự đoán · 10 bug (1 critical: hoàn nhiều hơn số khách trả) | Chốt luật trước khi test thì hành vi sai mới lộ ra là bug; mỗi luật chưa có trong code là một case Failed |
 
 **Sprint 3 tổng:** 19 case mới (LINEA-196, 197 và 215..231), Run #6 + Run #7 có 35 case, đã chạy 33 (94%), Passed 26 / Failed 7 / Skipped 2; 8 test Playwright xanh trong CI; 11 bug mới (3 major, 7 minor, 1 cosmetic), sửa 7 (5 critical, 1 major, 1 minor), còn 35 bug mở. Khuyến nghị: *đủ để demo portfolio trên local, chưa sẵn sàng phát hành* ([S3-summary](reports/S3-summary.md)).
 
@@ -320,6 +321,10 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12 | 6 | Định commit báo cáo HTML của Playwright làm bằng chứng | Danh sách bước của report ghi lại giá trị đã gõ (`Fill "…"`), kể cả mật khẩu. Bằng chứng = bảng kết quả trong `evidence/LQ-69/README.md`; report HTML để gitignore |
 | 21/12 | 5 | Định chạy CI ngay với seed của app: seed **không có** `qa_pw`, không có sản phẩm có biến thể (VTB) → test sẽ đỏ vì thiếu dữ liệu | CI = **máy sạch mỗi lần**: mọi dữ liệu máy mình "có sẵn" phải tạo bằng code (`ci/e2e-fixture.sql`, id cố định `ci_*`) và có **bước kiểm dữ liệu** dừng run nếu sai (rule 12 tự động hoá) |
 | 21/12 | 6 | CI lần 1 đỏ ở `npm ci` frontend: `package-lock.json` của app không khớp `package.json` (máy local không lộ vì đã có `node_modules`) | Đỏ ở bước **cài đặt** = lỗi môi trường, không phải bug app hay test sai. Đọc dòng `npm error` đầu tiên có nghĩa (`Missing:`/`Invalid:`). Tạm dùng `npm install` cho frontend, ghi nợ kỹ thuật cho Dev (regenerate lock) |
+| 22/12 | 5 | SQL trong Qase báo lỗi `COUNT()`: Qase đọc 2 dấu `*` là chữ nghiêng nên xoá mất | Dùng `COUNT(1)` trong step data. SQL báo lỗi = phép kiểm **chưa chạy**, đừng chọn Passed hay Failed |
+| 22/12 | 5 | Case dùng tên `S2` cho "tồn kho sau hoàn tiền", đọc thành số 2 nên suýt chấm sai | Đặt tên nói rõ nghĩa: `Stock before refund`, `Stock after refund` |
+| 22/12 | 5 | Test quyền ra 401 và bị chấm Failed | 401 = token sai/hết hạn, app **chưa kiểm quyền**; 403 = biết là ai nhưng không cho. Lấy token mới, chạy lại, chưa tạo bug |
+| 22/12 | 5 | Bug thấy buổi chiều, buổi tối chấm Passed dù chưa ai sửa code | Ghi dự đoán trước khi chạy; kết quả khác dự đoán (kể cả Passed) thì đối chiếu số đã ghi và DB trước khi chốt |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -356,5 +361,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 21/12/2026 | §4: CI ✅ (LQ-70, Playwright only, D45); §5: 2 bài học CI (máy sạch cần fixture + kiểm dữ liệu, lock file lệch) | LQ-70 |
 | 21/12/2026 | Sprint Review 3: sprint đóng sớm (D46), số liệu S3 ở `docs/reports/S3-summary.md` | LQ-71 |
 | 22/12/2026 | Rà toàn bộ playbook từ 13/12: §3 thêm case study Playwright, CI, Sprint Review 3 và tổng Sprint 3; §4 thêm charter M8/M9, dòng Performance + Accessibility (chưa làm); §2.6 kết quả Go/No-Go Sprint 3; §5 sửa phase của 2 bài học Run #7 (4 → 5) | S4 planning |
+| 24/12/2026 | §3 case study M10 (Run #8); §5: 4 bài học (Markdown của Qase, đặt tên số liệu, 401 và 403, Passed bất ngờ) | LQ-82 |
 
 [↑ Về mục lục](#mục-lục)
