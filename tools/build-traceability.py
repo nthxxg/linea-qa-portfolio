@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TC = ROOT / "test-cases"
 
-# Acceptance criteria per story (source: docs/stories/M1-auth.md, Jira stories LQ-31/33/34/45/54).
+# Acceptance criteria per story (source: docs/stories/M1-auth.md, Jira stories LQ-31/33/34/45/54/80/99).
 MODULES = {
     "M1-auth": {
         "US-M1-01": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6"],
@@ -35,6 +35,7 @@ MODULES = {
     "M6-checkout": {"LQ-45": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
     "M8-voucher": {"LQ-54": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
     "M9-order": {"LQ-80": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"]},
+    "M10-return": {"LQ-99": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8"]},
 }
 # Known reason an AC has no case (shown in the Note column).
 AC_NOTES = {
@@ -148,6 +149,15 @@ OTHER_SOURCES = {
     "LQ-64": ("M8-voucher", "Postman Voucher V10 (LQ-42)"),
     "LQ-75": ("M9-order", "Exploratory charter M9 (20/12)"),
     "LQ-77": ("M9-order", "Exploratory charter M9 (20/12)"),
+    "LQ-90": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-91": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-92": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-93": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-94": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-95": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-96": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-97": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-98": ("M10-return", "Exploratory charter M10 (22/12)"),
 }
 
 
