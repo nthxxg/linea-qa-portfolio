@@ -47,3 +47,13 @@ Needed: stock ≥ 7 (3 per run × 2 + 1), price between 110,000 and 990,000. Ref
 6. Uploads `playwright-report` (14 days) and, on failure, the app logs.
 
 Passwords in the workflow are throwaway values for that run's database only, never local or Neon passwords.
+
+## API tests in CI (LQ-86)
+
+`.github/workflows/api.yml` runs the Cart, Checkout and Voucher Postman collections with Newman in its own job, with its own new database.
+
+- Some checks fail on purpose: they show bugs that are still open. `ci/newman-known-failures.csv` lists them with their Jira key.
+- The job is red only for something new: a failure that is not in the list, a request that did not run, or a list that is out of date.
+- When a bug is fixed, the summary shows "Maybe fixed". Retest it, then delete its line from the list.
+- Limit: a known check that fails for a different reason still counts as known.
+- The Auth collection is not included: it needs a reset link from an email and a disabled account.

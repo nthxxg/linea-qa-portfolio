@@ -28,7 +28,7 @@ scripts:
 
       pm.test("LQ-46: API refuses a phone that is not 10 digits (400)", () => { pm.response.to.have.status(400); });
       pm.test("400 is about the phone", () => {
-        pm.expect(pm.response.text()).to.match(/phone|điện thoại|SĐT/i);
+        pm.expect(pm.response.code, "status").to.eql(400); pm.expect(pm.response.text()).to.match(/phone|điện thoại|SĐT/i);
       });
     language: text/javascript
 order: 4000

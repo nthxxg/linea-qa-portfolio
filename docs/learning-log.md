@@ -173,5 +173,8 @@
 ## D23 · 25/12/2026
 - Done: LQ-85 performance + accessibility smoke. Plan built on the ISTQB CT-PT syllabus, 7 criteria approved before the run (D63). 5 of 7 passed: CLS, TBT, API p95 (about 15 ms with 10 virtual users), bad requests (0 of 1,800) and add to cart with the keyboard only. Failed: LCP on 3 pages (47.3 / 11.8 / 11.5 s, simulated slow 4G) and the accessibility score on 2 of 3 pages (86 and 83, 90 needed). Report: `perf/performance-report.md`. 5 bugs: LQ-103 (public API returns the cost price), LQ-104 (slow pages), LQ-105 (buttons without a name), LQ-106 (footer contrast), LQ-107 (public API lists hidden products)
 - Learned: first check that a number can be trusted, then read pass or fail (k6 shows a green p95 even when the server is down); a fast API does not mean a fast page, because images decide what the customer waits for; read the content of a response, not only the status code
-- Environment changes: no test orders or stock changes; k6 only reads the product list
-- Next: LQ-86 Newman in CI (report-only), stop on the evening of 26/12
+- Done: LQ-86 Newman in CI (PR #34). A GitHub job runs the Cart, Checkout and Voucher collections on a new database and is red only for a failure that is not a known open bug (D64). First run green in 1m 6s: 34 requests, 56 checks, 12 failed, all known. The log then showed 4 false green checks (O02, O03, O04, V10): they passed although the API answered 201. After the fix: 40 passed / 16 failed, the same 8 open bugs, no new bug
+- Decided: LQ-103 and LQ-107 are fixed on 26/12 (D65); the sprint ends on 30/12 (D66)
+- Learned (LQ-86): a green job does not prove that every check is right; check the status code first, then the error text
+- Environment changes: no test orders or stock changes on the local test DB; k6 only reads the product list, and the CI job uses its own database
+- Next: fix and retest LQ-103 + LQ-107, then README and 3 bug stories (LQ-83)

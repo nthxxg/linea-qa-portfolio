@@ -26,7 +26,7 @@ scripts:
 
       pm.test("400: a guest must give an email", () => { pm.response.to.have.status(400); });
       pm.test("400 is about the email, not a malformed body", () => {
-        pm.expect(pm.response.text()).to.match(/email/i);
+        pm.expect(pm.response.code, "status").to.eql(400); pm.expect(pm.response.text()).to.match(/email/i);
       });
     language: text/javascript
 order: 3000

@@ -473,8 +473,8 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`doc
 | Playwright POM + 5 flows (LQ-69) | 22/12 | 21/12 | 23/12 | 21/12 (PR #28) |
 | CI GitHub Actions (LQ-70) | 24/12 | 21/12 | 24/12 | 21/12 (PR #29) |
 | Sprint Review 3 + Test Summary S3 (LQ-71) | 25/12 | 21/12 | 25/12 | 21/12 (PR #30) |
-| Go/No-Go recommendation | 26/12 | | 31/12 | |
-| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | | 31/12 | |
+| Go/No-Go recommendation | ~~26/12~~ 27/12 | | 27/12 | |
+| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | | ~~31/12~~ 30/12 | |
 
 **Status 04/12:** Sprint 1 is about **1.5 days behind** the day plan (Compass §7). **M10 Returns** is added to S1 only if time allows (Roadmap §0.5).
 

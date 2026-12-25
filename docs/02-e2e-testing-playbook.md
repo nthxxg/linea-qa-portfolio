@@ -226,6 +226,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | **Sprint Review 3** · 21/12 · LQ-71 | Soát nhãn Jira rồi mới đếm bug, cập nhật Test Plan v1.4 từng mục, đóng sprint sớm 4 ngày (D46) | Test reporting, defect clustering | 20/20 điểm · PR #30, tag v0.3.0 · 0 critical mở, 35 bug mở ([S3-summary](reports/S3-summary.md)) | 7/11 bug mới nằm ở M9: lỗi dồn vào rìa của máy trạng thái (defect clustering) |
 | **M10 Đổi trả** · 22–24/12 · LQ-82 | Charter khám phá 5 nhánh trên đơn thật, 10 luật PO (D48–D50, D52–D58) chốt trước khi viết case, story LQ-99 (8 AC) | State transition, BVA (tối đa + 1đ, 7 ngày ± vài phút), RBAC, IDOR, stale data (2 tab) | 16 case LINEA-232..247 · Run #8: 5 Passed / 11 Failed sau retest 5 case, khớp dự đoán · 10 bug (1 critical: hoàn nhiều hơn số khách trả) | Chốt luật trước khi test thì hành vi sai mới lộ ra là bug; mỗi luật chưa có trong code là một case Failed |
 | **Performance + Accessibility** · 24–25/12 · LQ-85 | Chốt 7 KPI trước khi đo (D63), 5 điều kiện để số đo đáng tin, kế hoạch theo khung ISTQB CT-PT | Load test thu nhỏ (k6, 10 người dùng ảo), Lighthouse 3 trang × 5 lần, thử bàn phím | Đạt 5/7 KPI · bug LQ-103..107 ([báo cáo](../perf/performance-report.md)) | API nhanh chưa chắc trang nhanh: API khoảng 15 ms mà trang vẫn chậm vì ảnh quá nặng |
+| **Newman trong CI** · 25/12 · LQ-86 | Mỗi push/PR: Postgres mới + backend thật, chạy 3 collection Cart, Checkout, Voucher; so kết quả với danh sách bug đã biết `ci/newman-known-failures.csv` (D64) | Continuous testing, regression, đường nền known failures | Lần 1 trên GitHub xanh sau 1 phút 6 giây: 34 request, 56 phép kiểm, 12 đỏ đều là bug đã biết · PR #34 · đọc log thấy 4 ô xanh giả, sửa test: 40 đạt / 16 đỏ, vẫn là 8 bug cũ | Job xanh chưa có nghĩa mọi phép kiểm đều đúng: đọc log của lần chạy đầu tiên |
 
 **Sprint 3 tổng:** 19 case mới (LINEA-196, 197 và 215..231), Run #6 + Run #7 có 35 case, đã chạy 33 (94%), Passed 26 / Failed 7 / Skipped 2; 8 test Playwright xanh trong CI; 11 bug mới (3 major, 7 minor, 1 cosmetic), sửa 7 (5 critical, 1 major, 1 minor), còn 35 bug mở. Khuyến nghị: *đủ để demo portfolio trên local, chưa sẵn sàng phát hành* ([S3-summary](reports/S3-summary.md)).
 
@@ -248,7 +249,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | API (Postman + Newman) | Xác nhận lỗi ở FE hay BE; báo cáo Newman HTML; smoke hồi quy sau bản sửa | ✅ LQ-42 (15–16/12), Run #6 (18/12) |
 | Unit test (Ch3, tầng dưới cùng) | `frontend/src/hooks/useCartSync.test.ts` (Vitest) viết khi sửa LQ-35/LQ-65 ở vai Dev | ✅ D26 (17/12), mới có ở app repo |
 | Ch3 Automated functional | Playwright TS trong `e2e/`: POM, fixture, phiên lưu sẵn (`storageState`), API làm setup/oracle, mock dịch vụ tỉnh thành bên ngoài; 5 luồng critical = 8 test, 8/8 xanh và lặp ×3 19/19 xanh local 21/12 (`evidence/LQ-69/`) | ✅ LQ-69 (21/12) |
-| Ch4 Continuous testing | GitHub Actions `.github/workflows/e2e.yml`: Postgres mới + app repo (token read-only) + `ci/e2e-fixture.sql` → Playwright mỗi push/PR (~2 phút). Newman chưa vào CI (D45, đỏ theo thiết kế vì bug còn mở) | ✅ LQ-70 (21/12) · Newman → S4 |
+| Ch4 Continuous testing | GitHub Actions `.github/workflows/e2e.yml`: Postgres mới + app repo (token read-only) + `ci/e2e-fixture.sql` → Playwright mỗi push/PR (~2 phút). `.github/workflows/api.yml`: Newman chạy 3 collection, chỉ đỏ khi có lỗi mới (D64) | ✅ LQ-70 (21/12), LQ-86 (25/12) |
 | Performance (Lighthouse, k6) | Smoke trên local, KPI đặt trước (D63). API p95 khoảng 15 ms, đạt; LCP 11–47 giây trên mobile giả lập, không đạt (LQ-104). [Báo cáo](../perf/performance-report.md) | ✅ LQ-85 (25/12) |
 | Accessibility (Lighthouse + thử bàn phím) | Điểm 91 / 86 / 83, cần ≥ 90; thêm vào giỏ chỉ bằng bàn phím: đạt. Bug LQ-105, LQ-106 | ✅ LQ-85 (25/12) |
 
@@ -331,6 +332,7 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 25/12 | 5 | Khi thử với server giả đã tắt, k6 vẫn báo p95 đạt (giá trị 0) | Kiểm số có tin được không trước (đủ request, có dữ liệu thật), rồi mới xem đạt hay không |
 | 25/12 | 5 | Thử "chỉ dùng bàn phím" nhưng có chạm trackpad | Trackpad cũng là chuột: tải lại trang, bỏ tay khỏi trackpad, làm lại từ đầu |
 | 25/12 | 5 | Chỉ nhìn mã 200 và tốc độ thì không thấy API trả về giá vốn (LQ-103) | Đọc cả nội dung response: khách chưa đăng nhập có thấy trường nào không nên thấy không? |
+| 25/12 | 5 | 4 phép kiểm "400 is about…" vẫn xanh dù API trả 201: chữ `phone`, `name` có sẵn trong đơn vừa tạo (O02, O03, O04), hoặc không có câu lỗi nào để so (V10) | Kiểm mã status trước rồi mới kiểm nội dung lỗi. Đọc dòng ✓ cạnh mã status: `201 Created` mà ✓ "400 is about…" là xanh giả |
 
 **Đã chốt 14/12 (D22):** thang severity trong Compass §5.3 giờ trùng với label Jira: S1 Critical (`sev-critical`), S2 Major, S3 Minor, S4 Cosmetic. Định nghĩa ngắn gọn nằm ở Test Plan §1.4.
 
@@ -370,5 +372,6 @@ Slide 02 chia STLC thành 6 phase. Ở Linea, mỗi module (M1 Auth, M5 Cart, M6
 | 24/12/2026 | §3 case study M10 (Run #8); §5: 4 bài học (Markdown của Qase, đặt tên số liệu, 401 và 403, Passed bất ngờ) | LQ-82 |
 | 24/12/2026 | §5: 2 bài học từ lần sửa LQ-90 và LQ-91 (thông báo xanh, số mong đợi) | LQ-90 |
 | 25/12/2026 | §3 case study LQ-85; §4: Performance và Accessibility thành ✅, Security thêm LQ-103, LQ-107; §5: 3 bài học (số xanh không có dữ liệu, trackpad, đọc nội dung response) | LQ-85 |
+| 25/12/2026 | §3 case study LQ-86; §4: Newman vào CI ✅; §5: bài học xanh giả trong API test | LQ-86 |
 
 [↑ Về mục lục](#mục-lục)
