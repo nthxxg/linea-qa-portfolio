@@ -39,7 +39,7 @@ MODULES = {
 }
 # Known reason an AC has no case (shown in the Note column).
 AC_NOTES = {
-    "LQ-31-AC7": "Gap confirmed in Jira 17/12: AC exists, no case (variant is always preselected in the UI). Add a case in Sprint 3",
+    "LQ-31-AC7": "API case: the UI always preselects a variant, so only the server rule can be tested",
 }
 
 
@@ -49,12 +49,18 @@ def read(path):
 
 
 def last_results(module):
-    """case id -> (status, run file) using the latest finish_time across all runs."""
+    """case id -> (status, run file) using the latest finish_time across all runs.
+
+    Regression runs (S3 Run #6, S4 Run #9) hold cases of every module, so they are read too.
+    """
     res = {}
-    for f in sorted(TC.glob(f"{module}_run*_qase-export.csv")):
+    files = list(TC.glob(f"{module}_run*_qase-export.csv")) + list(TC.glob("S*-regression_run*_qase-export.csv"))
+    for f in sorted(files):
         run = re.search(r"_run(\d+)_", f.name).group(1)
         for r in read(f):
             cid, t = r["case_id"], r["finish_time"]
+            if r["status"] in ("Retest", "Skipped"):  # not a result
+                continue
             if cid not in res or t >= res[cid][2]:
                 res[cid] = (r["status"], f"Run #{run}", t)
     return res
@@ -69,6 +75,11 @@ def links():
 
 def build_module(module, stories, case_bugs):
     cases = [r for r in read(TC / f"{module}_qase-export.csv") if r.get("v2.id")]
+    # Regression cases kept in their own suite still trace to an AC of this module (e.g. LINEA-248).
+    own = tuple(f"{st}-AC" for st in stories)
+    for f in sorted(TC.glob("S*-regression_qase-export.csv")):
+        cases += [r for r in read(f) if r.get("v2.id")
+                  and any(t.strip().startswith(own) for t in r["tags"].split(","))]
     results = last_results(module)
     rows, ac_ids = [], set()
     for story, acs in stories.items():
@@ -158,6 +169,19 @@ OTHER_SOURCES = {
     "LQ-96": ("M10-return", "Exploratory charter M10 (22/12)"),
     "LQ-97": ("M10-return", "Exploratory charter M10 (22/12)"),
     "LQ-98": ("M10-return", "Exploratory charter M10 (22/12)"),
+    "LQ-65": ("M5-cart", "Retest of the LQ-35 fix (17/12)"),
+    "LQ-66": ("M6-checkout", "Retest of the LQ-35 fix (18/12)"),
+    "LQ-72": ("M8-voucher", "Found during Run #6 (19/12)"),
+    "LQ-73": ("M1-auth", "Account lock check in Run #6 (19/12)"),
+    "LQ-101": ("M10-return", "Retest of the LQ-90 fix (24/12)"),
+    "LQ-102": ("M10-return", "Retest of the LQ-90 fix (24/12)"),
+    "LQ-103": ("M3-product", "Performance smoke LQ-85 (25/12)"),
+    "LQ-104": ("M3-product", "Performance smoke LQ-85 (25/12)"),
+    "LQ-105": ("M3-product", "Accessibility smoke LQ-85 (25/12)"),
+    "LQ-106": ("GUI", "Accessibility smoke LQ-85 (25/12)"),
+    "LQ-107": ("M3-product", "Performance smoke LQ-85 (25/12)"),
+    "LQ-108": ("M3-product", "Retest of the LQ-103 fix (25/12)"),
+    "LQ-109": ("M3-product", "Retest of the LQ-103 fix (25/12)"),
 }
 
 

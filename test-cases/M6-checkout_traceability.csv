@@ -1,7 +1,7 @@
 Story,AC,Covered,Cases,Case count,Run,Passed,Failed,Not run,AC result,Bugs,Note
 LQ-45,AC1,Yes,LINEA-150 LINEA-151,2,Run #4,2,0,0,Passed,,
 LQ-45,AC2,Yes,LINEA-152 LINEA-153,2,Run #4,2,0,0,Passed,,
-LQ-45,AC3,Yes,LINEA-154,1,Run #4,1,0,0,Passed,,
+LQ-45,AC3,Yes,LINEA-154,1,Run #9,1,0,0,Passed,,
 LQ-45,AC4,Yes,LINEA-155,1,Run #4,1,0,0,Passed,,
 LQ-45,AC5,Yes,LINEA-156 LINEA-157,2,Run #4,0,2,0,Failed,LQ-47 LQ-48,
 LQ-45,AC6,Yes,LINEA-158 LINEA-159,2,Run #4,1,1,0,Failed,LQ-46,

@@ -51,32 +51,32 @@ Story M1 đã được PO chốt (v1.1). Ở công ty, bước tiếp theo là *
 **Ba thao tác chuẩn bị đặc biệt:**
 1. **Lấy link trong email:** xem hộp thư mà backend đang gửi tới (kiểm tra cấu hình email trong `backend/.env`). Nếu môi trường test không gửi email được thì lấy token trong bảng token xác thực / đặt lại mật khẩu bằng DBeaver, rồi ghép thành URL `…/verify-email?token=…` hoặc `…/reset-password?token=…`.
 2. **Giả lập link hết hạn** (R29, R30, F06): đừng chờ 24 giờ hay 1 giờ. Trong DBeaver, sửa `expiresAt` của token đó thành thời điểm trong quá khứ.
-   💡 Dùng DB để *chuẩn bị dữ liệu* vẫn là black-box testing, vì ta không đọc code để suy ra hành vi.
+   Dùng DB để *chuẩn bị dữ liệu* vẫn là black-box testing, vì ta không đọc code để suy ra hành vi.
 3. **Rate limit** (R34, R35, S07–S09, F09): bật `RATE_LIMIT_ENABLED=true` trong `backend/.env` rồi khởi động lại backend. Chạy xong nhớ tắt (Compass §6.5).
 
 ## 5. Cổng chất lượng (kết quả)
 | Kiểm tra | Kết quả |
 |---|---|
-| Mọi AC/BR có ≥ 1 case | ✅ 21/21 AC, 19/19 BR. Lần chạy đầu **thiếu BR-05** (vai trò CUSTOMER), đã thêm R36 |
-| Dữ liệu có phân vùng + biên; vòng đời có chuyển trạng thái không hợp lệ | ✅ |
-| Có đủ dương / âm / biên / kịch bản | ✅ 20 / 42 / 22 case BVA / 6 case use case |
-| Không trùng | ✅ R26 (trùng username, đúng chữ) và R09 (trùng khác hoa/thường) kiểm 2 đặc điểm khác nhau |
-| Đủ precondition, data, expected cụ thể, priority, tag | ✅ |
-| Không hard-code dữ liệu môi trường; case độc lập | ✅ Dùng biến `{...}`, mỗi case tự chuẩn bị trạng thái |
-| Không vượt phạm vi story | ✅ Ý ngoài phạm vi → §6 |
+| Mọi AC/BR có ≥ 1 case | Đạt: 21/21 AC, 19/19 BR. Lần chạy đầu **thiếu BR-05** (vai trò CUSTOMER), đã thêm R36 |
+| Dữ liệu có phân vùng + biên; vòng đời có chuyển trạng thái không hợp lệ | Đạt |
+| Có đủ dương / âm / biên / kịch bản | Đạt: 20 / 42 / 22 case BVA / 6 case use case |
+| Không trùng | Đạt: R26 (trùng username, đúng chữ) và R09 (trùng khác hoa/thường) kiểm 2 đặc điểm khác nhau |
+| Đủ precondition, data, expected cụ thể, priority, tag | Đạt |
+| Không hard-code dữ liệu môi trường; case độc lập | Đạt: Dùng biến `{...}`, mỗi case tự chuẩn bị trạng thái |
+| Không vượt phạm vi story | Đạt: Ý ngoài phạm vi → §6 |
 
 ## 6. Câu hỏi còn mở (PO trả lời luôn) và ý ngoài phạm vi
 | # | Phát hiện khi thiết kế | Quyết định của PO | Việc tiếp |
 |---|---|---|---|
-| O1 | BR-02 ghi username **không phân biệt hoa/thường khi kiểm trùng**, nhưng **khi đăng nhập** thì sao? (`LAN_TRAN` đăng nhập được không?) | **Có**, đăng nhập không phân biệt hoa/thường | ✅ Story v1.2 BR-07 · case **S14** |
-| O2 | Trang Quên mật khẩu có trim và không phân biệt hoa/thường email như BR-03 không? | **Có**, áp dụng như BR-03 | ✅ Story v1.2 BR-11 · case **F11** |
-| O3 | Form Đăng nhập bỏ trống username/mật khẩu: story chưa có AC | Báo lỗi tại ô, **không gửi request** (không tính vào rate limit) | ✅ Story v1.2 AC8 · case **S15** |
+| O1 | BR-02 ghi username **không phân biệt hoa/thường khi kiểm trùng**, nhưng **khi đăng nhập** thì sao? (`LAN_TRAN` đăng nhập được không?) | **Có**, đăng nhập không phân biệt hoa/thường | Story v1.2 BR-07 · case **S14** |
+| O2 | Trang Quên mật khẩu có trim và không phân biệt hoa/thường email như BR-03 không? | **Có**, áp dụng như BR-03 | Story v1.2 BR-11 · case **F11** |
+| O3 | Form Đăng nhập bỏ trống username/mật khẩu: story chưa có AC | Báo lỗi tại ô, **không gửi request** (không tính vào rate limit) | Story v1.2 AC8 · case **S15** |
 
-> 💡 **Insight:** thiết kế test case là **lần review thứ hai** của spec. Viết tới case biên mới lộ ra những chỗ mà lúc đọc story không thấy (O1–O3). Ở công ty, mấy câu này được gửi lại cho PO ngay trong sprint, không để tới lúc chạy test.
+> **Insight:** thiết kế test case là **lần review thứ hai** của spec. Viết tới case biên mới lộ ra những chỗ mà lúc đọc story không thấy (O1–O3). Ở công ty, mấy câu này được gửi lại cho PO ngay trong sprint, không để tới lúc chạy test.
 
 **Ngoài phạm vi M1 (ghi lại, không đưa vào suite):** đổi mật khẩu trong trang cá nhân · admin khoá/mở khoá tài khoản (M2) · refresh token, API trực tiếp (Sprint 2) · XSS/SQL injection trong form (security demo S3).
 
-## 7. ✋ Việc của bạn (theo thứ tự)
+## 7. Việc của bạn (theo thứ tự)
 
 ### 7.1 Review bộ case (45 phút): ghi ít nhất 3 phát hiện
 Mở file CSV bằng **Edit CSV** trong VS Code. Chọn **10 case**: tất cả case P1 của US-M1-02 (S01–S06, S10) và 3 case bất kỳ khác. Với mỗi case, hỏi 5 câu:
@@ -98,9 +98,9 @@ Ghi phát hiện vào bảng ở §9 cuối file này. Phát hiện có thể l�
 ### 7.2 Import vào Qase (10 phút)
 1. Qase → project **LINEA** → Repository. **Xoá suite `M1 Auth` đang trống**: file import sẽ tự tạo suite `M1 Auth` kèm 3 suite con.
 2. Mở menu import (**Import** / **Import data**) → nguồn **Qase.io** → chọn CSV → upload `qase-import/M1-auth_qase-import.csv`.
-3. ✅ Kết quả mong đợi: suite `M1 Auth` có 3 suite con, tổng **62 case**. Mở F03: thấy 4 bước, 3 kết quả mong đợi.
-4. ❌ Nếu import báo lỗi cột: tạo 1 case nháp bằng tay trong Qase → **Export CSV** → gửi tôi dòng header. Tôi sẽ sửa file cho khớp đúng phiên bản Qase của bạn.
-   💡 Skill có quy tắc "không bao giờ tự bịa header của tool". File này dựng theo tài liệu CSV v2 của Qase, nhưng tài khoản của bạn mới là thứ kiểm chứng cuối cùng.
+3. Kết quả mong đợi: suite `M1 Auth` có 3 suite con, tổng **62 case**. Mở F03: thấy 4 bước, 3 kết quả mong đợi.
+4. Nếu import báo lỗi cột: tạo 1 case nháp bằng tay trong Qase → **Export CSV** → gửi tôi dòng header. Tôi sẽ sửa file cho khớp đúng phiên bản Qase của bạn.
+   Skill có quy tắc "không bao giờ tự bịa header của tool". File này dựng theo tài liệu CSV v2 của Qase, nhưng tài khoản của bạn mới là thứ kiểm chứng cuối cùng.
 
 ### 7.3 Chạy test: để buổi sau
 Tạo Test Run **"Run #1 – M1 Auth"**, ghi commit hash của repo app vào mô tả. Chạy theo thứ tự **P1 → P2 → P3**. Gặp lỗi thì ghi nhanh vào chat: tên case, thấy gì, ảnh. Tôi nháp bug, bạn xác nhận rồi log Jira.
@@ -121,7 +121,7 @@ Tạo Test Run **"Run #1 – M1 Auth"**, ghi commit hash của repo app vào mô
 | 2 | 15 case có `HTTP 4xx` trong Expected (S03, S05…) | Tester chạy trên giao diện không thấy mã HTTP → không chấm Pass/Fail được phần đó | Thêm precondition: mở DevTools > Network |
 | 3 | Tất cả 62 case | Cột description ghi story **v1.1**, story đã lên **v1.2** → truy vết sai phiên bản | Đổi thành v1.2 |
 | 4 | R12 | Title hứa "stored trimmed" nhưng Expected chỉ kiểm email gửi tới; data `'  ' + {new_email}` là cú pháp lập trình | Thêm step 4 đăng ký lại cùng email không khoảng trắng → mong đợi 409; data viết thành "2 spaces + {new_email} + 2 spaces" |
-| ✔ | S07 / S08 | Đã kiểm: BR-09 "5 lần/phút" → lần 5 được xử lý, lần 6 bị chặn (429). **Đúng**, không sửa | — |
+| Đã xem | S07 / S08 | Đã kiểm: BR-09 "5 lần/phút" → lần 5 được xử lý, lần 6 bị chặn (429). **Đúng**, không sửa | — |
 
-🎤 **Câu phỏng vấn:** *"Bộ 62 case do AI viết, bạn review trong 45 phút. Bạn ưu tiên soi những case nào trước, vì sao?"*
+**Câu phỏng vấn:** *"Bộ 62 case do AI viết, bạn review trong 45 phút. Bạn ưu tiên soi những case nào trước, vì sao?"*
 Gợi ý: P1, case phụ thuộc cách hiểu spec, và case khó chạy trên môi trường.

@@ -10,21 +10,21 @@
 
 | # | Criterion | Limit | Home | Product list | Product detail | Result |
 |---|---|---|---|---|---|---|
-| 1 | LCP (largest content shown) | ≤ 2.5 s | 47.3 s | 11.8 s | 11.5 s | ❌ Fail |
-| 2 | CLS (layout moves while loading) | ≤ 0.1 | 0 | 0 | 0 | ✅ Pass |
-| 3 | TBT (page blocked while loading) | ≤ 200 ms | 35 ms | 30 ms | 23 ms | ✅ Pass |
-| 4 | Accessibility score | ≥ 90 | 91 | 86 | 83 | ❌ Fail (2 of 3 pages) |
+| 1 | LCP (largest content shown) | ≤ 2.5 s | 47.3 s | 11.8 s | 11.5 s | Fail |
+| 2 | CLS (layout moves while loading) | ≤ 0.1 | 0 | 0 | 0 | Pass |
+| 3 | TBT (page blocked while loading) | ≤ 200 ms | 35 ms | 30 ms | 23 ms | Pass |
+| 4 | Accessibility score | ≥ 90 | 91 | 86 | 83 | Fail (2 of 3 pages) |
 
 Each value is the median of 5 Lighthouse runs (mobile, simulated slow 4G).
 
 | # | Criterion | Limit | Run 1 | Run 2 | Run 3 | Result |
 |---|---|---|---|---|---|---|
-| 5 | p95 of `GET /api/products` | < 500 ms | 14.6 ms | 14.5 ms | 15.6 ms | ✅ Pass |
-| 6 | Bad requests | < 1% | 0 of 600 | 0 of 600 | 0 of 600 | ✅ Pass |
+| 5 | p95 of `GET /api/products` | < 500 ms | 14.6 ms | 14.5 ms | 15.6 ms | Pass |
+| 6 | Bad requests | < 1% | 0 of 600 | 0 of 600 | 0 of 600 | Pass |
 
 | # | Criterion | Result |
 |---|---|---|
-| 7 | Add to cart with the keyboard only | ✅ Pass. Size, quantity and "Thêm vào giỏ" all work with Enter; focus is visible, no trap, logical order |
+| 7 | Add to cart with the keyboard only | Pass. Size, quantity and "Thêm vào giỏ" all work with Enter; focus is visible, no trap, logical order |
 
 **The numbers are valid** (plan §4): real products in the Lighthouse screenshots, 600 requests per k6 run (more than 400 needed), CPU about 3% used, the three p95 values within 8%. Slowest API request: 41 ms.
 

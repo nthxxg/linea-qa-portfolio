@@ -1,0 +1,358 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,US-M8-01 Apply a voucher at checkout (LQ-54),23,Nguyen Thong,103342,Passed,2026-12-25 11:12:03,"1. Open checkout and apply QA_SHIP
+2. Choose COD and click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver (full query in Input data)
+","1. Code QA_SHIP (free shipping, min order 1, limit 100)
+2. 
+3. SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;
+","1. Vận chuyển shows 0 (or 'Miễn phí'), item price 800,000, Tổng cộng 800,000
+2. 
+3. Newest order: shippingFee 30,000 and discountAmount 30,000, or shippingFee 0; totalAmount 800,000 either way
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Functional,"LQ-54-AC3,tech-dt,positive",false,
+215,"Verify an admin moves a COD order forward one step at a time until ""Đã giao hàng""",US-M9-01 Order status and cancel (LQ-80),25,Nguyen Thong,195210,Passed,2026-12-25 11:36:58,"1. Data check: run the SQL in DBeaver
+2. Admin opens the order and sets the next status
+3. Customer refreshes the order page
+4. Admin sets the next 3 statuses one at a time (F5 on the customer page after each)
+5. Check the history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261225-002') ORDER BY o.""orderCode"";
+2. Order: ORD-20261225-002 (admin → ""Đơn hàng"" → search the code → ""Xem"") · Menu ""Chọn trạng thái mới…"": ""Đã xác nhận"" → ""Cập nhật""
+3. Order: ORD-20261225-002 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+4. Order: ORD-20261225-002 · Statuses in order: ""Đang đóng gói"" → ""Đang giao hàng"" → ""Đã giao hàng""
+5. SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261225-002' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast success; badge ""Đã xác nhận""; history ""Chờ xử lý → Đã xác nhận""
+3. Progress bar shows ""Đã xác nhận"" with its time
+4. After each update both pages show the new status; no step skipped
+5. 4 new rows: PENDING→CONFIRMED, CONFIRMED→PACKAGING, PACKAGING→SHIPPING, SHIPPING→DELIVERED; createdAt increasing
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. stockQuantity = 21
+2. 
+3. 
+4. 
+5. ",,,High,Critical,Manual,Functional,"LQ-80-AC1,tech-st,positive",false,
+220,"Verify delivering a member COD order saves the delivery date, marks it paid and informs the customer",US-M9-01 Order status and cancel (LQ-80),25,Nguyen Thong,226582,Passed,2026-12-25 11:40:46,"1. Data check: run the SQL in DBeaver
+2. Admin moves the order to ""Đang giao hàng""
+3. Check the order in DBeaver
+4. Admin sets ""Đã giao hàng""
+5. Check the order in DBeaver again
+6. Open qa_a Gmail and the qa_a bell
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261225-003') ORDER BY o.""orderCode"";
+2. Order: ORD-20261225-003 (admin → ""Đơn hàng"" → search the code → ""Xem"") · ""Đã xác nhận"" → ""Đang đóng gói"" → ""Đang giao hàng""
+3. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261225-003';
+4. Order: ORD-20261225-003 · ""Đã giao hàng"" → ""Cập nhật""
+5. SELECT o.""orderCode"", o.status, o.""deliveredAt"", p.method, p.status AS pay_status, o.""internalNotes"" FROM orders o LEFT JOIN payments p ON p.""orderId"" = o.id WHERE o.""orderCode"" = 'ORD-20261225-003';
+6. Mailbox: Gmail of qa_a
+","1. 1 row(s), every status = PENDING. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Badge ""Đang giao hàng""
+3. deliveredAt NULL, method COD, pay_status PENDING
+4. Payment card ""Đã thanh toán"" and ""Giao thành công: <time>""
+5. deliveredAt = now (UTC, 7 h behind VN); pay_status PAID
+6. Email ""Linea Jewelry — Đơn hàng ORD-20261225-003 đã giao thành công""; notification ""Đơn hàng #ORD-20261225-003 đã giao thành công""
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. stockQuantity = 21
+2. 
+3. 
+4. 
+5. 
+6. ",,,High,Critical,Manual,Functional,"LQ-80-AC3,tech-st,positive",false,
+222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use",US-M9-01 Order status and cancel (LQ-80),25,Nguyen Thong,1176179,Passed,2026-12-25 11:33:35,"1. Data check: run the SQL in DBeaver (2 queries)
+2. Customer cancels the order
+3. Check stock, voucher and history in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""voucherId"" IS NOT NULL AS has_voucher, oi.quantity, pv.""stockQuantity"" FROM orders o JOIN order_items oi ON oi.""orderId"" = o.id LEFT JOIN product_variants pv ON pv.id = oi.""variantId"" WHERE o.""orderCode"" IN ('ORD-20261225-005') ORDER BY o.""orderCode""; SELECT v.code, v.""usedCount"", (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS usage_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-005';
+2. Order: ORD-20261225-005 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Hủy đơn"" · Reason: ""Tôi đổi ý không muốn mua nữa"" · ""Có, hủy đơn""
+3. SELECT sku, ""stockQuantity"" FROM product_variants WHERE sku = 'VTB-001-36-SILV'; SELECT v.code, v.""usedCount"", (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS usage_rows FROM orders o JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-005'; SELECT h.""fromStatus"", h.""toStatus"", u.username AS actor, h.note, h.""createdAt"" FROM order_status_history h JOIN orders o ON o.id = h.""orderId"" LEFT JOIN users u ON u.id = h.""changedBy"" WHERE o.""orderCode"" = 'ORD-20261225-005' ORDER BY h.""createdAt"";
+","1. 1 row(s), every status = PENDING, has_voucher = true. Write stockQuantity in the comment as S. If not: mark Blocked, tell the mentor, do not change data. Second result: usage_rows = 1; write usedCount as U.
+2. Badge ""Đã hủy""; ""Hủy đơn"" button gone
+3. stockQuantity = S + 1; usedCount = U − 1; usage_rows = 0; last history row PENDING→CANCELLED, actor qa_a
+","1. Passed
+2. Passed
+3. Passed
+","1. stockQuantity = 20<br/>usedCount = 7
+2. 
+3. stockQuantity = 21<br/>usedCount = 6",,,High,Critical,Manual,Functional,"LQ-80-AC4,LQ-80-AC6,tech-st,positive",false,
+234,Verify the approve form proposes the order total without the shipping fee,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,190368,Passed,2026-12-25 11:43:49,"1. Data check: run the SQL in DBeaver
+2. Admin opens ""Duyệt yêu cầu"" and reads the amount
+3. Close the form without approving
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261225-002';
+2. Request of order ORD-20261225-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu""
+3. Button ""Hủy bỏ""
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. The field shows 1600000 (1630000 - 30000)
+3. Status is still ""Chờ duyệt""
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Major,Manual,Functional,"LQ-99-AC3,tech-dt,positive",false,
+235,Verify an amount 1đ above the maximum refund is refused,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,279000,Passed,2026-12-25 11:48:30,"1. Data check: run the SQL in DBeaver
+2. Admin approves with max + 1. Read the number in the field before you click
+3. Only if step 2 was refused: approve with the maximum. If step 2 was accepted: mark step 2 Failed and skip this step
+4. Admin refunds max + 1. Read the number in the field before you click
+5. Check the saved amount in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261225-002';
+2. Request of order ORD-20261225-002 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 1600001 → ""Duyệt yêu cầu""
+3. Amount: 1600000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 1600001 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. SELECT r.status, r.""refundAmount"" FROM return_requests r JOIN orders o ON o.id = r.""orderId"" WHERE o.""orderCode"" = 'ORD-20261225-002';
+","1. 1 row: status RETURN_REQUESTED, max_refund 1600000, requests = PENDING. If not: mark Blocked, tell the mentor, do not change data.
+2. Refused with a message about the maximum; status stays ""Chờ duyệt""
+3. Status ""Đã duyệt""
+4. Refused with a message about the maximum; status stays ""Đã duyệt""
+5. refundAmount is never above 1600000
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. 
+2. 
+3. 
+4. 
+5. ",ORD-20261225-002 was approved with 160000 by mistake (typing error). Repeated on ORD-20261225-010 with 1600000.,,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-bva,negative",false,
+236,Verify a full refund at the maximum amount for an order with a voucher,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,252964,Passed,2026-12-25 11:52:44,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin approves with the maximum
+4. Admin refunds the maximum by bank transfer
+5. Customer presses F5 on the order page
+6. Open the qa_a mailbox
+7. Check order, payment and voucher in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261225-003';
+2. Order: ORD-20261225-003 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Không đúng màu mong muốn"" · no photo → send
+3. Request of order ORD-20261225-003 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Duyệt yêu cầu"" → amount: 750000 → ""Duyệt yêu cầu""
+4. ""Hoàn tiền"" → amount: 750000 · method ""Chuyển khoản ngân hàng"" → ""Hoàn tiền""
+5. Order: ORD-20261225-003 (qa_a → ""Đơn hàng của tôi"" → click the code) · press F5
+6. Gmail of qa_a · search ORD-20261225-003
+7. SELECT o.status, p.status AS pay_status, v.code, (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN vouchers v ON v.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-003';
+","1. 1 row: status DELIVERED, total 780000, ship 30000, max_refund 750000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. Toast ""Đã duyệt yêu cầu đổi trả""; status ""Đã duyệt""; amount 750,000
+4. Toast ""Đã hoàn tiền thành công""; status ""Hoàn tất""; method ""Chuyển khoản ngân hàng""
+5. Badge ""Đã trả hàng""; no ""Yêu cầu đổi trả"" button (grey timeline = LQ-75, do not log again)
+6. 2 emails for this order: approved, then refund completed; both say 750.000đ; the second one says bank transfer
+7. RETURNED, REFUNDED, QA_PCT50, voucher_uses = 1 (not given back, D56)
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+7. Passed
+","1. stock = 19
+2. 
+3. 
+4. 
+5. 
+6. 
+7. ",,,High,Critical,Manual,Functional,"LQ-99-AC3,LQ-99-AC5,tech-st,positive",false,
+239,Verify a request can be rejected only with a reason of at least 5 characters,US-M10-01 Return and refund (LQ-99),26,Nguyen Thong,543382,Passed,2026-12-25 12:06:34,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin enters a 4-character reason
+4. Admin enters a 5-character reason and confirms
+5. Open the qa_a mailbox
+6. Check order, payment and stock in DBeaver
+","1. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261225-006';
+2. Order: ORD-20261225-006 (qa_a → ""Đơn hàng của tôi"" → click the code) · ""Yêu cầu đổi trả"" → reason: ""Đổi ý không mua nữa"" · no photo → send
+3. Request of order ORD-20261225-006 (admin → ""Yêu cầu đổi trả"" → search the code → ""Xem chi tiết""; newest one if there are two) → ""Từ chối"" → reason: abcd
+4. Reason: abcde → ""Xác nhận từ chối""
+5. Gmail of qa_a · search ORD-20261225-006
+6. SELECT o.id, o.""orderCode"", o.status, o.""deliveredAt"", o.""totalAmount"" AS total, o.""shippingFee"" AS ship, GREATEST(o.""totalAmount"" - o.""shippingFee"", 0) AS max_refund, p.status AS pay_status, v.sku, v.""stockQuantity"" AS stock, (SELECT string_agg(r.status::text, ', ' ORDER BY r.""createdAt"") FROM return_requests r WHERE r.""orderId"" = o.id) AS requests FROM orders o JOIN payments p ON p.""orderId"" = o.id JOIN order_items i ON i.""orderId"" = o.id JOIN product_variants v ON v.id = i.""variantId"" WHERE o.""orderCode"" = 'ORD-20261225-006';
+","1. 1 row: status DELIVERED, total 1630000, ship 30000, max_refund 1600000, pay_status PAID, requests empty. Write stock in the comment as S. If not: mark Blocked, tell the mentor, do not change data.
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. ""Xác nhận từ chối"" cannot be clicked
+4. Toast ""Đã từ chối yêu cầu đổi trả""; status ""Đã từ chối""
+5. 1 email says the request was not accepted, reason ""abcde""
+6. status DELIVERED, pay_status PAID, requests = REJECTED, stock = S
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+","1. stock = 23
+2. 
+3. 
+4. 
+5. 
+6. stock = 23 (same as step 1)",,,High,Major,Manual,Functional,"LQ-99-AC4,tech-bva,positive",false,
+154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",US-M6-01 Place a COD order (LQ-45),19,Nguyen Thong,532960,Passed,2026-12-25 11:09:14,"1. Open checkout and write down 'Tạm tính', 'Vận chuyển', 'Tổng cộng' and the amount on the button
+2. Fill in all fields with {valid_form} (phone {valid_phone}), choose COD, click 'Hoàn tất đơn hàng'
+3. Run SQL-1 in DBeaver
+","1. 
+2. 
+3. 
+","1. Vận chuyển = 30,000; Tổng cộng = Tạm tính + 30,000; button shows the same total
+2. 
+3. subtotal, shippingFee, totalAmount of the new order = the amounts written down; discountAmount = 0
+","1. Passed
+2. Passed
+3. Passed
+","1. 
+2. 
+3. ",,,High,Critical,Manual,Functional,"LQ-45-AC3,tech-data,positive",false,
+248,Verify the full amount paid can be refunded for an order with a free-shipping voucher,S4 Regression - final run,27,Nguyen Thong,342899,Passed,2026-12-25 11:57:51,"1. Data check: run the SQL in DBeaver
+2. Customer sends a return request
+3. Admin opens ""Duyệt yêu cầu"" and reads the form
+4. Admin types max + 1
+5. Admin approves the maximum
+6. Admin opens ""Hoàn tiền"" and types max + 1
+7. Admin refunds the maximum
+8. Run the same SQL again
+","1. SELECT o.""orderCode"", o.status, p.status AS pay, o.""totalAmount"" AS max_refund, vo.code AS voucher, (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses, (SELECT string_agg(r.status::text || ' ' || COALESCE(r.""refundAmount""::text, ''), ', ') FROM return_requests r WHERE r.""orderId"" = o.id) AS request FROM orders o JOIN payments p ON p.""orderId"" = o.id LEFT JOIN vouchers vo ON vo.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-004';
+2. Order ORD-20261225-004 · ""Yêu cầu đổi trả"" · reason: ""Không vừa cỡ"" · no photo
+3. Admin → ""Yêu cầu đổi trả"" → search ORD-20261225-004 → ""Xem chi tiết"" → ""Duyệt yêu cầu""
+4. Amount: 800001
+5. Amount: 800000
+6. Amount: 800001 · method ""Chuyển khoản ngân hàng""
+7. Amount: 800000 · method ""Chuyển khoản ngân hàng""
+8. SELECT o.""orderCode"", o.status, p.status AS pay, o.""totalAmount"" AS max_refund, vo.code AS voucher, (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses, (SELECT string_agg(r.status::text || ' ' || COALESCE(r.""refundAmount""::text, ''), ', ') FROM return_requests r WHERE r.""orderId"" = o.id) AS request FROM orders o JOIN payments p ON p.""orderId"" = o.id LEFT JOIN vouchers vo ON vo.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-004';
+","1. DELIVERED, PAID, max_refund 800000, voucher QA_SHIP, request empty. If not: mark Blocked and tell the mentor
+2. Toast ""Yêu cầu đổi trả đã được gửi…""
+3. The amount field shows 800000 and the hint says the maximum is 800.000
+4. A red message appears and the approve button cannot be clicked
+5. Status ""Đã duyệt""
+6. A red message appears and the refund button cannot be clicked
+7. Toast ""Đã hoàn tiền thành công""; status ""Hoàn tất""
+8. RETURNED, REFUNDED, voucher_uses 1 (not given back, D56), request COMPLETED 800000
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+7. Passed
+8. Passed
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. ",,,High,Critical,Manual,Regression,"LQ-99-AC3,LQ-99-AC5,regression,tech-bva",false,
+249,Verify the cost price is hidden from visitors and customers but visible to ADMIN and STAFF,S4 Regression - final run,27,Nguyen Thong,706784,Passed,2026-12-25 12:18:19,"1. Visitor (not signed in) calls the public APIs and searches each response for costPrice
+2. Visitor sorts the list by cost price
+3. Customer opens an own order and searches the API response for costPrice
+4. Admin opens the product form, then closes it without saving
+5. Staff opens the same form, then closes it without saving
+","1. http://localhost:3001/api/products?limit=50 · http://localhost:3001/api/products/slug/lac-tay-bac-dinh-da-060275 · http://localhost:3001/api/products/related/lac-tay-bac-dinh-da-060275 · http://localhost:3001/api/products/cmxmy13vp0003zuqgnzotcq0r/variants · http://localhost:3001/api/materials · http://localhost:3001/api/sizes
+2. http://localhost:3001/api/products?limit=50&sort=costPrice:asc compared with http://localhost:3001/api/products?limit=50
+3. qa_a → order ORD-20261225-002 · DevTools → Network → request named with the order id → Response
+4. Admin → ""Sản phẩm"" → edit ""Lắc tay Bạc đính đá 060275""
+5. Sign in as staff, same product
+","1. costPrice is found 0 times in all 6 responses
+2. Same order in both lists: the sort value is ignored, so nobody can guess which product is cheaper to buy in
+3. costPrice is found 0 times
+4. The cost price field shows 400000
+5. The cost price field shows 400000
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+","1. 
+2. 
+3. 
+4. 
+5. ",,,High,Major,Manual,Regression,"LQ-103,regression,security,tech-dt",false,
+250,Verify hidden products are not returned by the public product API,S4 Regression - final run,27,Nguyen Thong,265300,Passed,2026-12-25 12:22:46,"1. Ask the public list for hidden products
+2. Ask with a status that does not exist
+3. Open the hidden product by id, by slug and by its variants
+4. Admin filters the product list by hidden status
+","1. http://localhost:3001/api/products?status=INACTIVE
+2. http://localhost:3001/api/products?status=abc
+3. http://localhost:3001/api/products/by-id/cmx5tbtmw001izucysdj5lbnb · http://localhost:3001/api/products/slug/shadowline · http://localhost:3001/api/products/cmx5tbtmw001izucysdj5lbnb/variants
+4. Admin → ""Sản phẩm"" → status filter: ""Ngưng hoạt động""
+","1. total = 8, every product has status ACTIVE
+2. Same list: total = 8
+3. 404 for all 3
+4. Hidden products, ""Shadowline"" included, are still listed for the admin
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. 
+2. 
+3. 
+4. ",,,High,Major,Manual,Regression,"LQ-107,regression,security,tech-ep",false,
+251,Verify an admin can create a voucher without a minimum order and without a usage limit,S4 Regression - final run,27,Nguyen Thong,659000,Failed,2026-12-25 12:34:10,"1. Admin fills the new voucher form and leaves 2 fields empty
+2. Click ""Lưu""
+","1. Admin → ""Mã giảm giá"" → ""Thêm mã giảm giá"" · code: QA_NOLIMIT · type: fixed amount · value: 10000 · end date: 31/12/2026 · minimum order: leave empty · maximum uses: leave empty
+2. 
+","1. No error message in the form
+2. Toast ""Đã tạo mã giảm giá""; QA_NOLIMIT is in the list with uses 0 / ∞
+","1. Failed
+2. Blocked
+","1. Web app displays ""Tạo mã giảm giá thất bại"" message.
+2. Cannot create a voucher because Step 1 failed.",See Actual result in step 1,,High,Major,Manual,Regression,"LQ-58,regression,tech-ep",false,
+251,Verify an admin can create a voucher without a minimum order and without a usage limit,S4 Regression - final run,27,Nguyen Thong,0,Retest,2026-12-25 12:58:08,"1. Admin fills the new voucher form and leaves 2 fields empty
+2. Click ""Lưu""
+","1. Admin → ""Mã giảm giá"" → ""Thêm mã giảm giá"" · code: QA_NOLIMIT · type: fixed amount · value: 10000 · end date: 31/12/2026 · minimum order: leave empty · maximum uses: leave empty
+2. 
+","1. No error message in the form
+2. Toast ""Đã tạo mã giảm giá""; QA_NOLIMIT is in the list with uses 0 / ∞
+",,,,,High,Major,Manual,Regression,"LQ-58,regression,tech-ep",false,
+251,Verify an admin can create a voucher without a minimum order and without a usage limit,S4 Regression - final run,27,Nguyen Thong,19000,Failed,2026-12-25 12:59:40,"1. Admin fills the new voucher form and leaves 2 fields empty
+2. Click ""Lưu""
+","1. Admin → ""Mã giảm giá"" → ""Thêm mã giảm giá"" · code: QA_NOLIMIT · type: fixed amount · value: 10000 · end date: 31/12/2026 · minimum order: leave empty · maximum uses: leave empty
+2. 
+","1. No error message in the form
+2. Toast ""Đã tạo mã giảm giá""; QA_NOLIMIT is in the list with uses 0 / ∞
+","1. Passed
+2. Failed
+","1. 
+2. ","Toast ""Tạo mã giảm giá thất bại"" after clicking ""Lưu"". Known bug LQ-58",,High,Major,Manual,Regression,"LQ-58,regression,tech-ep",false,
+252,Verify the admin voucher search finds a voucher that is on another page,S4 Regression - final run,27,Nguyen Thong,349000,Failed,2026-12-25 12:40:45,"1. Go to page 2 of the voucher list and write down the first code
+2. Go back to page 1, type that code in the search box
+3. Clear the search box
+","1. Admin → ""Mã giảm giá"" → page 2
+2. The code from step 1
+3. 
+","1. Page 2 has at least 1 voucher. If there is no page 2: mark Blocked
+2. The list shows that voucher
+3. Page 1 shows its vouchers again
+","1. Passed
+2. Failed
+3. Failed
+","1. 
+2. The list in web app did not display the voucher in page 1
+3. The voucher did not display as expected because it locate in page 2","See Actual result in step 2, 3",,Medium,Minor,Manual,Regression,"LQ-59,regression,tech-ep",false,
+252,Verify the admin voucher search finds a voucher that is on another page,S4 Regression - final run,27,Nguyen Thong,0,Retest,2026-12-25 12:50:05,"1. Go to page 2 of the voucher list and write down the first code
+2. Go back to page 1, type that code in the search box
+3. Clear the search box
+","1. Admin → ""Mã giảm giá"" → page 2
+2. The code from step 1
+3. 
+","1. Page 2 has at least 1 voucher. If there is no page 2: mark Blocked
+2. The list shows that voucher
+3. Page 1 shows its vouchers again
+",,,,,Medium,Minor,Manual,Regression,"LQ-59,regression,tech-ep",false,
+252,Verify the admin voucher search finds a voucher that is on another page,S4 Regression - final run,27,Nguyen Thong,135000,Failed,2026-12-25 12:52:34,"1. Go to page 2 of the voucher list and write down the first code
+2. Go back to page 1, type that code in the search box
+3. Clear the search box
+","1. Admin → ""Mã giảm giá"" → page 2
+2. The code from step 1
+3. 
+","1. Page 2 has at least 1 voucher. If there is no page 2: mark Blocked
+2. The list shows that voucher
+3. Page 1 shows its vouchers again
+","1. Passed
+2. Failed
+3. Passed
+","1. 
+2. The list did not show that voucher in search box (i copy from page 2)
+3. ",See Actual result in step 2,,Medium,Minor,Manual,Regression,"LQ-59,regression,tech-ep",false,

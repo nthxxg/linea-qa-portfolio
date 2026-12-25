@@ -24,7 +24,7 @@
 | **Rule** (gạch đầu dòng) | Username tối thiểu 3 ký tự |
 
 **Story tốt theo INVEST:** Independent · Negotiable · Valuable · Estimable · Small · **Testable**.
-👉 Với tester, chữ **T** là quan trọng nhất. Nếu bạn không viết được expected result cho một AC, AC đó chưa đủ rõ.
+Với tester, chữ **T** là quan trọng nhất. Nếu bạn không viết được expected result cho một AC, AC đó chưa đủ rõ.
 
 ## 3. Bảy loại lỗi cần săn trong tài liệu
 
@@ -40,22 +40,22 @@ ISTQB §3.1.3 liệt kê các lỗi yêu cầu điển hình. Bảng dưới đ�
 | 6 | **Trạng thái / luồng phụ** | Đang ở trạng thái X (chưa xác thực, bị khoá, token hết hạn) thì hành vi là gì? Làm 2 lần thì sao? |
 | 7 | **Non-functional & bảo mật** | Thông báo lỗi có làm lộ thông tin không? Giới hạn số lần thử? Hết hạn sau bao lâu? |
 
-> 💡 **Mẹo đọc nhanh:** gạch chân mọi **con số**, mọi **tính từ** và mọi **"hoặc"**. Lỗi tài liệu thường nằm ở đúng ba chỗ đó.
+> **Mẹo đọc nhanh:** gạch chân mọi **con số**, mọi **tính từ** và mọi **"hoặc"**. Lỗi tài liệu thường nằm ở đúng ba chỗ đó.
 
 ## 4. Một câu hỏi làm rõ tốt trông thế nào
 
 Câu hỏi tốt có **4 phần**: Ngữ cảnh (dẫn nguồn) → Câu hỏi đóng → Phương án đề xuất → Ảnh hưởng tới test.
 
-❌ **Câu hỏi kém:** *"Đăng ký thì cần những gì ạ?"* (mở, không dẫn nguồn, PO phải trả lời cả trang)
+**Câu hỏi kém:** *"Đăng ký thì cần những gì ạ?"* (mở, không dẫn nguồn, PO phải trả lời cả trang)
 
-✅ **Câu hỏi tốt (ví dụ mẫu duy nhất):**
+**Câu hỏi tốt (ví dụ mẫu duy nhất):**
 > **Q1 · US-M1-01 AC3 · Loại: Contradiction**
 > **Ngữ cảnh:** AC3 ghi tài khoản chỉ đăng nhập được sau khi xác thực email. `docs/auth-system.md` §4 *Registration Flow* lại ghi API đăng ký trả về access token + refresh token ngay.
 > **Câu hỏi:** Ngay sau khi đăng ký (chưa xác thực), người dùng có được coi là **đang đăng nhập** không?
 > **Đề xuất:** (A) Không, chuyển sang trang "Kiểm tra email" · (B) Có, nhưng bị chặn các chức năng mua hàng.
 > **Ảnh hưởng:** quyết định expected result của 3–4 test case sau khi đăng ký.
 
-> 💡 **Kinh nghiệm nghề:**
+> **Kinh nghiệm nghề:**
 > - **Một câu = một vấn đề.** PO trả lời được bằng 1 dòng thì càng tốt.
 > - **Luôn dẫn nguồn** (file + mục). Không có nguồn thì câu hỏi dễ bị gạt đi như ý kiến cá nhân.
 > - **Đưa phương án.** PO bận, chọn A hay B nhanh hơn nhiều so với tự nghĩ.

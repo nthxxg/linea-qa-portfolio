@@ -19,7 +19,7 @@
 | **Test Summary Report template.xlsx** | Điền trực tiếp từ số liệu Qase + Jira | `docs/reports/S<n>_test-summary.csv` + `S<n>_defect-severity.csv` | Sprint Review |
 | **Web GUI Checklist template.xlsx** | Điền trực tiếp (không có tool) | `test-cases/gui-checklist.csv` | D9 |
 
-> 💡 **Vì sao không giữ thêm bản CSV viết tay?** Hai nơi cùng chứa một dữ liệu thì chắc chắn sẽ lệch nhau. Đây cũng là lý do PROJECT-PLAN §1 chọn Jira làm Kanban thay vì vẽ thêm Mermaid. **Một nguồn sự thật, nhiều bản export.**
+> **Vì sao không giữ thêm bản CSV viết tay?** Hai nơi cùng chứa một dữ liệu thì chắc chắn sẽ lệch nhau. Đây cũng là lý do PROJECT-PLAN §1 chọn Jira làm Kanban thay vì vẽ thêm Mermaid. **Một nguồn sự thật, nhiều bản export.**
 
 ## 2. Mang các cột của template vào Qase và Jira
 
@@ -69,7 +69,7 @@ Số liệu lấy từ Qase run và Jira, tính theo quy tắc:
 - **Tested = Passed + Failed.** Template gốc cộng cả Blocked; Test Manager quyết định Blocked là *chưa thực thi được*.
 - **Total = Tested + Blocked + Skipped + Not yet tested** · **Test Coverage = Tested / Total** · **Successful Coverage = Passed / Total**.
 - **Sửa lỗi template:** sheet Defect gốc có cột *Fatal* = `SUM(Serious:Cosmetic)` nên Total bị đếm đôi. Ở đây Fatal là số nhập tay và **Total = Fatal + Serious + Medium + Cosmetic** (Fatal = S1 · Serious = S2 · Medium = S3 · Cosmetic = S4).
-- 💡 **Bài học:** template cũng là một *work product*, nên phải review (static testing) trước khi dùng.
+- **Bài học:** template cũng là một *work product*, nên phải review (static testing) trước khi dùng.
 
 ### 2.5 GUI checklist — `gui-checklist.csv`
 Một dòng = 1 checkpoint (tiếng Anh), 4 cột: **01 Home · 02 Category · 03 Product detail · 04 Sign-in + Register forms (M1)** (cột 04 chỉ điền dòng form, còn lại N/A; theo Test Plan §5.2.4). Câu hỏi dạng "… allowed?" thì `No` là mô tả sự thật, ghi "Observed fact" ở Remarks. Điền `Yes`, `No` hoặc `N/A`. Mỗi `No` phải có bug trên Jira hoặc lý do ở Remarks. Checkpoint lỗi thời ghi `N/A` kèm lý do, **không xoá**.

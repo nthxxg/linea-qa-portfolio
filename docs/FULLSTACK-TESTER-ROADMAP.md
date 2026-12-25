@@ -20,14 +20,14 @@
 ### 0.2 Chia việc
 | Việc | Claude (Mentor + AI engineer) | Thong (QA điều phối AI) |
 |---|---|---|
-| Story, AC, câu hỏi làm rõ, trả lời PO | ✅ soạn hết | Đọc walkthrough, **giải thích lại** 2 điểm |
-| Test case (Qase CSV import), kỹ thuật EP/BVA/DT/ST | ✅ soạn hết | **Review** theo checklist, ghi ≥ 3 phát hiện, import Qase |
-| Chạy test trên app, quan sát | Hướng dẫn từng bước | ✅ **tự chạy**, chụp bằng chứng |
-| Bug report | Nháp từ ghi chú/ảnh của Thong | ✅ **xác nhận tái hiện**, chốt severity, log Jira |
-| Postman, SQL, Playwright, CI | ✅ viết hết, có comment | **Chạy, đọc hiểu, sửa 1 lỗi** mỗi bài |
-| Test Plan, Summary Report, Go/No-Go | ✅ soạn | Duyệt số liệu, **ký quyết định** |
-| AI QA harness (`.claude/` skill + agent) | ✅ dựng cùng (Sprint 3) | Dùng thật, ghi "AI sai ở đâu" |
-| Luyện phỏng vấn | Ra đề, chấm | ✅ **làm tay, không AI** |
+| Story, AC, câu hỏi làm rõ, trả lời PO | soạn hết | Đọc walkthrough, **giải thích lại** 2 điểm |
+| Test case (Qase CSV import), kỹ thuật EP/BVA/DT/ST | soạn hết | **Review** theo checklist, ghi ≥ 3 phát hiện, import Qase |
+| Chạy test trên app, quan sát | Hướng dẫn từng bước | **tự chạy**, chụp bằng chứng |
+| Bug report | Nháp từ ghi chú/ảnh của Thong | **xác nhận tái hiện**, chốt severity, log Jira |
+| Postman, SQL, Playwright, CI | viết hết, có comment | **Chạy, đọc hiểu, sửa 1 lỗi** mỗi bài |
+| Test Plan, Summary Report, Go/No-Go | soạn | Duyệt số liệu, **ký quyết định** |
+| AI QA harness (`.claude/` skill + agent) | dựng cùng (Sprint 3) | Dùng thật, ghi "AI sai ở đâu" |
+| Luyện phỏng vấn | Ra đề, chấm | **làm tay, không AI** |
 
 ### 0.3 Vòng lặp mỗi module (thay §3 cũ)
 | # | Bước | Ai | Đầu ra |
@@ -83,12 +83,12 @@ Linea có đúng các tầng đó:
 
 | Mức | Tầng / kỹ năng | Nghĩa là |
 |---|---|---|
-| 🟢 **Sâu** (làm được khi phỏng vấn live) | Yêu cầu · UI manual · API (Postman) · Data (SQL) · Quy trình (Jira, bug) | Tự làm từ đầu, giải thích được vì sao |
-| 🟡 **Biết làm** | Playwright cơ bản · CI | Viết và đọc được 5–8 test, sửa được khi đỏ |
-| ⚪ **Đã demo** | Performance · Security · Accessibility | Đã chạy 1 lần, nói được KPI/kết quả, không đi sâu |
-| ❌ **Không học** | Mobile, visual regression, chaos, IoT/blockchain | Không xuất hiện trong JD intern/fresher |
+| **Sâu** (làm được khi phỏng vấn live) | Yêu cầu · UI manual · API (Postman) · Data (SQL) · Quy trình (Jira, bug) | Tự làm từ đầu, giải thích được vì sao |
+| **Biết làm** | Playwright cơ bản · CI | Viết và đọc được 5–8 test, sửa được khi đỏ |
+| **Đã demo** | Performance · Security · Accessibility | Đã chạy 1 lần, nói được KPI/kết quả, không đi sâu |
+| **Không học** | Mobile, visual regression, chaos, IoT/blockchain | Không xuất hiện trong JD intern/fresher |
 
-> 💡 **Kinh nghiệm nghề:** Khi phỏng vấn fresher, người ta hiếm khi hỏi bạn *biết bao nhiêu tool*. Họ hay hỏi *"bug này bạn tìm ở tầng nào, chứng minh bằng gì"*. Ví dụ: tổng tiền trên UI sai → gọi API xem response đúng không → query DB xem dữ liệu lưu đúng không. Trả lời được câu đó là đã "full-stack" ở mức fresher.
+> **Kinh nghiệm nghề:** Khi phỏng vấn fresher, người ta hiếm khi hỏi bạn *biết bao nhiêu tool*. Họ hay hỏi *"bug này bạn tìm ở tầng nào, chứng minh bằng gì"*. Ví dụ: tổng tiền trên UI sai → gọi API xem response đúng không → query DB xem dữ liệu lưu đúng không. Trả lời được câu đó là đã "full-stack" ở mức fresher.
 
 ---
 
@@ -110,7 +110,7 @@ Tổng hợp từ tin tuyển intern/fresher/junior tester năm 2026 (ITviec, To
 | Kinh nghiệm test **e-commerce** | Điểm cộng | Toàn bộ dự án Linea | — |
 | JMeter/k6, security | Hiếm ở mức fresher | `perf/` 1 báo cáo nhỏ | S3 (nửa ngày) |
 
-> 💡 **Kinh nghiệm nghề:** Nhiều công ty outsource ở VN nhận test case và bug report bằng **tiếng Anh**. Viết bằng tiếng Anh ngay từ S1 vừa luyện ngoại ngữ, vừa giúp portfolio đọc được với cả công ty nước ngoài. Câu ngắn, thì hiện tại: *"Login fails with valid credentials after password reset."*
+> **Kinh nghiệm nghề:** Nhiều công ty outsource ở VN nhận test case và bug report bằng **tiếng Anh**. Viết bằng tiếng Anh ngay từ S1 vừa luyện ngoại ngữ, vừa giúp portfolio đọc được với cả công ty nước ngoài. Câu ngắn, thì hiện tại: *"Login fails with valid credentials after password reset."*
 
 ---
 
@@ -138,7 +138,7 @@ Mỗi module M1, M5, M6, M8, M9 đi đúng 9 bước này. Đây là **phần qu
 | Tôi có, AI thiếu | Rate limit 10 lần/15 phút | AI không đọc ERROR-CODES.md | AI chỉ biết những gì mình đưa cho nó |
 | AI sai | AI cho mật khẩu 6 ký tự là hợp lệ | AI đoán, spec ghi 8 | **Luôn kiểm chứng AI bằng spec** |
 
-> 💡 **Vì sao viết trước rồi mới hỏi AI?** Nếu hỏi AI trước, bạn sẽ bị "neo" vào bản của AI và không luyện được tư duy. Nhà tuyển dụng cũng hay hỏi: *"AI viết test case được rồi, công ty cần bạn làm gì?"* Câu trả lời nằm ngay trong bảng này: bạn là người **kiểm chứng và lấp lỗ hổng**.
+> **Vì sao viết trước rồi mới hỏi AI?** Nếu hỏi AI trước, bạn sẽ bị "neo" vào bản của AI và không luyện được tư duy. Nhà tuyển dụng cũng hay hỏi: *"AI viết test case được rồi, công ty cần bạn làm gì?"* Câu trả lời nằm ngay trong bảng này: bạn là người **kiểm chứng và lấp lỗ hổng**.
 
 ---
 

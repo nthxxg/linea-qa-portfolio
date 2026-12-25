@@ -1,6 +1,6 @@
 # M1 · Auth — User Stories & Acceptance Criteria (v1.2, baselined)
 
-> **Tác giả:** PO Linea (Mentor) · **Jira:** LQ-14 · **Trạng thái:** 🟢 *Baselined, sẵn sàng thiết kế test*
+> **Tác giả:** PO Linea (Mentor) · **Jira:** LQ-14 · **Trạng thái:** *Baselined, sẵn sàng thiết kế test*
 > **Test basis:** `docs/api-specification/02-auth.md` (chính thức) · `ERROR-CODES.md` §2 · `docs/auth-system.md` (thiết kế, đang chờ cập nhật theo quyết định PO)
 > **Use case:** UC01 Đăng ký tài khoản · UC02 Đăng nhập (`ENDPOINT-TO-UC.md`)
 > **Quyết định của PO:** `docs/clarifications/M1-auth.md` (Q0–Q11) và `docs/walkthroughs/W1-m1-test-design.md` §6 (O1–O3). Mỗi chỗ thay đổi ghi `[Qn]` / `[On]`.

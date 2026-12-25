@@ -1,35 +1,35 @@
 # Learning Log
 
-## 📅 D0 – Onboarding (01–02/12/2026) · Jira LQ-9
-- ✅ **Đã xong:** Git/SSH/gh · repo `linea-qa-portfolio` (Public + ruleset `protect-main`) · Jira (4 epic, 4 sprint, 10 task) · Qase (LINEA, 7 suite) · app chạy trên DB test `linea_test`
-- 📦 **Sản phẩm:** github.com/nthxxg/linea-qa-portfolio · Jira `LQ` · Qase `LINEA`
-- 🧪 **Test đã chạy:** C8 push thẳng lên `main` → bị chặn (GH013) ✅ PASS · Smoke test E7 (trang chủ, login admin, thêm giỏ hàng) ✅ PASS
-- 🐞 **Bug mới:** 0 (1 lỗi cấu hình: ruleset không có hiệu lực khi repo Private)
-- 🧠 **Học được:**
+## D0 – Onboarding (01–02/12/2026) · Jira LQ-9
+- **Đã xong:** Git/SSH/gh · repo `linea-qa-portfolio` (Public + ruleset `protect-main`) · Jira (4 epic, 4 sprint, 10 task) · Qase (LINEA, 7 suite) · app chạy trên DB test `linea_test`
+- **Sản phẩm:** github.com/nthxxg/linea-qa-portfolio · Jira `LQ` · Qase `LINEA`
+- **Test đã chạy:** C8 push thẳng lên `main` → bị chặn (GH013), PASS · Smoke test E7 (trang chủ, login admin, thêm giỏ hàng): PASS
+- **Bug mới:** 0 (1 lỗi cấu hình: ruleset không có hiệu lực khi repo Private)
+- **Học được:**
   - "Ruleset created" ≠ "đang hoạt động" → kiểm chứng hành vi (verify behavior, not status)
   - Epic ≠ Sprint ≠ Task; thêm thẻ vào sprint đang chạy = scope change
   - Test Environment: `linea_test` (TEST, được phá, reset tuỳ ý) ≠ Neon (giữ sạch để demo). Lý do: test có tính phá huỷ, cần lặp lại được (repeatable), cần cô lập (isolation)
   - Smoke test = kiểm tra build đủ ổn định trước khi test sâu
-- 🔀 **Git:** `git init` vs `clone` · `.gitignore` trước commit đầu · `git status -uall` · `git check-ignore -v` · `git stash` / `git reset --hard origin/main` (`--hard` xoá cả thay đổi chưa commit → luôn `git status` trước lệnh phá huỷ)
-- 🚧 **Vướng mắc:** `pbcopy` thiếu `<` · repo bị tạo Private · gõ nhầm `git status pop` (đúng: `git stash pop`)
-- 🔧 **Đổi môi trường** (trong `backend/`):
+- **Git:** `git init` vs `clone` · `.gitignore` trước commit đầu · `git status -uall` · `git check-ignore -v` · `git stash` / `git reset --hard origin/main` (`--hard` xoá cả thay đổi chưa commit → luôn `git status` trước lệnh phá huỷ)
+- **Vướng mắc:** `pbcopy` thiếu `<` · repo bị tạo Private · gõ nhầm `git status pop` (đúng: `git stash pop`)
+- **Đổi môi trường** (trong `backend/`):
   ```bash
   cp .env.test.local .env      # làm việc QA (mặc định từ nay)
   cp .env.neon.local .env      # chỉ khi thật sự cần database Neon
   ```
-- ➡️ **Tiếp theo:** D1 (LQ-13): 7 nguyên tắc kiểm thử + STLC
-## 📅 D1 – Testing fundamentals (02/12/2026) · Jira LQ-13
-- ✅ **Đã xong:** Đóng D0 (PR #1, #2) · đổi key `LQA` → `LQ` trong docs · tài liệu `docs/d1-testing-fundamentals.md` (7 nguyên tắc, STLC, defect clustering áp vào Linea)
-- 🧪 **Phát hiện thực tế:** repo app chỉ có 1 file test placeholder; cụm lỗi tập trung ở logic tiền (giá, checkout, voucher, doanh thu)
-- 🧠 **Học được:**
+- **Tiếp theo:** D1 (LQ-13): 7 nguyên tắc kiểm thử + STLC
+## D1 – Testing fundamentals (02/12/2026) · Jira LQ-13
+- **Đã xong:** Đóng D0 (PR #1, #2) · đổi key `LQA` → `LQ` trong docs · tài liệu `docs/d1-testing-fundamentals.md` (7 nguyên tắc, STLC, defect clustering áp vào Linea)
+- **Phát hiện thực tế:** repo app chỉ có 1 file test placeholder; cụm lỗi tập trung ở logic tiền (giá, checkout, voucher, doanh thu)
+- **Học được:**
   - Error → Defect → Failure → Root cause; tester báo *failure*, không đoán dòng code
   - Không bao giờ nói "không có bug", mà nói "trong phạm vi X chưa phát hiện lỗi S1/S2"
   - Số liệu là tín hiệu: phải làm sạch dữ liệu (loại 9 commit chỉ dịch thông báo) và ghi rõ giới hạn
   - Tester làm việc từ **SRS / user story / acceptance criteria**, không từ source code
-- 🔀 **Git:** không commit trên `main` · cẩn thận `commit -am` và phím ↑ · sau squash merge dùng `git reset --hard origin/main` hoặc `git pull --ff-only` · đặt `--title` cho PR nhiều commit · `git rebase --abort` để thoát rebase dở dang
-- 🚧 **Vướng mắc:** commit nhầm "test: protection" lên main → PR #1 dính dòng `test` → dọn bằng PR #2
-- 🔄 **Đổi hướng:** khảo sát tin tuyển intern/fresher VN → chuyển sang học thực chiến: black-box từ user story, test case biên/âm, bug report, Postman + SQL, Playwright cơ bản, AI-assisted testing, luyện phỏng vấn
-- ➡️ **Tiếp theo:** 03/12 · PO giao user story + AC cho M1 Auth → gửi câu hỏi làm rõ → viết test case
+- **Git:** không commit trên `main` · cẩn thận `commit -am` và phím ↑ · sau squash merge dùng `git reset --hard origin/main` hoặc `git pull --ff-only` · đặt `--title` cho PR nhiều commit · `git rebase --abort` để thoát rebase dở dang
+- **Vướng mắc:** commit nhầm "test: protection" lên main → PR #1 dính dòng `test` → dọn bằng PR #2
+- **Đổi hướng:** khảo sát tin tuyển intern/fresher VN → chuyển sang học thực chiến: black-box từ user story, test case biên/âm, bug report, Postman + SQL, Playwright cơ bản, AI-assisted testing, luyện phỏng vấn
+- **Tiếp theo:** 03/12 · PO giao user story + AC cho M1 Auth → gửi câu hỏi làm rõ → viết test case
 
 ## D2 · 03/12/2026
 - Done: LQ-15 Test Plan v1.0.1 + templates (PR #5) · LQ-14 M1 static review, story v1.1 (PR #6) · LQ-23 working model v4 (PR #7) · Jira re-plan Sprint 1
@@ -176,5 +176,17 @@
 - Done: LQ-86 Newman in CI (PR #34). A GitHub job runs the Cart, Checkout and Voucher collections on a new database and is red only for a failure that is not a known open bug (D64). First run green in 1m 6s: 34 requests, 56 checks, 12 failed, all known. The log then showed 4 false green checks (O02, O03, O04, V10): they passed although the API answered 201. After the fix: 40 passed / 16 failed, the same 8 open bugs, no new bug
 - Decided: LQ-103 and LQ-107 are fixed on 26/12 (D65); the sprint ends on 30/12 (D66)
 - Learned (LQ-86): a green job does not prove that every check is right; check the status code first, then the error text
-- Environment changes: no test orders or stock changes on the local test DB; k6 only reads the product list, and the CI job uses its own database
-- Next: fix and retest LQ-103 + LQ-107, then README and 3 bug stories (LQ-83)
+- Done (afternoon, Dev role, one day early): LQ-103 and LQ-107 fixed in the app repo (app PR #5, Claude Code; plan and code reviewed before the test). The same leak was in more places than the report said (product detail, related products, variants, materials, sizes, the customer's own orders), so the cost price is now hidden by default and only ADMIN and STAFF receive it. Manual checks T1–T4 passed. API (Newman) and E2E (Playwright) run again on the new app: both green
+- Found in the retest: LQ-108 (public materials API shows data of hidden products, sev-major) and LQ-109 (customer can read the internal note of the shop, sev-minor). Both stay in the Backlog
+- Done: first version of the README and 3 bug stories (LQ-83); final numbers on 28/12
+- Learned (fix): confirmation test = the broken place works now; regression test = the other places still work. A merge in the app repo does not start the QA workflows: use Run workflow
+- Environment changes (test DB, local): order ORD-20261225-001 placed and cancelled by qa_a, 1 item, stock goes back. k6 only reads the product list, and the CI jobs use their own database
+- Decided (D67): the remaining work goes LQ-87 → LQ-89 → LQ-83 → LQ-84 → LQ-88
+- Run #9 preparation: the data check found no usable delivered order and 2 expired vouchers. Thong moved the end date of QA_PCT50 and QA_SHIP to 31/12/2026 in the admin page and placed 6 COD orders as qa_a (ORD-20261225-002 to -007). Bracelet stock 32 → 23 (9 pieces ordered). 5 new cases written (LQ-58, LQ-59, LQ-103, LQ-107, refund of a free-shipping order)
+- Done: Run #9, 14 cases, 12 passed / 2 failed (LQ-58 and LQ-59, open bugs, failure expected). LQ-90, LQ-91, LQ-103 and LQ-107 passed the retest and are Done in Jira. 7 old cases still had old order codes and were corrected in Qase before the run
+- Environment changes (Run #9): 3 more orders, ORD-20261225-008 to -010. Orders -003, -004 and -010 refunded, -005 cancelled, -006 delivered with its return rejected, -002 left approved with 160,000 (typing error, case repeated on -010). Bracelet stock at the end: 23
+- Done: final Test Summary `docs/reports/S4-summary.md`, traceability rebuilt (it now reads the regression runs too: AC 70/70 covered, 66 run)
+- Learned (Run #9): a reused case needs new data inside the case itself; an expected failure is still a result to report; a pass rate says little without the list of open risks
+- Corrected by Thong: the report called 69% a result of the whole project, but it only covers the cases we wrote. Counted from the app code: 6 of 13 modules have test cases, 23 of 55 pages were used in a test. A report must say what was not tested
+- Decided (D68): No-Go for a real release, Go for a local portfolio demo
+- Next: Sprint Review and retrospective (LQ-89)

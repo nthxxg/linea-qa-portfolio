@@ -23,13 +23,17 @@ LQ-52,Exploratory charter #2 M6 (13/12),LINEA-165,Yes
 LQ-55,Run #5,LINEA-182,Yes
 LQ-56,Run #5,LINEA-185,Yes
 LQ-57,Run #5,LINEA-194,Yes
-LQ-58,Exploratory charter M8 (14/12),,No
-LQ-59,Found during Run #5 (admin page),,No
+LQ-58,Exploratory charter M8 (14/12),LINEA-251,Yes
+LQ-59,Found during Run #5 (admin page),LINEA-252,Yes
 LQ-60,Run #5,LINEA-189,Yes
 LQ-61,Postman Checkout O01 (LQ-42),,No
 LQ-62,Postman Checkout O02 (LQ-42),,No
 LQ-63,Postman Voucher V08-V09 (LQ-42),,No
 LQ-64,Postman Voucher V10 (LQ-42),,No
+LQ-65,Retest of the LQ-35 fix (17/12),,No
+LQ-66,Retest of the LQ-35 fix (18/12),,No
+LQ-72,Found during Run #6 (19/12),,No
+LQ-73,Account lock check in Run #6 (19/12),,No
 LQ-74,Run #7,LINEA-216,Yes
 LQ-75,Exploratory charter M9 (20/12),,No
 LQ-76,Run #7,LINEA-226,Yes
@@ -47,3 +51,12 @@ LQ-96,Exploratory charter M10 (22/12),LINEA-247,Yes
 LQ-97,Exploratory charter M10 (22/12),LINEA-233,Yes
 LQ-98,Exploratory charter M10 (22/12),LINEA-238,Yes
 LQ-100,Run #8,LINEA-246,Yes
+LQ-101,Retest of the LQ-90 fix (24/12),,No
+LQ-102,Retest of the LQ-90 fix (24/12),,No
+LQ-103,Performance smoke LQ-85 (25/12),LINEA-249,Yes
+LQ-104,Performance smoke LQ-85 (25/12),,No
+LQ-105,Accessibility smoke LQ-85 (25/12),,No
+LQ-106,Accessibility smoke LQ-85 (25/12),,No
+LQ-107,Performance smoke LQ-85 (25/12),LINEA-250,Yes
+LQ-108,Retest of the LQ-103 fix (25/12),,No
+LQ-109,Retest of the LQ-103 fix (25/12),,No

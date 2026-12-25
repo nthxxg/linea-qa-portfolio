@@ -45,3 +45,7 @@ case_id,jira_bug,source
 243,LQ-94,Run #8
 246,LQ-100,Run #8
 247,LQ-96,Run #8
+249,LQ-103,Regression (Run #9)
+250,LQ-107,Regression (Run #9)
+251,LQ-58,Regression (Run #9)
+252,LQ-59,Regression (Run #9)
