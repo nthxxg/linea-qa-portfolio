@@ -1,0 +1,46 @@
+Run 3 of 3 - 25/12/2026 11:19:03
+App commit: 1d71503
+k6 v2.4.0 (commit/devel, go1.27.4, darwin/arm64)
+
+
+  █ THRESHOLDS 
+
+    checks{scenario:steady}
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{scenario:steady}
+    ✓ 'p(95)<500' p(95)=15.58ms
+
+    http_reqs{scenario:steady}
+    ✓ 'count>400' count=600
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 645     8.519114/s
+    checks_succeeded...: 100.00% 645 out of 645
+    checks_failed......: 0.00%   0 out of 645
+
+    ✓ status 200 and the list has products
+
+    HTTP
+    http_req_duration..............: med=10.57ms p(95)=15.44ms max=40.44ms count=645
+      { expected_response:true }...: med=10.57ms p(95)=15.44ms max=40.44ms count=645
+      { scenario:steady }..........: med=10.74ms p(95)=15.58ms max=40.44ms count=600
+    http_req_failed................: 0.00% 0 out of 645
+    http_reqs......................: 645   8.519114/s
+      { scenario:steady }..........: 600   7.924757/s
+
+    EXECUTION
+    iteration_duration.............: med=1.01s   p(95)=1.01s   max=1.04s   count=645
+    iterations.....................: 645   8.519114/s
+    vus............................: 10    min=0        max=10
+    vus_max........................: 10    min=10       max=10
+
+    NETWORK
+    data_received..................: 12 MB 152 kB/s
+    data_sent......................: 66 kB 866 B/s
+
+
+
+CPU usage: 1.95% user, 1.12% sys, 96.91% idle 

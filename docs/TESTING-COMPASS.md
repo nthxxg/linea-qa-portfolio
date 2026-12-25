@@ -53,7 +53,7 @@ Lỗi ở các luồng này nghĩa là **mất tiền, mất hàng hoặc mất 
 - 100% test case mức ưu tiên **P1** đã chạy · pass rate ≥ 95%
 - **0 bug S1/S2 còn Open** trên 5 luồng sống còn
 - API test và E2E chạy xanh trên CI
-- `GET /api/products`: p95 < 500ms với 50 người dùng đồng thời (giả định của PO, sẽ xem lại sau khi đo baseline)
+- `GET /api/products`: p95 < 500ms với 10 người dùng ảo trên máy local (D63, chi tiết: `perf/performance-test-plan.md`)
 - Không có lỗ hổng IDOR hay leo thang quyền (privilege escalation)
 
 ---

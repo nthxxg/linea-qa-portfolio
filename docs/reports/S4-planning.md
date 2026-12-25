@@ -41,6 +41,9 @@
 | D58 | 22/12 | M10: may a STAFF user refund money | (A) no: STAFF approves or rejects, only an ADMIN refunds · (B) yes, same as ADMIN | **(A)**, in line with M9 (STAFF cannot cancel orders) | Thong (PO) |
 | D59 | 22/12 | How to test the 7-day return limit before 27/12 | (A) change `deliveredAt` of 2 delivered test orders by SQL, only in `linea_test`, logged · (B) wait until 27/12 | **(A)**: tests both sides of the limit (M10-13) | Thong |
 | D60 | 22/12 | Fix LQ-90 (critical) and LQ-91 in this sprint | (A) yes, after Run #8, max half a day on 25/12, Dev role with Claude Code, retest in Run #9 · (B) no fix, Go/No-Go = No-Go | **(A)**; if late, LQ-86 is cut first | Thong |
+| D61 | 24/12 | Max refund of an order with a free-shipping voucher | (A) the full amount the customer paid · (B) that amount minus the shipping fee | **(A)**: the customer paid no shipping, so D50 has nothing to subtract | Thong (PO) |
+| D62 | 24/12 | Order of LQ-83 and LQ-85/86 | (A) README first, protects a Must item · (B) performance and Newman first, README written once with real results | **(B)**, possible because the LQ-90 fix was finished a day early; hard stop on the evening of 26/12 | Thong asked, mentor proposed |
+| D63 | 24/12 | LQ-85: acceptance criteria before measuring | 7 criteria, `perf/performance-test-plan.md` §3; load level: (A) 10 virtual users (Test Plan) · (B) 50 (Compass) | **All 7 approved, (A) 10 virtual users**: smoke on one local machine | Thong (PO), mentor proposed |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 
@@ -62,7 +65,12 @@ Test data: order ORD-20261219-011 (status "Yêu cầu đổi trả", pending req
 - Two return requests for one order sent at the same time
 - Photo or video as evidence: type, size, number of files
 - Approve or reject from an old page (only the refund was tried from an old page)
+- The voucher type can be edited after an order is placed, which changes the max refund of that order (read from code, rare)
 - Refund methods "Hoàn về phương thức thanh toán gốc" and "Tín dụng cửa hàng"; orders with several products
+
+## 4a. Performance + accessibility result (LQ-85, 25/12)
+
+5 of 7 criteria passed (D63). Failed: LCP on 3 pages, accessibility score on 2 of 3 pages. 5 bugs: LQ-103 to LQ-107. LQ-103 (cost price) and LQ-107 (hidden products) are visible without sign-in, so they come first if there is time for fixes. Report: [performance-report.md](../../perf/performance-report.md).
 
 ## 4b. Portfolio presentation and release (D51, LQ-83 + LQ-84)
 
@@ -70,7 +78,7 @@ Markdown and CSV stay the source files: GitHub shows them as pages and tables. W
 
 | Layer | Content | Jira | When |
 |---|---|---|---|
-| 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 25–27/12 |
+| 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 27/12, numbers 28/12 |
 | 2. GitHub Release `v1.0.0` | Test Plan and Test Summary as PDF, sanitized test reports as a zip; notes say it is the QA deliverables at that date, not a release of the app | LQ-89 | 31/12 |
 | 3. Landing page on GitHub Pages | One page with its own link for the CV; opens the sanitized HTML reports | LQ-84 | built 29/12, online after the repo is public (30/12) |
 
@@ -108,14 +116,16 @@ Epic: LQ-12.
 |---|---|
 | Tue 22/12 | Close Sprint 3, planning, Jira tasks, planning PR; M10 test data check + charter |
 | Wed 23/12 | M10 story + P1 cases |
-| Thu 24/12 | M10 Run #8, bugs, PR |
-| Fri 25/12 | README + stale docs |
-| Sat 26/12 | 3 bug stories; performance + accessibility smoke |
-| Sun 27/12 | Newman in CI |
-| Mon 28/12 | Final regression Run #9 + Test Summary + Go/No-Go |
+| Thu 24/12 | M10 Run #8, bugs, PR; LQ-90 + LQ-91 fixed (planned for 25/12) |
+| Fri 25/12 | Performance + accessibility smoke (LQ-85); Newman in CI started (LQ-86) |
+| Sat 26/12 | Newman in CI finished; stop in the evening, finished or not |
+| Sun 27/12 | README + 3 bug stories + stale docs (LQ-83) |
+| Mon 28/12 | Final regression Run #9 + Test Summary + Go/No-Go; final numbers added to the README |
 | Tue 29/12 | CV + mock interview 1; go-public checks; landing page built and previewed locally |
 | Wed 30/12 | Mock interview 2; repo public; landing page online |
 | Thu 31/12 | Retrospective, GitHub Release `v1.0.0` (buffer day) |
+
+Order changed on 24/12 after a question from Thong (D62): LQ-85 and LQ-86 come before LQ-83, so the README is written once, with their results.
 
 Cut order if late: Newman in CI → performance smoke → M10 cases (keep the charter). Checkpoint on the evening of 24/12: M10 stops there, finished or not, so the portfolio keeps its days. The "Must" items are always kept.
 

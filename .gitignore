@@ -25,3 +25,12 @@ qase-export/
 
 # Playwright example env must be committed
 !e2e/.env.example
+
+# Lighthouse CI working files (final reports go to perf/results/lighthouse/)
+.lighthouseci/
+
+# Lighthouse: 15 runs are 16 MB, keep only the median report of each page
+perf/results/lighthouse/*
+!perf/results/lighthouse/localhost--2026_12_25_04_24_03.report.html
+!perf/results/lighthouse/localhost-danh_muc_cua_hang-2026_12_25_04_24_34.report.html
+!perf/results/lighthouse/localhost-san_pham_lac_tay_bac_dinh_da_060275-2026_12_25_04_25_16.report.html
