@@ -28,7 +28,7 @@ scripts:
 
       pm.test("LQ-47: API refuses a name made only of spaces (400)", () => { pm.response.to.have.status(400); });
       pm.test("400 is about the name", () => {
-        pm.expect(pm.response.text()).to.match(/name|tên/i);
+        pm.expect(pm.response.code, "status").to.eql(400); pm.expect(pm.response.text()).to.match(/name|tên/i);
       });
     language: text/javascript
 order: 5000

@@ -29,7 +29,7 @@ scripts:
       console.log(pm.info.requestName, pm.response.code, pm.response.text());
 
       pm.test("Scope: code for another category is refused (400)", () => { pm.response.to.have.status(400); });
-      pm.test("400 is about the category scope, not stock or an invalid code", () => { pm.expect(String(pm.response.json().message)).to.not.match(/tồn kho|không hợp lệ|hết hạn/i); });
+      pm.test("400 is about the category scope, not stock or an invalid code", () => { pm.expect(pm.response.code, "status").to.eql(400); pm.expect(String(pm.response.json().message)).to.not.match(/tồn kho|không hợp lệ|hết hạn/i); });
       if (pm.response.code === 201) {
         const d = pm.response.json().data;
         const sub = d.items.reduce((s, i) => s + i.totalPrice, 0);
