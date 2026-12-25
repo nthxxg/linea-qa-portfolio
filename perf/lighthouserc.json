@@ -1,0 +1,24 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm --prefix ../../linea-accessorize-jewelry/frontend run preview -- --port 8080 --strictPort",
+      "startServerReadyPattern": "Local",
+      "url": [
+        "http://localhost:8080/",
+        "http://localhost:8080/danh-muc/cua-hang",
+        "http://localhost:8080/san-pham/lac-tay-bac-dinh-da-060275"
+      ],
+      "numberOfRuns": 5,
+      "settings": { "onlyCategories": ["performance", "accessibility"] }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["warn", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
+        "cumulative-layout-shift": ["warn", { "maxNumericValue": 0.1, "aggregationMethod": "median" }],
+        "total-blocking-time": ["warn", { "maxNumericValue": 200, "aggregationMethod": "median" }],
+        "categories:accessibility": ["warn", { "minScore": 0.9, "aggregationMethod": "median" }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": "results/lighthouse" }
+  }
+}
