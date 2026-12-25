@@ -13,12 +13,12 @@
 
 | Việc | Manager/PO (Claude) | Intern (Thong) |
 |---|---|---|
-| Đặt mục tiêu, phạm vi, ưu tiên | ✅ quyết định | góp ý |
-| Giải thích kiến thức, giao task | ✅ | |
-| Thiết kế test case, chạy test, tìm bug, viết báo cáo | review | ✅ **tự làm** |
-| Code automation | giải thích, làm mẫu, review | ✅ viết và hiểu từng dòng |
-| Quyết định severity bug | review | ✅ đề xuất |
-| Khuyến nghị Go/No-Go | duyệt | ✅ viết |
+| Đặt mục tiêu, phạm vi, ưu tiên | quyết định | góp ý |
+| Giải thích kiến thức, giao task | Có | |
+| Thiết kế test case, chạy test, tìm bug, viết báo cáo | review | **tự làm** |
+| Code automation | giải thích, làm mẫu, review | viết và hiểu từng dòng |
+| Quyết định severity bug | review | đề xuất |
+| Khuyến nghị Go/No-Go | duyệt | viết |
 
 ### 0.2 Hai nơi làm việc
 
@@ -201,14 +201,14 @@ GRN:     DRAFT → CONFIRMED   |   DRAFT → REJECTED
 
 ## 7. Roadmap v3: 4 Sprint × 30 ngày (chốt 02/12/2026)
 
-> 🧭 **Lý do đổi hướng, mô hình tester full-stack, vòng lặp 9 bước mỗi module, cách dùng template:** xem **`FULLSTACK-TESTER-ROADMAP.md`** (đọc trước).
-> 📊 Gantt, critical path, Plan vs Actual: **`PROJECT-PLAN.md`** · Bàn giao khi mở chat mới: bản trong Project `linea-qa/MENTOR-HANDOFF.md`.
+> **Lý do đổi hướng, mô hình tester full-stack, vòng lặp 9 bước mỗi module, cách dùng template:** xem **`FULLSTACK-TESTER-ROADMAP.md`** (đọc trước).
+> Gantt, critical path, Plan vs Actual: **`PROJECT-PLAN.md`** · Bàn giao khi mở chat mới: bản trong Project `linea-qa/MENTOR-HANDOFF.md`.
 
 **Nguyên tắc v3:** black-box từ `requirement/` + `docs/api-specification/` (không đọc source code) · Mentor kiêm PO · Intern tự làm khoảng 70% · mỗi module đi đủ **vòng lặp 9 bước** (ROADMAP §3) · test case và bug viết bằng **tiếng Anh** · mỗi task = 1 thẻ Jira + 1 PR.
 
-Ký hiệu: 🧠 knowledge doc ≤ 15' · ✋ **Intern tự làm** (mentor chỉ review, tối đa 1 ví dụ mẫu) · 🤖 làm cùng Claude Code (giải thích từng dòng) · 🎤 câu phỏng vấn
+Ký hiệu: [Đọc] knowledge doc ≤ 15' · [Tự làm] **Intern tự làm** (mentor chỉ review, tối đa 1 ví dụ mẫu) · [Claude Code] làm cùng Claude Code (giải thích từng dòng) · [Phỏng vấn] câu phỏng vấn
 
-### Sprint 0: Onboarding (01/12) ✅
+### Sprint 0: Onboarding (01/12), đã xong
 - [x] **D0** Git, repo QA, Jira, Qase, DB `linea_test`, app chạy local (LQ-9, PR #1, #2)
 
 ### Sprint 1: Manual cốt lõi (02–10/12) · tag `v0.1.0`
@@ -216,41 +216,41 @@ Ký hiệu: 🧠 knowledge doc ≤ 15' · ✋ **Intern tự làm** (mentor chỉ
 
 | Ngày | Việc | Kỹ thuật / kiến thức | Jira |
 |---|---|---|---|
-| [ ] **D1** 02/12 | 7 nguyên tắc + STLC (PR #3) · PR roadmap v3 · sửa Jira theo module · **M1 bước 1–2**: PO giao story/AC Đăng ký, Đăng nhập, Quên mật khẩu → ✋ câu hỏi làm rõ | ISTQB Ch1, Ch3, 4.5 | LQ-13, LQ-22, LQ-14 |
-| [ ] **D2** 03/12 | **M1 bước 3–5**: PO trả lời → ✋ test case → AI nháp → bảng gap | 🧠 EP, BVA, Error guessing (bài 04) | LQ-14 |
-| [ ] **D3** 04/12 | **M1 bước 6–7**: ✋ chạy test, log bug · **Test Plan 1–2 trang** (mentor nháp theo Test Plan Template, Intern review) | 🧠 Bug report, severity vs priority (ISTQB 5.5) | LQ-14, LQ-15 |
-| [ ] **D4** 05/12 | **M5 Giỏ hàng**: story → câu hỏi → ✋ test case → AI gap → chạy | BVA số lượng vs tồn kho | LQ-16 |
-| [ ] **D5** 06/12 | **M6 Checkout**: story → câu hỏi → ✋ test case | 🧠 Use Case testing (bài 07) + Pairwise: loại khách × thanh toán × voucher (bài 08) | LQ-17 |
-| [ ] **D6** 07/12 | **M6**: ✋ chạy test + bug · exploratory 60' theo charter (khách vãng lai) | 🧠 Exploratory testing (FST Ch2) | LQ-17 |
-| [ ] **D7** 08/12 | **M8 Voucher**: story → câu hỏi → ✋ decision table → test case → chạy | 🧠 Decision Table (bài 05) | LQ-18 |
-| [ ] **D8** 09/12 | **M9 Đơn hàng**: story → câu hỏi → ✋ chuyển trạng thái hợp lệ **và không hợp lệ** → chạy | 🧠 State Transition (bài 06) | LQ-19 |
-| [ ] **D9** 10/12 | ✋ Test Run #1 tổng hợp (regression 5 module) · Web GUI Checklist 3 trang · Test Summary Report S1 (template) · **Sprint Review 1** · tag `v0.1.0` | ISTQB 5.3 | LQ-20, LQ-21 |
+| [ ] **D1** 02/12 | 7 nguyên tắc + STLC (PR #3) · PR roadmap v3 · sửa Jira theo module · **M1 bước 1–2**: PO giao story/AC Đăng ký, Đăng nhập, Quên mật khẩu → [Tự làm] câu hỏi làm rõ | ISTQB Ch1, Ch3, 4.5 | LQ-13, LQ-22, LQ-14 |
+| [ ] **D2** 03/12 | **M1 bước 3–5**: PO trả lời → [Tự làm] test case → AI nháp → bảng gap | [Đọc] EP, BVA, Error guessing (bài 04) | LQ-14 |
+| [ ] **D3** 04/12 | **M1 bước 6–7**: [Tự làm] chạy test, log bug · **Test Plan 1–2 trang** (mentor nháp theo Test Plan Template, Intern review) | [Đọc] Bug report, severity vs priority (ISTQB 5.5) | LQ-14, LQ-15 |
+| [ ] **D4** 05/12 | **M5 Giỏ hàng**: story → câu hỏi → [Tự làm] test case → AI gap → chạy | BVA số lượng vs tồn kho | LQ-16 |
+| [ ] **D5** 06/12 | **M6 Checkout**: story → câu hỏi → [Tự làm] test case | [Đọc] Use Case testing (bài 07) + Pairwise: loại khách × thanh toán × voucher (bài 08) | LQ-17 |
+| [ ] **D6** 07/12 | **M6**: [Tự làm] chạy test + bug · exploratory 60' theo charter (khách vãng lai) | [Đọc] Exploratory testing (FST Ch2) | LQ-17 |
+| [ ] **D7** 08/12 | **M8 Voucher**: story → câu hỏi → [Tự làm] decision table → test case → chạy | [Đọc] Decision Table (bài 05) | LQ-18 |
+| [ ] **D8** 09/12 | **M9 Đơn hàng**: story → câu hỏi → [Tự làm] chuyển trạng thái hợp lệ **và không hợp lệ** → chạy | [Đọc] State Transition (bài 06) | LQ-19 |
+| [ ] **D9** 10/12 | [Tự làm] Test Run #1 tổng hợp (regression 5 module) · Web GUI Checklist 3 trang · Test Summary Report S1 (template) · **Sprint Review 1** · tag `v0.1.0` | ISTQB 5.3 | LQ-20, LQ-21 |
 
 ### Sprint 2: API + Data (11–17/12) · tag `v0.2.0`
 **Sprint Goal:** *Test được backend không cần UI; chứng minh dữ liệu đúng qua 3 lớp UI ↔ API ↔ DB.*
 
 | Ngày | Việc | Kiến thức |
 |---|---|---|
-| [ ] **D10** 11/12 | Postman workspace + Environment `local-test` · ✋ collection **M1 Auth**: login tự lưu token (Tests script), đối chiếu `02-auth.md` + `ERROR-CODES.md` | 🧠 HTTP, REST, status code, JWT |
-| [ ] **D11** 12/12 | ✋ API **M5 Cart + M6 Orders**: assert status + body + schema · ≥ 20 request negative (thiếu field, sai kiểu, token hết hạn, sai vai trò) | 🧠 Assertion, JSON schema |
-| [ ] **D12** 13/12 | ✋ Data-driven bằng Collection Runner + CSV · **RBAC/IDOR**: CUSTOMER A đọc đơn của B (security demo phần 1) | 🧠 STRIDE, IDOR (FST Ch7) |
-| [ ] **D13** 14/12 | 🤖 Newman CLI + `htmlextra` report · ✋ log bug API lên Jira | 🧠 Chạy test bằng dòng lệnh |
-| [ ] **D14** 15/12 | ✋ SQL 1 trên DBeaver: SELECT, WHERE, JOIN, GROUP BY, 10 bài trên dữ liệu Linea | 🧠 SQL cho tester |
-| [ ] **D15** 16/12 | ✋ SQL 2 (data testing): đặt hàng → tồn kho giảm đúng · `usedCount` voucher · tổng tiền = tổng item − giảm giá | 🧠 FST Ch5 |
-| [ ] **D16** 17/12 | ✋ Case study 1 đơn qua 3 lớp · **Sprint Review 2** · tag `v0.2.0` | — |
+| [ ] **D10** 11/12 | Postman workspace + Environment `local-test` · [Tự làm] collection **M1 Auth**: login tự lưu token (Tests script), đối chiếu `02-auth.md` + `ERROR-CODES.md` | [Đọc] HTTP, REST, status code, JWT |
+| [ ] **D11** 12/12 | [Tự làm] API **M5 Cart + M6 Orders**: assert status + body + schema · ≥ 20 request negative (thiếu field, sai kiểu, token hết hạn, sai vai trò) | [Đọc] Assertion, JSON schema |
+| [ ] **D12** 13/12 | [Tự làm] Data-driven bằng Collection Runner + CSV · **RBAC/IDOR**: CUSTOMER A đọc đơn của B (security demo phần 1) | [Đọc] STRIDE, IDOR (FST Ch7) |
+| [ ] **D13** 14/12 | [Claude Code] Newman CLI + `htmlextra` report · [Tự làm] log bug API lên Jira | [Đọc] Chạy test bằng dòng lệnh |
+| [ ] **D14** 15/12 | [Tự làm] SQL 1 trên DBeaver: SELECT, WHERE, JOIN, GROUP BY, 10 bài trên dữ liệu Linea | [Đọc] SQL cho tester |
+| [ ] **D15** 16/12 | [Tự làm] SQL 2 (data testing): đặt hàng → tồn kho giảm đúng · `usedCount` voucher · tổng tiền = tổng item − giảm giá | [Đọc] FST Ch5 |
+| [ ] **D16** 17/12 | [Tự làm] Case study 1 đơn qua 3 lớp · **Sprint Review 2** · tag `v0.2.0` | — |
 
 ### Sprint 3: Playwright + CI + AI-assisted (18–25/12) · tag `v0.3.0`
 **Sprint Goal:** *5–8 luồng chính chạy tự động bằng Playwright trên CI; quy trình AI-assisted có ghi chép.*
 
 | Ngày | Việc | Kiến thức |
 |---|---|---|
-| [ ] **D17** 18/12 | 🤖 Cài Playwright (TypeScript) · codegen · locator `getByRole` · assertion | 🧠 Test Pyramid, ISTQB Ch6 |
-| [ ] **D18** 19/12 | 🤖→✋ Page Object Model + test đăng nhập (dữ liệu lấy từ test case M1) | 🧠 POM, antipatterns (FST Ch3) |
-| [ ] **D19** 20/12 | ✋ E2E thêm vào giỏ + checkout COD | — |
-| [ ] **D20** 21/12 | ✋ E2E voucher + case âm · tạo test data qua API (fixture) · **không** dùng `waitForTimeout` | 🧠 Test data, flaky test |
-| [ ] **D21** 22/12 | 🤖 GitHub Actions: Postgres service → seed → chạy app → Newman + Playwright → upload report · badge | 🧠 CI (FST Ch4) |
-| [ ] **D22** 23/12 | ✋ **AI-assisted automation**: AI sinh script từ test case → review, sửa locator, ghi "AI sai gì" · xử lý 1 test flaky | 🧠 AI trong testing |
-| [ ] **D23** 24/12 | **Non-functional demo (nửa ngày):** Lighthouse 3 trang (performance + accessibility) + k6 smoke `GET /products` (đặt KPI **trước**) · nửa còn lại: ✋ retest bug đã fix | 🧠 KPI, Lighthouse |
+| [ ] **D17** 18/12 | [Claude Code] Cài Playwright (TypeScript) · codegen · locator `getByRole` · assertion | [Đọc] Test Pyramid, ISTQB Ch6 |
+| [ ] **D18** 19/12 | [Claude Code]→[Tự làm] Page Object Model + test đăng nhập (dữ liệu lấy từ test case M1) | [Đọc] POM, antipatterns (FST Ch3) |
+| [ ] **D19** 20/12 | [Tự làm] E2E thêm vào giỏ + checkout COD | — |
+| [ ] **D20** 21/12 | [Tự làm] E2E voucher + case âm · tạo test data qua API (fixture) · **không** dùng `waitForTimeout` | [Đọc] Test data, flaky test |
+| [ ] **D21** 22/12 | [Claude Code] GitHub Actions: Postgres service → seed → chạy app → Newman + Playwright → upload report · badge | [Đọc] CI (FST Ch4) |
+| [ ] **D22** 23/12 | [Tự làm] **AI-assisted automation**: AI sinh script từ test case → review, sửa locator, ghi "AI sai gì" · xử lý 1 test flaky | [Đọc] AI trong testing |
+| [ ] **D23** 24/12 | **Non-functional demo (nửa ngày):** Lighthouse 3 trang (performance + accessibility) + k6 smoke `GET /products` (đặt KPI **trước**) · nửa còn lại: [Tự làm] retest bug đã fix | [Đọc] KPI, Lighthouse |
 | [ ] **D24** 25/12 | **Sprint Review 3** · tag `v0.3.0` | — |
 
 ### Sprint 4: Portfolio + Mock interview (26–31/12) · tag `v1.0.0`
@@ -258,11 +258,11 @@ Ký hiệu: 🧠 knowledge doc ≤ 15' · ✋ **Intern tự làm** (mentor chỉ
 
 | Ngày | Việc |
 |---|---|
-| [ ] **D25** 26/12 | ✋ Regression Test Run final · **Test Summary Report** (template) + khuyến nghị Go/No-Go |
-| [ ] **D26** 27/12 | ✋ README "30 giây" · viết 3 bug **đáng kể** thành `bug-reports/BUG-*.md` theo STAR |
-| [ ] **D27** 28/12 | ✋ GitHub Pages · quay video demo 3–5 phút (Jira → Qase → 1 bug → CI) |
-| [ ] **D28** 29/12 | ✋ Sửa CV · tự chấm checklist ROADMAP §8 · 🎤 **Mock interview 1**: viết test case login tại chỗ (20'), severity vs priority |
-| [ ] **D29** 30/12 | 🎤 **Mock interview 2**: kể 1 bug (STAR), Postman live, SQL live, đọc code Playwright |
+| [ ] **D25** 26/12 | [Tự làm] Regression Test Run final · **Test Summary Report** (template) + khuyến nghị Go/No-Go |
+| [ ] **D26** 27/12 | [Tự làm] README "30 giây" · viết 3 bug **đáng kể** thành `bug-reports/BUG-*.md` theo STAR |
+| [ ] **D27** 28/12 | [Tự làm] GitHub Pages · quay video demo 3–5 phút (Jira → Qase → 1 bug → CI) |
+| [ ] **D28** 29/12 | [Tự làm] Sửa CV · tự chấm checklist ROADMAP §8 · [Phỏng vấn] **Mock interview 1**: viết test case login tại chỗ (20'), severity vs priority |
+| [ ] **D29** 30/12 | [Phỏng vấn] **Mock interview 2**: kể 1 bug (STAR), Postman live, SQL live, đọc code Playwright |
 | [ ] **D30** 31/12 | Retrospective 30 ngày · release `v1.0.0` · ứng tuyển 5 tin đầu tiên |
 
 ### Thẻ Jira Sprint 1 (sửa từ thẻ D2–D9 cũ)
@@ -344,8 +344,8 @@ Khi làm việc trong Claude Code, mở repo QA rồi gõ `/add-dir ../linea-acc
 ## 11. Quy tắc cho Claude Code
 
 1. Mỗi session chỉ làm **1 mục Dx**. Mở đầu: *"Làm D7 trong docs/TESTING-COMPASS.md"*.
-2. Task ✋: **không làm hộ**. Giải thích, đưa 1 ví dụ, chờ Intern làm xong rồi review theo §8.
-3. Task 🤖: giải thích **vì sao** trước khi viết code, comment từng khối, cuối session tóm tắt 3 điều cần nhớ.
+2. Task [Tự làm]: **không làm hộ**. Giải thích, đưa 1 ví dụ, chờ Intern làm xong rồi review theo §8.
+3. Task [Claude Code]: giải thích **vì sao** trước khi viết code, comment từng khối, cuối session tóm tắt 3 điều cần nhớ.
 4. Luôn nêu task ứng với **chương ISTQB nào**; thuật ngữ viết dạng **English (Tiếng Việt)**.
 5. Tra sách: chỉ đọc **đúng chương** trong `docs/references/`.
 6. Gặp bug: **không sửa code app**. Ghi bug theo mẫu §12.2.
@@ -360,13 +360,13 @@ Khi làm việc trong Claude Code, mở repo QA rồi gõ `/add-dir ../linea-acc
 
 ### 12.1 Daily Report (gửi Manager cuối ngày)
 ```
-📅 D<x> – <ngày>
-✅ Đã xong: ...
-📦 Sản phẩm: <link file / Qase run / Jira issue>
-🐞 Bug mới: <số lượng> (S1: _, S2: _, S3: _, S4: _)
-🧠 Học được: <1–2 câu, có thuật ngữ ISTQB>
-🚧 Vướng mắc: ... (hoặc "không có")
-➡️ Ngày mai: D<x+1> ...
+D<x> – <ngày>
+Đã xong: ...
+Sản phẩm: <link file / Qase run / Jira issue>
+Bug mới: <số lượng> (S1: _, S2: _, S3: _, S4: _)
+Học được: <1–2 câu, có thuật ngữ ISTQB>
+Vướng mắc: ... (hoặc "không có")
+Ngày mai: D<x+1> ...
 ```
 
 ### 12.2 Bug Report
@@ -420,9 +420,9 @@ D<x> – <tên task> · Jira: LQ-<số>
 ### 13.1 Chọn workflow nào? (Git Thực Chiến Ch12)
 | Workflow | Bản chất | Dùng ở đâu trong dự án |
 |---|---|---|
-| **GitHub Flow** | `main` luôn chạy được + branch ngắn + PR + merge | ✅ **Workflow chính của repo QA**: 1 người, phát hành liên tục |
-| **Git Flow** | `main` + `develop` + `feature/` + `release/` + `hotfix/` | 🎓 Học để **trả lời phỏng vấn** + luyện **hotfix drill** ở D30 (nhiều công ty outsource Việt Nam dùng) |
-| **Trunk-based** | Commit thẳng vào `main`, cần CI mạnh + feature flag | 📖 Chỉ cần biết khái niệm |
+| **GitHub Flow** | `main` luôn chạy được + branch ngắn + PR + merge | **Workflow chính của repo QA**: 1 người, phát hành liên tục |
+| **Git Flow** | `main` + `develop` + `feature/` + `release/` + `hotfix/` | Học để **trả lời phỏng vấn** + luyện **hotfix drill** ở D30 (nhiều công ty outsource Việt Nam dùng) |
+| **Trunk-based** | Commit thẳng vào `main`, cần CI mạnh + feature flag | Chỉ cần biết khái niệm |
 
 **Quyết định của Manager:** GitHub Flow + **squash merge** + **mỗi Sprint 1 annotated tag** (lấy phần "release có version" của Git Flow mà không phải duy trì nhánh `develop`).
 

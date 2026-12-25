@@ -90,7 +90,7 @@ Theo tiêu chí chọn tool ở PT tr. 56–57.
 
 | Bước | Đọc | Làm trên Linea | Đầu ra |
 |---|---|---|---|
-| 1. Lập kế hoạch ✅ | PT tr. 33–37 | Duyệt §3 | D63 |
+| 1. Lập kế hoạch (xong) | PT tr. 33–37 | Duyệt §3 | D63 |
 | 2. Thiết kế tải | PT tr. 40–45 | Hiểu §5 | Load profile |
 | 3. Chuẩn bị | PT tr. 45–49 | Cài tool, build app, kiểm dữ liệu, chạy thử 1 người dùng | Môi trường sẵn sàng, script |
 | 4. Chạy | PT tr. 50–51 | k6 × 3 lượt, Lighthouse 3 trang × 5 lần, **không chạy cùng lúc**; thử bàn phím | Số liệu thô |

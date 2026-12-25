@@ -1,0 +1,8 @@
+No.,Items,Tested,Passed,Failed,Blocked,Skipped,Not yet tested,Total,Test Coverage
+1,M10 Returns (Run #8 P1),16,5,11,0,0,0,16,100%
+2,S4 Final regression (Run #9),14,12,2,0,0,0,14,100%
+,Total Sprint 4 (executions),30,17,13,0,0,0,30,100%
+3,Playwright E2E in CI,8,8,0,0,0,0,8,100%
+4,Newman API checks in CI (16 failed = 8 known open bugs),56,40,16,0,0,0,56,100%
+,"All written cases in Qase (6 of 13 modules; last result of each case)",117,80,37,0,2,39,158,74%
+,"of which P1 (High)",97,67,30,0,2,0,99,98%

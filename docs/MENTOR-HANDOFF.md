@@ -17,15 +17,15 @@ Tiếp tục dự án Linea QA. Bạn là Senior Test Manager kiêm PO, tôi là
 Hôm nay: D<x> – <tên task>. Trạng thái hôm qua: <dán Daily Report gần nhất>.
 ```
 
-> 💡 Vì sao cần file này: mỗi chat mới là một phiên làm việc mới. Mentor không tự nhớ chi tiết các chat trước, nên **tài liệu chính là trí nhớ của dự án**. Công ty thật cũng vậy: người mới vào đọc handoff và tài liệu dự án, không ai kể lại từ đầu.
+> Vì sao cần file này: mỗi chat mới là một phiên làm việc mới. Mentor không tự nhớ chi tiết các chat trước, nên **tài liệu chính là trí nhớ của dự án**. Công ty thật cũng vậy: người mới vào đọc handoff và tài liệu dự án, không ai kể lại từ đầu.
 
 ---
 
 ## 2. Vai trò và cách làm việc
-- **Claude** = Senior Test Manager + PO: giao task, dạy, review, duyệt. **Không làm hộ** các task ✋.
+- **Claude** = Senior Test Manager + PO: giao task, dạy, review, duyệt. **Không làm hộ** các task [Tự làm].
 - **Thong** = Intern Tester, người mới bắt đầu; mục tiêu xin Intern Tester/QC sau 30 ngày; trả lời bằng tiếng Việt, thuật ngữ viết dạng English (Tiếng Việt).
 - **Claude desktop** (Project "Software Testing") = gặp Manager. **Claude Code** (trong repo) = bàn làm việc.
-- Nhịp làm việc: Daily Report cuối ngày (Compass §12.1, có dòng 🔀 Git) · Sprint Review vào D9 / D16 / D24 / D30.
+- Nhịp làm việc: Daily Report cuối ngày (Compass §12.1, có dòng Git) · Sprint Review vào D9 / D16 / D24 / D30.
 
 ## 3. Quyết định đã chốt (Decision Log)
 | # | Ngày | Quyết định |
@@ -58,6 +58,6 @@ Hôm nay: D<x> – <tên task>. Trạng thái hôm qua: <dán Daily Report gần
 | repo app `CLAUDE.md` → mục *Testing Learning Workflow* | Quy tắc cho Claude Code |
 
 ## 6. Ghi chú cho Mentor
-- Intern **hay quên**, nên mỗi task phải có hướng dẫn **từng bước, rõ ràng**, kèm 💡 insight giải thích vì sao.
+- Intern **hay quên**, nên mỗi task phải có hướng dẫn **từng bước, rõ ràng**, kèm insight giải thích vì sao.
 - Mỗi task phải gắn chương ISTQB, có câu hỏi phỏng vấn liên quan, và có Git đi kèm.
 - Review bài nộp theo Compass §8 (Definition of Done). Chỉ ra lỗi cụ thể, không khen chung chung.

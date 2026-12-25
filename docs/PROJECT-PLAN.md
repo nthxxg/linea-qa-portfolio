@@ -11,9 +11,9 @@
 |---|---|---|
 | Trả lời câu hỏi | *"Việc gì làm **khi nào**, cái gì phụ thuộc cái gì, khi nào xong?"* | *"Việc gì **đang ở trạng thái nào**, đang kẹt ở đâu?"* |
 | Trục chính | **Thời gian** (ngày/tuần) | **Trạng thái** (To Do → Doing → Review → Done) |
-| Thể hiện phụ thuộc | ✅ có (`after`) → thấy được **critical path** | ❌ không có |
-| Thể hiện mốc (milestone) | ✅ có | ❌ không có |
-| Phản ánh thay đổi hằng ngày | Kém: phải sửa ngày tay | ✅ Tốt: chỉ cần kéo thẻ |
+| Thể hiện phụ thuộc | có (`after`) → thấy được **critical path** | không có |
+| Thể hiện mốc (milestone) | có | không có |
+| Phản ánh thay đổi hằng ngày | Kém: phải sửa ngày tay | Tốt: chỉ cần kéo thẻ |
 | Ai thường dùng | PM, Test Manager khi **lập kế hoạch** và báo cáo cho khách | Team khi **làm việc hằng ngày** (daily standup) |
 | Trong Scrum | Release plan, roadmap | Sprint board |
 
@@ -21,7 +21,7 @@
 1. **Gantt (Mermaid, file này) = Master Plan.** Lập một lần, cập nhật mỗi Sprint Review. Dùng để học **lập kế hoạch**: chia việc (WBS), xác định phụ thuộc, critical path, mốc. GitHub hiển thị trực tiếp biểu đồ Mermaid trong file `.md`, nên nó cũng là một phần của portfolio.
 2. **Kanban = Jira board.** Đây là **nguồn sự thật hằng ngày** (`To Do → In Progress → In Review → Done`). Không duy trì một Kanban Mermaid song song, vì cập nhật tay hai nơi chắc chắn sẽ lệch nhau. Chỉ **chụp nhanh** board bằng Mermaid ở cuối mỗi Sprint để lưu vào báo cáo (§4).
 
-> 💡 **Insight phỏng vấn:** Scrum **không** dùng Gantt để quản lý công việc trong sprint, vì sprint tự tổ chức theo board. Nhưng ngoài đời, khách hàng và quản lý vẫn hỏi *"bao giờ xong?"*, và Gantt là câu trả lời. Test Manager giỏi phải nói được **cả hai ngôn ngữ**.
+> **Insight phỏng vấn:** Scrum **không** dùng Gantt để quản lý công việc trong sprint, vì sprint tự tổ chức theo board. Nhưng ngoài đời, khách hàng và quản lý vẫn hỏi *"bao giờ xong?"*, và Gantt là câu trả lời. Test Manager giỏi phải nói được **cả hai ngôn ngữ**.
 
 ---
 
@@ -109,9 +109,9 @@ gantt
 | **6. Dự phòng (buffer)** | Kế hoạch không có dự phòng là kế hoạch sẽ trễ | Sprint Review ở D9/D16/D24 vừa là buổi review, vừa là ngày đệm. **Ví dụ thật:** ngày 02/12 đổi hướng và cắt Vitest, TestRail, k6 race, ZAP (giảm phạm vi) |
 | **7. Theo dõi Plan vs Actual** | So sánh kế hoạch với thực tế mỗi ngày, trễ thì **lập lại kế hoạch**, đừng giấu | Bảng §5 + Jira burndown chart |
 
-> 💡 **Insight về domain e-commerce:** ước lượng (estimation) thường trễ nhất ở các phần **tích hợp bên ngoài** (VNPay, email, upload ảnh), vì chúng phụ thuộc thứ bạn không kiểm soát (sandbox chậm, ngrok đổi URL). Vì vậy M7 VNPay được làm bằng **exploratory testing** ở D9, chứ không viết automation sớm.
+> **Insight về domain e-commerce:** ước lượng (estimation) thường trễ nhất ở các phần **tích hợp bên ngoài** (VNPay, email, upload ảnh), vì chúng phụ thuộc thứ bạn không kiểm soát (sandbox chậm, ngrok đổi URL). Vì vậy M7 VNPay được làm bằng **exploratory testing** ở D9, chứ không viết automation sớm.
 
-> 💡 **Khi bị trễ thì làm gì?** Đừng âm thầm làm bù. Có 3 cách và người quyết định là Manager: **(a) giảm phạm vi** (bỏ việc ưu tiên thấp, ví dụ D27), **(b) dời mốc**, **(c) tăng nguồn lực**. Trong dự án này nguồn lực cố định, nên thường chọn (a). Báo trễ sớm là dấu hiệu của tester chuyên nghiệp.
+> **Khi bị trễ thì làm gì?** Đừng âm thầm làm bù. Có 3 cách và người quyết định là Manager: **(a) giảm phạm vi** (bỏ việc ưu tiên thấp, ví dụ D27), **(b) dời mốc**, **(c) tăng nguồn lực**. Trong dự án này nguồn lực cố định, nên thường chọn (a). Báo trễ sớm là dấu hiệu của tester chuyên nghiệp.
 
 ---
 
@@ -155,16 +155,16 @@ kanban
 
 | Ngày | Kế hoạch (v3) | Thực tế | Trạng thái | Ghi chú / lý do lệch |
 |---|---|---|---|---|
-| 01/12 | D0 Onboarding | D0 xong, PR #1, #2 | ✅ | |
-| 02/12 | D1 Fundamentals + roadmap v3 + M1 story | PR #3 (D1) | ⏳ | Đổi roadmap sang v3 trong ngày |
+| 01/12 | D0 Onboarding | D0 xong, PR #1, #2 | Đúng hạn | |
+| 02/12 | D1 Fundamentals + roadmap v3 + M1 story | PR #3 (D1) | Đang làm | Đổi roadmap sang v3 trong ngày |
 | 03/12 | D2 M1 test design + AI gap | | | |
-| 04/12 | D3 M1 chạy + bug · Test Plan 🔺 | | | |
+| 04/12 | D3 M1 chạy + bug · Test Plan (mốc) | | | |
 | 05/12 | D4 M5 Giỏ hàng | | | |
 | 06/12 | D5 M6 Checkout test design | | | |
 | 07/12 | D6 M6 chạy + exploratory | | | |
 | 08/12 | D7 M8 Voucher | | | |
 | 09/12 | D8 M9 Đơn hàng | | | |
-| 10/12 | D9 Test Run #1 + Review 1 🔺 | | | |
+| 10/12 | D9 Test Run #1 + Review 1 (mốc) | | | |
 | … | (thêm dòng khi bắt đầu Sprint mới) | | | |
 
-Trạng thái: ✅ đúng hạn · ⚠️ trễ ≤ 1 ngày · 🔴 trễ > 1 ngày (báo Manager ngay) · ⏳ đang làm
+Trạng thái: Đúng hạn · Trễ ≤ 1 ngày · Trễ > 1 ngày (báo Manager ngay) · Đang làm

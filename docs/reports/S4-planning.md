@@ -47,6 +47,8 @@
 | D64 | 25/12 | LQ-86: when Newman in CI turns red | (A) red only for a failure that is not a known open bug · (B) always green, report only (first plan, D45) | **(A)**: with (B) a new bug would stay hidden. Known failures are in `ci/newman-known-failures.csv` | Mentor proposed, Thong can still change it |
 | D65 | 25/12 | Fix LQ-103 (cost price) and LQ-107 (hidden products) in this sprint | (A) yes, on 26/12 in the Dev role · (B) no, stay open | **(A)**: both are P1 and visible without sign-in | Thong |
 | D66 | 25/12 | Last day of the sprint | 31/12 with a buffer day · 30/12 | **30/12**, same as in Jira. There is no buffer day, so work is moved forward and the cut order in §7 applies | Thong |
+| D67 | 25/12 | Order of the remaining work | (A) README first, then Run #9 · (B) LQ-87 → LQ-89 → LQ-83 → LQ-84 → LQ-88 | **(B)**: test first, conclude, then present. The README is written once, with final results. LQ-83 stops at its first draft; the clean-up of the CSV files waits for it too. Only the `v1.0.0` release and closing the sprint in Jira stay on the last day | Thong |
+| D68 | 25/12 | Go/No-Go for v1.0 | (A) No-Go for a real release, Go for a local portfolio demo · (B) Go with conditions | **(A)**: 0 critical bugs open, but 23 major; P1 pass rate 69% of the written cases (95% needed); only 6 of 13 modules have test cases. See [S4-summary.md](S4-summary.md) | Thong, mentor proposed |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 
@@ -75,13 +77,15 @@ Test data: order ORD-20261219-011 (status "Yêu cầu đổi trả", pending req
 
 5 of 7 criteria passed (D63). Failed: LCP on 3 pages, accessibility score on 2 of 3 pages. 5 bugs: LQ-103 to LQ-107. LQ-103 (cost price) and LQ-107 (hidden products) are visible without sign-in, so they come first if there is time for fixes. Report: [performance-report.md](../../perf/performance-report.md).
 
+**Update 25/12, afternoon:** LQ-103 and LQ-107 are fixed (app PR #5), manual checks passed, both CI workflows green on the new app. Final retest in Run #9. The retest found LQ-108 (major) and LQ-109 (minor), not fixed in this sprint.
+
 ## 4b. Portfolio presentation and release (D51, LQ-83 + LQ-84)
 
 Markdown and CSV stay the source files: GitHub shows them as pages and tables. What is missing is the front door.
 
 | Layer | Content | Jira | When |
 |---|---|---|---|
-| 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 26/12, numbers 28/12 |
+| 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 27–28/12, after Run #9 (D67) |
 | 2. GitHub Release `v1.0.0` | Test Plan and Test Summary as PDF, sanitized test reports as a zip; notes say it is the QA deliverables at that date, not a release of the app | LQ-89 | 30/12 |
 | 3. Landing page on GitHub Pages | One page with its own link for the CV; opens the sanitized HTML reports | LQ-84 | built 28/12, online after the repo is public (29/12) |
 
@@ -120,16 +124,16 @@ Epic: LQ-12.
 | Tue 22/12 | Close Sprint 3, planning, Jira tasks, planning PR; M10 test data check + charter |
 | Wed 23/12 | M10 story + P1 cases |
 | Thu 24/12 | M10 Run #8, bugs, PR; LQ-90 + LQ-91 fixed (planned for 25/12) |
-| Fri 25/12 | Performance + accessibility smoke (LQ-85); Newman in CI (LQ-86, planned until 26/12) |
-| Sat 26/12 | Fix and retest LQ-103 + LQ-107 (D65), half a day; README + 3 bug stories (LQ-83) |
-| Sun 27/12 | Final regression Run #9 + Test Summary + Go/No-Go (LQ-87) |
-| Mon 28/12 | Final numbers in the README, stale docs; landing page built; go-public checks (LQ-84) |
-| Tue 29/12 | Repo public, landing page online; CV + mock interview 1 (LQ-88) |
-| Wed 30/12 | Mock interview 2; retrospective, GitHub Release `v1.0.0`; sprint closed (LQ-89) |
+| Fri 25/12 | Performance + accessibility smoke (LQ-85); Newman in CI (LQ-86, planned until 26/12); LQ-103 + LQ-107 fixed and retested (planned for 26/12) |
+| Sat 26/12 | Final regression Run #9 + Test Summary + Go/No-Go (LQ-87), prepared from 25/12 |
+| Sun 27/12 | Sprint Review + retrospective (LQ-89); README, bug stories, readable CSV files (LQ-83) |
+| Mon 28/12 | LQ-83 finished; go-public checks, landing page (LQ-84) |
+| Tue 29/12 | Repo public (LQ-84); CV + mock interview 1 (LQ-88) |
+| Wed 30/12 | Mock interview 2 (LQ-88); GitHub Release `v1.0.0`, sprint closed in Jira (last step of LQ-89) |
 
-Order changed on 24/12 after a question from Thong (D62): LQ-85 and LQ-86 come before LQ-83, so the README is written once, with their results. Changed again on 25/12 (D66): everything ends on 30/12.
+Order changed on 24/12 after a question from Thong (D62): LQ-85 and LQ-86 come before LQ-83, so the README is written once, with their results. Changed again on 25/12 (D66): everything ends on 30/12. And again on 25/12 (D67): LQ-87 and LQ-89 come before LQ-83, LQ-84 and LQ-88.
 
-Cut order if late (updated 25/12, the first items are done): landing page → fix of LQ-103/LQ-107 → second mock interview. First plan: Newman in CI → performance smoke → M10 cases (keep the charter). Checkpoint on the evening of 24/12: M10 stops there, finished or not, so the portfolio keeps its days. The "Must" items are always kept.
+Cut order if late (updated 25/12, the first items are done): landing page → second mock interview. First plan: Newman in CI → performance smoke → M10 cases (keep the charter). Checkpoint on the evening of 24/12: M10 stops there, finished or not, so the portfolio keeps its days. The "Must" items are always kept.
 
 ## 8. Sprint Review
 To be filled at the end of the sprint.

@@ -35,7 +35,7 @@
 - **Ảnh hưởng:** Giá trị biên cho BVA (5/6/7 và 63/64/65) và các case âm về loại ký tự.
 - **Trả lời PO:** **(A) 6–64 ký tự**, không bắt buộc loại ký tự, **không được toàn khoảng trắng**. Giữ 6 vì API spec và app đã dùng; đổi sang 8 là change request riêng.
 - **Cập nhật vào:** BR-04 (v1.1)
-- 💡 **Insight:** "Tối thiểu X" mà không có "tối đa" là lỗ hổng **phổ biến nhất** trong spec. Thiếu max thì không làm được BVA, và đôi khi app crash khi nhận chuỗi 10.000 ký tự.
+- **Insight:** "Tối thiểu X" mà không có "tối đa" là lỗ hổng **phổ biến nhất** trong spec. Thiếu max thì không làm được BVA, và đôi khi app crash khi nhận chuỗi 10.000 ký tự.
 
 ### Q1 · US-M1-02 BR-09 · Contradiction
 - **Cách tìm ra:** BR-09 ghi "giới hạn… **theo `02-auth.md`**" → *Bao nhiêu?*: story không có số → `grep -i "rate\|attempts"` → 2 tài liệu ra 2 con số khác nhau.
@@ -45,7 +45,7 @@
 - **Ảnh hưởng:** Case biên của AC4: lần thứ 5 vẫn được, lần thứ 6 bị chặn (hoặc 10/11). Thời gian chờ để test "hết bị chặn".
 - **Trả lời PO:** **(A) 5 lần/1 phút/IP, đếm mọi request** (cả đúng lẫn sai), theo API spec. Lần thứ 6 trong cùng 1 phút → 429 `RATE_LIMITED`; sau 1 phút được thử lại. `auth-system.md` cần cập nhật.
 - **Cập nhật vào:** BR-09, AC4 (v1.1)
-- 💡 **Insight:** Câu "theo tài liệu X" trong story là tín hiệu **phải mở tài liệu X ra kiểm**. Mâu thuẫn số giữa 2 tài liệu rất hay gặp khi một bên được cập nhật còn bên kia thì không.
+- **Insight:** Câu "theo tài liệu X" trong story là tín hiệu **phải mở tài liệu X ra kiểm**. Mâu thuẫn số giữa 2 tài liệu rất hay gặp khi một bên được cập nhật còn bên kia thì không.
 
 ### Q2 · US-M1-03 BR-13 · Contradiction + Ambiguity
 - **Cách tìm ra:** "Link **có thời hạn**" → *Nghĩa là gì?*: bao lâu? → `grep -i "hiệu lực\|ttl"` → 1h vs 15 phút.
@@ -55,7 +55,7 @@
 - **Ảnh hưởng:** Case "link hết hạn" (AC4) cần biết mốc thời gian; thêm case "dùng link cũ sau khi đã xin link mới".
 - **Trả lời PO:** **(A) 1 giờ** (theo API spec). Yêu cầu link mới thì **mọi link cũ chưa dùng bị vô hiệu hoá**. Link chỉ dùng **1 lần**.
 - **Cập nhật vào:** BR-13, AC4 (v1.1)
-- 💡 **Insight:** Tester **không chờ** 1 giờ thật để test hết hạn. Khi tới bước chạy test, có 2 cách: nhờ Dev giảm TTL trên môi trường test, hoặc sửa `expiresAt` trong DB `linea_test` (Sprint 2: SQL).
+- **Insight:** Tester **không chờ** 1 giờ thật để test hết hạn. Khi tới bước chạy test, có 2 cách: nhờ Dev giảm TTL trên môi trường test, hoặc sửa `expiresAt` trong DB `linea_test` (Sprint 2: SQL).
 
 ### Q3 · US-M1-03 BR-14 · Contradiction
 - **Cách tìm ra:** BR-14 "giới hạn số lần yêu cầu" → *Bao nhiêu?* → cùng lệnh `grep "rate"` ở Q1 → thấy thêm forgot-password: 3/giờ vs 3/15 phút.
@@ -65,7 +65,7 @@
 - **Ảnh hưởng:** Case biên AC5: lần 3 được, lần 4 bị chặn; thời gian chờ để thử lại.
 - **Trả lời PO:** **(A) 3 lần/1 giờ/IP** (theo API spec). Lần 4 trong 1 giờ → 429.
 - **Cập nhật vào:** BR-14, AC5 (v1.1)
-- 💡 **Insight:** Tìm được 1 mâu thuẫn thì **tìm tiếp cùng loại** ở chỗ khác. Một lệnh `grep` cho ra 2 câu hỏi (Q1 và Q3).
+- **Insight:** Tìm được 1 mâu thuẫn thì **tìm tiếp cùng loại** ở chỗ khác. Một lệnh `grep` cho ra 2 câu hỏi (Q1 và Q3).
 
 ### Q4 · US-M1-01 AC2 · Contradiction + Ambiguity
 - **Cách tìm ra:** AC2 "thông báo lỗi cho biết thông tin đã được sử dụng" → *Sai thì sao?*: báo **chung** hay báo **từng trường**? → `grep "409\|400"` → mã lỗi khác nhau.
@@ -75,7 +75,7 @@
 - **Ảnh hưởng:** Expected result của case trùng email, trùng username, trùng cả hai; assertion status code ở Sprint 2 (Postman).
 - **Trả lời PO:** **(A) 409** (theo API spec + quy ước 409 = xung đột dữ liệu trong `ERROR-CODES.md` §3). Thông báo **riêng**: "Email đã được sử dụng" / "Tên đăng nhập đã tồn tại", hiển thị dưới đúng ô. Trùng cả hai → báo cả hai. *(Xem Q5 về rủi ro bảo mật.)*
 - **Cập nhật vào:** AC2 (v1.1)
-- 💡 **Insight:** Cùng một lỗi mà 2 tài liệu ghi 2 status code khác nhau là chuyện thường. Hỏi ngay từ bây giờ để Sprint 2 viết assertion Postman không phải đoán.
+- **Insight:** Cùng một lỗi mà 2 tài liệu ghi 2 status code khác nhau là chuyện thường. Hỏi ngay từ bây giờ để Sprint 2 viết assertion Postman không phải đoán.
 
 ### Q5 · US-M1-01 AC2 ↔ US-M1-03 BR-12 · Security
 - **Cách tìm ra:** *Lộ gì không?*: BR-12 cố tình **giấu** email có tồn tại hay không, còn AC2 lại **báo** "email đã được sử dụng" → hai chính sách ngược nhau. Không cần `grep`, chỉ cần đặt 2 dòng cạnh nhau.
@@ -85,7 +85,7 @@
 - **Ảnh hưởng:** Expected result của AC2; thêm 1 rủi ro vào Test Plan §12.
 - **Trả lời PO:** **(A) Chấp nhận có điều kiện.** Lý do: khách mua trang sức cần biết ngay vì sao không đăng ký được; phương án B làm tăng tỉ lệ bỏ đăng ký. Ghi thành **rủi ro đã chấp nhận** (Test Plan §12). Bổ sung **BR-17: Đăng ký giới hạn 5 lần/giờ/IP** để chống dò hàng loạt.
 - **Cập nhật vào:** AC2, BR-17 mới (v1.1) · Test Plan §12 (Sprint Review 1)
-- 💡 **Insight:** Không phải câu hỏi bảo mật nào cũng kết thúc bằng "sửa cho an toàn tuyệt đối". PO cân **bảo mật và kinh doanh**. Việc của tester là **làm lộ ra rủi ro để có người quyết định**, rồi ghi lại quyết định đó.
+- **Insight:** Không phải câu hỏi bảo mật nào cũng kết thúc bằng "sửa cho an toàn tuyệt đối". PO cân **bảo mật và kinh doanh**. Việc của tester là **làm lộ ra rủi ro để có người quyết định**, rồi ghi lại quyết định đó.
 
 ### Q6 · US-M1-02 AC3 · Contradiction + Security
 - **Cách tìm ra:** AC3 ghi mã `ACCOUNT_DISABLED` → `grep -i "disabled\|isActive\|vô hiệu"` → ERROR-CODES ghi 403, `auth-system.md` ghi 401. Đọc tiếp §5: hệ thống **kiểm tra khoá trước, kiểm tra mật khẩu sau** → *Lộ gì không?*
@@ -95,7 +95,7 @@
 - **Ảnh hưởng:** Thêm case "tài khoản khoá + sai mật khẩu"; assertion status code.
 - **Trả lời PO:** **(A).** 403 theo `ERROR-CODES.md`. Mật khẩu sai → luôn "Thông tin đăng nhập không chính xác", để kẻ đoán mật khẩu không biết tài khoản nào đang bị khoá.
 - **Cập nhật vào:** AC3 + AC3b mới (v1.1)
-- 💡 **Insight:** Đọc **thứ tự các bước** trong tài liệu thiết kế cũng tìm ra lỗi. Kiểm tra trạng thái trước khi kiểm tra mật khẩu là một kiểu rò rỉ thông tin hay gặp.
+- **Insight:** Đọc **thứ tự các bước** trong tài liệu thiết kế cũng tìm ra lỗi. Kiểm tra trạng thái trước khi kiểm tra mật khẩu là một kiểu rò rỉ thông tin hay gặp.
 
 ### Q7 · US-M1-01 AC3 · Contradiction + Omission
 - **Cách tìm ra:** AC3 "đăng nhập khi chưa xác thực" → *Ai nói khác?* → `grep -i "verif"` → `auth-system.md` §7 "Auto-Resend on Login Attempt … Returns **403**". *Lần 2 thì sao?*: hệ thống tự gửi lại email, story không nhắc.
@@ -105,7 +105,7 @@
 - **Ảnh hưởng:** Expected result AC3; thêm case "đăng nhập khi link cũ còn hạn" và "khi link cũ đã hết hạn".
 - **Trả lời PO:** **(A).** 401 `EMAIL_NOT_VERIFIED` theo `ERROR-CODES.md`. Tự gửi lại **chỉ khi không còn link hợp lệ**, và trang `/verify-email` phải báo rõ "Email xác thực mới đã được gửi tới m\*\*\*@…" (che bớt email).
 - **Cập nhật vào:** AC3 (v1.1)
-- 💡 **Insight:** Tài liệu thiết kế hay chứa **hành vi ẩn** mà PO chưa từng duyệt. Khi thấy thì hỏi luôn "đây có phải yêu cầu không?". Nếu không, Dev đã làm thừa và tester sẽ không biết đâu là đúng.
+- **Insight:** Tài liệu thiết kế hay chứa **hành vi ẩn** mà PO chưa từng duyệt. Khi thấy thì hỏi luôn "đây có phải yêu cầu không?". Nếu không, Dev đã làm thừa và tester sẽ không biết đâu là đúng.
 
 ### Q8 · US-M1-02 BR-10 · State/Flow + Omission
 - **Cách tìm ra:** BR-10 "không phải đăng nhập lại trong 7 ngày" → *Lần 2 thì sao?*: đăng nhập trên **thiết bị thứ 2** thì thiết bị 1 thế nào? → `grep -i "session"` → `auth-system.md` §9: chỉ một phiên tại một thời điểm.
@@ -115,7 +115,7 @@
 - **Ảnh hưởng:** Thêm case 2 trình duyệt; ảnh hưởng tới giỏ hàng/checkout đang dở trên thiết bị cũ.
 - **Trả lời PO:** **(A) Chỉ 1 phiên.** Lý do bảo mật: tài khoản có địa chỉ và lịch sử đơn giá trị cao. Thiết bị cũ bị chuyển về trang đăng nhập ở lần thao tác tiếp theo; giỏ hàng **vẫn giữ** vì gắn với tài khoản.
 - **Cập nhật vào:** BR-10, BR-16 mới (v1.1)
-- 💡 **Insight:** Câu thần chú *Lần 2 thì sao?* gồm cả **lần 2 trên chỗ khác**: tab khác, trình duyệt khác, thiết bị khác. Đây là nguồn bug "khó tái hiện" hàng đầu của e-commerce.
+- **Insight:** Câu thần chú *Lần 2 thì sao?* gồm cả **lần 2 trên chỗ khác**: tab khác, trình duyệt khác, thiết bị khác. Đây là nguồn bug "khó tái hiện" hàng đầu của e-commerce.
 
 ### Q9 · US-M1-01 BR-02, AC6 · Omission + Boundary
 - **Cách tìm ra:** AC6 "nhập **sai định dạng**" → *Nghĩa là gì?*: định dạng nào đúng? → `grep -i "phone\|username (3"` → chỉ có `username (3+ chars)`, không có quy tắc email/phone.
@@ -132,7 +132,7 @@
   | Mật khẩu | Có | 6–64 ký tự, không toàn khoảng trắng (Q0) |
   | Số điện thoại | **Không** | Nếu nhập: 10 chữ số, bắt đầu bằng `0` |
 - **Cập nhật vào:** BR-02, BR-03, BR-04, BR-18 mới, AC6 (v1.1)
-- 💡 **Insight:** "Sai định dạng" là từ mơ hồ kinh điển. Một câu hỏi tốt ở đây đổi lại được **cả một bảng quy tắc**, và bảng đó chính là đầu vào cho kỹ thuật EP/BVA ở bước tiếp theo.
+- **Insight:** "Sai định dạng" là từ mơ hồ kinh điển. Một câu hỏi tốt ở đây đổi lại được **cả một bảng quy tắc**, và bảng đó chính là đầu vào cho kỹ thuật EP/BVA ở bước tiếp theo.
 
 ### Q10 · US-M1-02 AC1 · Ambiguity
 - **Cách tìm ra:** AC1 "đưa về **trang trước đó** (hoặc trang chủ)" → *Nghĩa là gì?*: "trước đó" là trang nào? Khi nào thì về trang chủ?
@@ -142,7 +142,7 @@
 - **Ảnh hưởng:** Expected result của AC1 và AC6 (US-M1-02); luồng checkout M6.
 - **Trả lời PO:** **(A).** Khách đang thanh toán phải quay lại đúng trang thanh toán, nếu không sẽ mất đơn. Tự mở trang Đăng nhập → về Trang chủ.
 - **Cập nhật vào:** AC1 (v1.1)
-- 💡 **Insight:** Những cụm như "trang trước đó", "phù hợp", "nhanh" nghe thì hiểu, nhưng **không viết Expected Result được**. Dùng phép thử duy nhất của K1b để bắt chúng.
+- **Insight:** Những cụm như "trang trước đó", "phù hợp", "nhanh" nghe thì hiểu, nhưng **không viết Expected Result được**. Dùng phép thử duy nhất của K1b để bắt chúng.
 
 ### Q11 · US-M1-01 AC5 · Omission
 - **Cách tìm ra:** AC5 "có cách gửi lại email xác thực" → *Lần 2 thì sao?*: bấm gửi lại nhiều lần? link cũ? → `grep -i "resend"` → `02-auth.md` chỉ ghi "Rate-limited" (không số); `auth-system.md` ghi 3/15min.
@@ -152,7 +152,7 @@
 - **Ảnh hưởng:** Case biên lần 3/lần 4; case "dùng link cũ sau khi gửi lại".
 - **Trả lời PO:** **(A) 3 lần/15 phút/IP**, áp dụng cho cả 2 endpoint gửi lại. Gửi link mới thì link cũ hết hiệu lực. `02-auth.md` cần bổ sung con số.
 - **Cập nhật vào:** BR-06, AC5, BR-19 mới (v1.1)
-- 💡 **Insight:** API spec ghi "Rate-limited" mà không có số cũng là lỗi tài liệu (Omission). Khi API spec thiếu, tài liệu thiết kế là **gợi ý**, nhưng vẫn phải được PO xác nhận.
+- **Insight:** API spec ghi "Rate-limited" mà không có số cũng là lỗi tài liệu (Omission). Khi API spec thiếu, tài liệu thiết kế là **gợi ý**, nhưng vẫn phải được PO xác nhận.
 
 ---
 
@@ -162,7 +162,7 @@
 - **Lệnh dùng nhiều nhất:** `grep -n -i "<từ khoá>" 02-auth.md ERROR-CODES.md auth-system.md`
 - **Việc phát sinh cho Dev/PO (ngoài phạm vi tester):** cập nhật `auth-system.md` theo các quyết định Q1–Q4, Q6, Q7; bổ sung con số rate limit vào `02-auth.md` (Q11).
 
-## 📌 Ghi nhớ (chép vào learning log)
+## Ghi nhớ (chép vào learning log)
 1. **Phép thử duy nhất:** không viết được Expected Result → đó là câu hỏi.
 2. **Không đọc cả tài liệu.** Lấy từ khoá trong story → `grep` → so sánh.
 3. **Con số và mã lỗi** là nơi mâu thuẫn hay nằm nhất: `grep` mọi con số.

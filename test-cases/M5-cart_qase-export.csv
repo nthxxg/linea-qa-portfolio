@@ -1,9 +1,9 @@
 v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
-,,,,,,,,,,,,,,,,,,,,13,,"M5 Cart",1,,
-,,,,,,,,,,,,,,,,,,,,14,13,"US-M5-01 Add to cart (LQ-31)",1,,
-,,,,,,,,,,,,,,,,,,,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",1,,
-,,,,,,,,,,,,,,,,,,,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",1,,
-125,"Verify adding a product with material and size selected creates a new cart line","Ref: M5-01. Source: Jira LQ-31 AC1. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).","Cart has 1 line","LQ-31-AC1,tech-uc,positive",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+,,,,,,,,,,,,,,,,,,,,13,,M5 Cart,1,,
+,,,,,,,,,,,,,,,,,,,,14,13,US-M5-01 Add to cart (LQ-31),1,,
+,,,,,,,,,,,,,,,,,,,,15,13,US-M5-02 Change quantity or remove (LQ-33),1,,
+,,,,,,,,,,,,,,,,,,,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),1,,
+125,Verify adding a product with material and size selected creates a new cart line,Ref: M5-01. Source: Jira LQ-31 AC1. Test data: see table in MENTOR-HANDOFF (M5).,Signed in as {customer_a}. Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).,Cart has 1 line,"LQ-31-AC1,tech-uc,positive",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Keep the pre-selected material and size, quantity 1""
 3. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng'""
 4. ""Open the cart drawer""
@@ -15,8 +15,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 4. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-126,"Verify adding the same variant again increases the existing line quantity","Ref: M5-02. Source: Jira LQ-31 AC2. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart has exactly 1 line: {variant_low} quantity 1.",,"LQ-31-AC2,tech-ep,positive",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+126,Verify adding the same variant again increases the existing line quantity,Ref: M5-02. Source: Jira LQ-31 AC2. Test data: see table in MENTOR-HANDOFF (M5).,Signed in as {customer_a}. Cart has exactly 1 line: {variant_low} quantity 1.,,"LQ-31-AC2,tech-ep,positive",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng' with quantity 1""
 3. ""Open the cart drawer""
 ","1. """"
@@ -25,8 +25,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""{variant_low}""
 2. """"
 3. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-127,"Verify adding a different variant of the same product creates a separate line","Ref: M5-03. Source: Jira LQ-31 AC3. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart has exactly 1 line: {product_multi} variant 1, quantity 1.",,"LQ-31-AC3,tech-ep,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_multi}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+127,Verify adding a different variant of the same product creates a separate line,Ref: M5-03. Source: Jira LQ-31 AC3. Test data: see table in MENTOR-HANDOFF (M5).,"Signed in as {customer_a}. Cart has exactly 1 line: {product_multi} variant 1, quantity 1.",,"LQ-31-AC3,tech-ep,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_multi}""
 2. ""Select variant 2 (another material or size)""
 3. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng'""
 4. ""Open the cart drawer""
@@ -38,8 +38,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""variant 2""
 3. """"
 4. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-128,"Verify quantity can reach exactly the variant stock and '+' is then disabled","Ref: M5-04. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart has {variant_low} quantity 4. {variant_low} stock = 5.",,"LQ-31-AC4,tech-bva,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+128,Verify quantity can reach exactly the variant stock and '+' is then disabled,Ref: M5-04. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).,Signed in as {customer_a}. Cart has {variant_low} quantity 4. {variant_low} stock = 5.,,"LQ-31-AC4,tech-bva,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng' with quantity 1""
 3. ""Open the cart drawer""
 ","1. """"
@@ -48,8 +48,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""{variant_low} (stock 5)""
 2. ""quantity 1 (4 \u2192 5, boundary = stock)""
 3. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-129,"Verify adding once more at the stock limit adds nothing and shows a message","Ref: M5-05. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart has {variant_low} quantity 5 (= stock).",,"LQ-31-AC4,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+129,Verify adding once more at the stock limit adds nothing and shows a message,Ref: M5-05. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).,Signed in as {customer_a}. Cart has {variant_low} quantity 5 (= stock).,,"LQ-31-AC4,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng' with quantity 1""
 3. ""Open the cart drawer""
 ","1. """"
@@ -58,8 +58,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""{variant_low} (stock 5)""
 2. ""quantity 1 (5 \u2192 6, boundary = stock + 1)""
 3. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-130,"Verify adding a quantity that would push the line over stock is blocked","Ref: M5-06. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).","Signed in as {customer_a}. Cart has {variant_low} quantity 4. {variant_low} stock = 5.",,"LQ-31-AC4,tech-bva,tech-error-guessing,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+130,Verify adding a quantity that would push the line over stock is blocked,Ref: M5-06. Source: Jira LQ-31 AC4. Test data: see table in MENTOR-HANDOFF (M5).,Signed in as {customer_a}. Cart has {variant_low} quantity 4. {variant_low} stock = 5.,,"LQ-31-AC4,tech-bva,tech-error-guessing,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Set quantity to 2 on the product page""
 3. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng'""
 4. ""Open the cart drawer""
@@ -71,8 +71,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""2 (4 + 2 = 6 > stock)""
 3. """"
 4. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-131,"Verify a guest can add to cart and the cart is kept after a page reload","Ref: M5-07. Source: Jira LQ-31 AC5. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest), new private window, empty cart.",,"LQ-31-AC5,tech-uc,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+131,Verify a guest can add to cart and the cart is kept after a page reload,Ref: M5-07. Source: Jira LQ-31 AC5. Test data: see table in MENTOR-HANDOFF (M5).,"Signed out (guest), new private window, empty cart.",,"LQ-31-AC5,tech-uc,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {variant_low}""
 2. ""Click 'Th\u00eam v\u00e0o gi\u1ecf h\u00e0ng'""
 3. ""Reload the page (F5)""
 4. ""Open the cart drawer""
@@ -84,8 +84,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. """"
 3. """"
 4. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-132,"Verify an out-of-stock size is crossed out and cannot be selected","Ref: M5-08. Source: Jira LQ-31 AC6. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). {variant_oos_size} has stock 0; other sizes of the same material are in stock.",,"LQ-31-AC6,tech-ep,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_multi}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+132,Verify an out-of-stock size is crossed out and cannot be selected,Ref: M5-08. Source: Jira LQ-31 AC6. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). {variant_oos_size} has stock 0; other sizes of the same material are in stock.,,"LQ-31-AC6,tech-ep,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_multi}""
 2. ""Select the material of {variant_oos_size}""
 3. ""Look at the size of {variant_oos_size}""
 4. ""Click that size""
@@ -97,41 +97,48 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""{variant_oos_size}""
 3. """"
 4. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-133,"Verify an out-of-stock product without sizes shows 'Hết hàng' and cannot be added","Ref: M5-24. Source: Jira LQ-31 AC6. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest), empty cart. {product_oos} has no sizes and stock 0.",,"LQ-31-AC6,tech-ep,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_oos}""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+133,Verify an out-of-stock product without sizes shows 'Hết hàng' and cannot be added,Ref: M5-24. Source: Jira LQ-31 AC6. Test data: see table in MENTOR-HANDOFF (M5).,"Signed out (guest), empty cart. {product_oos} has no sizes and stock 0.",,"LQ-31-AC6,tech-ep,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the product page of {product_oos}""
 2. ""Click the 'H\u1ebft h\u00e0ng' button""
 ","1. ""Add button shows 'H\u1ebft h\u00e0ng' and is disabled""
 2. ""Nothing is added; cart icon has no count""
 ","1. ""{product_oos}""
 2. """"
-",,,14,13,"US-M5-01 Add to cart (LQ-31)",,,no
-134,"Verify '+' increases the line quantity by 1 and updates all totals","Ref: M5-09. Source: Jira LQ-33 AC1. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has {variant_low} quantity 1 (stock 5). Cart page '/gio-hang' is open.",,"LQ-33-AC1,tech-ep,positive",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Click '+' on the line""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+197,Verify the server refuses to add a product with sizes when no size is sent,,"*Postman: request 00 of folder Cart sent (signed in as qa_a). Env m8ProductId = ""Lắc tay Bạc đính đá 060275"", a product with sizes.*",,"LQ-31-AC7,tech-ep,negative,api",medium,normal,functional,negative,automated,actual,no,api,classic,"1. ""In Postman, send `C09 [LQ-31 AC7]` (folder Cart): `POST \/cart` with the productId of the product and **no** `variantId`""
+2. ""Run SQL-C""
+","1. ""Refused (400) with a message asking to choose a variant (\""ch\u1ecdn bi\u1ebfn th\u1ec3\"")""
+2. ""*No row \""L\u1eafc tay B\u1ea1c \u0111\u00ednh \u0111\u00e1 060275\"" with sku NULL*.""
+","1. """"
+2. ""L\u1ec7nh SQL-C t\u01b0\u01a1ng \u1ee9ng: <br\/>SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.\""userId\"" JOIN products p ON p.id = ci.\""productId\"" LEFT JOIN product_variants v ON v.id = ci.\""variantId\"" WHERE u.username = 'qa_a';""
+",,,14,13,US-M5-01 Add to cart (LQ-31),,,no
+134,Verify '+' increases the line quantity by 1 and updates all totals,Ref: M5-09. Source: Jira LQ-33 AC1. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has {variant_low} quantity 1 (stock 5). Cart page '/gio-hang' is open.,,"LQ-33-AC1,tech-ep,positive",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Click '+' on the line""
 ","1. ""Quantity = 2; line total = 2 x unit price; 'T\u1ea1m t\u00ednh' and 'T\u1ed5ng c\u1ed9ng' update; cart icon count = 2""
 ","1. """"
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-135,"Verify '−' decreases the line quantity by 1 when quantity is 2","Ref: M5-10. Source: Jira LQ-33 AC2. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has {variant_low} quantity 2. Cart page is open.",,"LQ-33-AC2,tech-bva,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u2212' on the line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+135,Verify '−' decreases the line quantity by 1 when quantity is 2,Ref: M5-10. Source: Jira LQ-33 AC2. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has {variant_low} quantity 2. Cart page is open.,,"LQ-33-AC2,tech-bva,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u2212' on the line""
 ","1. ""Quantity = 1; line total, 'T\u1ea1m t\u00ednh', 'T\u1ed5ng c\u1ed9ng' and cart icon count update""
 ","1. ""quantity 2 \u2192 1 (boundary)""
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-136,"Verify '+' becomes disabled when the line quantity reaches stock","Ref: M5-11. Source: Jira LQ-33 AC3. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has {variant_low} quantity 4 (stock 5). Cart page is open.",,"LQ-33-AC3,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Click '+' on the line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+136,Verify '+' becomes disabled when the line quantity reaches stock,Ref: M5-11. Source: Jira LQ-33 AC3. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has {variant_low} quantity 4 (stock 5). Cart page is open.,,"LQ-33-AC3,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Click '+' on the line""
 2. ""Click '+' again""
 ","1. ""Quantity = 5; '+' is disabled""
 2. ""Nothing happens; quantity stays 5""
 ","1. ""4 \u2192 5 (= stock)""
 2. ""5 \u2192 6 (stock + 1)""
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-137,"Verify 'Xóa' removes the line immediately and updates totals","Ref: M5-12. Source: Jira LQ-33 AC4. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1. Cart page is open.",,"LQ-33-AC4,tech-ep,positive",high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click 'X\u00f3a' on the {variant_low} line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+137,Verify 'Xóa' removes the line immediately and updates totals,Ref: M5-12. Source: Jira LQ-33 AC4. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1. Cart page is open.,,"LQ-33-AC4,tech-ep,positive",high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click 'X\u00f3a' on the {variant_low} line""
 2. ""Open the cart drawer""
 ","1. ""The line disappears with no confirmation; 'T\u1ea1m t\u00ednh', 'T\u1ed5ng c\u1ed9ng' and cart icon count only include {product_multi}""
 2. ""Drawer shows only {product_multi}""
 ","1. """"
 2. """"
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-138,"Verify '−' at quantity 1 removes the line","Ref: M5-13. Source: Jira LQ-33 AC5. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1. Cart drawer is open.",,"LQ-33-AC5,tech-bva,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u2212' on the {variant_low} line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+138,Verify '−' at quantity 1 removes the line,Ref: M5-13. Source: Jira LQ-33 AC5. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1. Cart drawer is open.,,"LQ-33-AC5,tech-bva,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u2212' on the {variant_low} line""
 ","1. ""The {variant_low} line is removed; totals and cart icon count update""
 ","1. ""quantity 1 \u2192 0 (boundary)""
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-139,"Verify a change in the drawer matches the cart page and is kept after reload","Ref: M5-14. Source: Jira LQ-33 AC6. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has {variant_low} quantity 1.",,"LQ-33-AC6,tech-uc,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the cart drawer and click '+' on the line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+139,Verify a change in the drawer matches the cart page and is kept after reload,Ref: M5-14. Source: Jira LQ-33 AC6. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has {variant_low} quantity 1.,,"LQ-33-AC6,tech-uc,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the cart drawer and click '+' on the line""
 2. ""Click 'Xem gi\u1ecf h\u00e0ng'""
 3. ""Reload the page (F5)""
 ","1. ""Drawer quantity = 2""
@@ -140,8 +147,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 3. """"
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-140,"Verify removing the last line shows the empty cart state","Ref: M5-15. Source: Jira LQ-33 AC7. Test data: see table in MENTOR-HANDOFF (M5).","Signed out (guest). Cart has 1 line. Cart page is open.",,"LQ-33-AC7,tech-ep,positive",medium,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click 'X\u00f3a' on the line""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+140,Verify removing the last line shows the empty cart state,Ref: M5-15. Source: Jira LQ-33 AC7. Test data: see table in MENTOR-HANDOFF (M5).,Signed out (guest). Cart has 1 line. Cart page is open.,,"LQ-33-AC7,tech-ep,positive",medium,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click 'X\u00f3a' on the line""
 2. ""Click 'Ti\u1ebfp t\u1ee5c mua s\u1eafm'""
 3. ""Open the cart drawer""
 ","1. ""Page shows 'Gi\u1ecf h\u00e0ng c\u1ee7a b\u1ea1n \u0111ang tr\u1ed1ng' and button 'Ti\u1ebfp t\u1ee5c mua s\u1eafm'; cart icon shows no count""
@@ -150,8 +157,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 3. """"
-",,,15,13,"US-M5-02 Change quantity or remove (LQ-33)",,,no
-141,"Verify guest cart items are added to an empty account cart on sign-in","Ref: M5-16. Source: Jira LQ-34 AC1. Test data: see table in MENTOR-HANDOFF (M5).","Guest in a new private window. Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).",,"LQ-34-AC1,tech-uc,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 2""
+",,,15,13,US-M5-02 Change quantity or remove (LQ-33),,,no
+141,Verify guest cart items are added to an empty account cart on sign-in,Ref: M5-16. Source: Jira LQ-34 AC1. Test data: see table in MENTOR-HANDOFF (M5).,Guest in a new private window. Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).,,"LQ-34-AC1,tech-uc,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 2""
 2. ""Sign in as {customer_b}""
 3. ""Open the cart page""
 4. ""Run the cart SQL in DBeaver""
@@ -163,8 +170,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""{customer_b}""
 3. """"
 4. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-142,"Verify same-variant quantities are summed on sign-in when below stock","Ref: M5-17. Source: Jira LQ-34 AC2. Test data: see table in MENTOR-HANDOFF (M5).","{customer_b} account cart (DB) has {variant_low} quantity 1; no other lines. Guest in a new private window, empty cart.",,"LQ-34-AC2,tech-ep,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 2""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+142,Verify same-variant quantities are summed on sign-in when below stock,Ref: M5-17. Source: Jira LQ-34 AC2. Test data: see table in MENTOR-HANDOFF (M5).,"{customer_b} account cart (DB) has {variant_low} quantity 1; no other lines. Guest in a new private window, empty cart.",,"LQ-34-AC2,tech-ep,positive",medium,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 2""
 2. ""Sign in as {customer_b}""
 3. ""Open the cart page and run the cart SQL""
 ","1. """"
@@ -173,8 +180,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. ""{customer_b}""
 3. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-143,"Verify same-variant merge is capped at stock with a message","Ref: M5-18. Source: Jira LQ-34 AC2. Test data: see table in MENTOR-HANDOFF (M5).","{customer_b} account cart (DB) has {variant_low} quantity 3 (stock 5). Guest in a new private window, empty cart.",,"LQ-34-AC2,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 3""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+143,Verify same-variant merge is capped at stock with a message,Ref: M5-18. Source: Jira LQ-34 AC2. Test data: see table in MENTOR-HANDOFF (M5).,"{customer_b} account cart (DB) has {variant_low} quantity 3 (stock 5). Guest in a new private window, empty cart.",,"LQ-34-AC2,tech-bva,negative",high,critical,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""As guest, add {variant_low} quantity 3""
 2. ""Sign in as {customer_b}""
 3. ""Open the cart page and run the cart SQL""
 ","1. """"
@@ -183,15 +190,15 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. ""{customer_b}""
 3. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-144,"Verify the signed-in cart is the same in another browser","Ref: M5-19. Source: Jira LQ-34 AC3. Test data: see table in MENTOR-HANDOFF (M5).","{customer_b} signed in on Chrome with cart {variant_low} quantity 2 (UI and DB match). Safari private window is open, signed out.",,"LQ-34-AC3,tech-uc,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""In Safari, sign in as {customer_b}""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+144,Verify the signed-in cart is the same in another browser,Ref: M5-19. Source: Jira LQ-34 AC3. Test data: see table in MENTOR-HANDOFF (M5).,"{customer_b} signed in on Chrome with cart {variant_low} quantity 2 (UI and DB match). Safari private window is open, signed out.",,"LQ-34-AC3,tech-uc,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""In Safari, sign in as {customer_b}""
 2. ""Open the cart page""
 ","1. """"
 2. ""Cart shows {variant_low} quantity 2, same as Chrome and DB""
 ","1. ""{customer_b}""
 2. """"
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-145,"Verify signing out and in again does not change any quantity","Ref: M5-20. Source: Jira LQ-34 AC4. Test data: see table in MENTOR-HANDOFF (M5).","{customer_b} signed in, cart {variant_low} quantity 2 (UI and DB match).",,"LQ-34-AC4,tech-st,negative",high,critical,functional,negative,to-be-automated,actual,no,e2e,classic,"1. ""Sign out""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+145,Verify signing out and in again does not change any quantity,Ref: M5-20. Source: Jira LQ-34 AC4. Test data: see table in MENTOR-HANDOFF (M5).,"{customer_b} signed in, cart {variant_low} quantity 2 (UI and DB match).",,"LQ-34-AC4,tech-st,negative",high,critical,functional,negative,to-be-automated,actual,no,e2e,classic,"1. ""Sign out""
 2. ""Sign in again as {customer_b}""
 3. ""Open the cart page and run the cart SQL""
 4. ""Repeat steps 1\u20133 once more""
@@ -203,8 +210,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""{customer_b}""
 3. ""SQL: cart_items of the account (query from Mentor)""
 4. """"
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-146,"Verify the cart on this browser is empty after sign-out and items stay on the account","Ref: M5-21. Source: Jira LQ-34 AC5. Test data: see table in MENTOR-HANDOFF (M5).","{customer_b} signed in, cart {variant_low} quantity 2.",,"LQ-34-AC5,tech-st,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u0110\u0103ng Xu\u1ea5t'""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+146,Verify the cart on this browser is empty after sign-out and items stay on the account,Ref: M5-21. Source: Jira LQ-34 AC5. Test data: see table in MENTOR-HANDOFF (M5).,"{customer_b} signed in, cart {variant_low} quantity 2.",,"LQ-34-AC5,tech-st,positive",high,critical,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Click '\u0110\u0103ng Xu\u1ea5t'""
 2. ""Open the cart page""
 3. ""Run the cart SQL""
 ","1. """"
@@ -213,8 +220,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. """"
 2. """"
 3. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-147,"Verify a second user on the same browser does not get the previous user's items","Ref: M5-22. Source: Jira LQ-34 AC6. Test data: see table in MENTOR-HANDOFF (M5).","Same private window. {customer_b} signed in with cart {variant_low} quantity 2. Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).",,"LQ-34-AC6,tech-error-guessing,negative",high,critical,security,negative,is-not-automated,actual,no,e2e,classic,"1. ""Sign out {customer_b}""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+147,Verify a second user on the same browser does not get the previous user's items,Ref: M5-22. Source: Jira LQ-34 AC6. Test data: see table in MENTOR-HANDOFF (M5).,Same private window. {customer_b} signed in with cart {variant_low} quantity 2. Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).,,"LQ-34-AC6,tech-error-guessing,negative",high,critical,security,negative,is-not-automated,actual,no,e2e,classic,"1. ""Sign out {customer_b}""
 2. ""Sign in as {customer_a}""
 3. ""Open the cart page""
 4. ""Run the cart SQL for {customer_a}""
@@ -226,8 +233,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 2. ""{customer_a}""
 3. """"
 4. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-148,"Verify an unavailable guest item is removed with a message on sign-in","Ref: M5-23. Source: Jira LQ-34 AC7. Test data: see table in MENTOR-HANDOFF (M5).","Guest in a new private window with {product_temp} quantity 1 in the cart. Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).","Re-activate {product_temp} as admin","LQ-34-AC7,tech-error-guessing,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""In another browser, as admin, hide or deactivate {product_temp}""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+148,Verify an unavailable guest item is removed with a message on sign-in,Ref: M5-23. Source: Jira LQ-34 AC7. Test data: see table in MENTOR-HANDOFF (M5).,Guest in a new private window with {product_temp} quantity 1 in the cart. Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).,Re-activate {product_temp} as admin,"LQ-34-AC7,tech-error-guessing,negative",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""In another browser, as admin, hide or deactivate {product_temp}""
 2. ""Back as guest, sign in as {customer_b}""
 3. ""Open the cart page""
 ","1. """"
@@ -236,8 +243,8 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""admin \/ admin123""
 2. ""{customer_b}""
 3. """"
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
-149,"Verify cart quantity does not grow after several sign-out and sign-in cycles",,"{customer\_a} cart is empty in the UI and in the DB",,"LQ-34-AC4,LQ-38,tech-st,negative,regression",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Sign in as {customer_a} and add {variant_low} quantity 1""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+149,Verify cart quantity does not grow after several sign-out and sign-in cycles,,{customer\_a} cart is empty in the UI and in the DB,,"LQ-34-AC4,LQ-38,tech-st,negative,regression",medium,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Sign in as {customer_a} and add {variant_low} quantity 1""
 2. ""Sign out, then sign in as {customer_a} again. Repeat 3 times""
 3. ""Open the cart page and run the cart SQL""
 ","1. ""Cart quantity = 1""
@@ -246,4 +253,20 @@ v2.id,title,description,preconditions,postconditions,tags,priority,severity,type
 ","1. ""{customer_a}, {variant_low}""
 2. ""3 cycles""
 3. ""SQL: cart_items of the account (query from Mentor)""
-",,,16,13,"US-M5-03 Cart across sign-in and sign-out (LQ-34)",,,no
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no
+196,Verify the account cart is restored once after sign-in and does not grow after reloads,,"qa\_a signed out. DB cart of qa\_a = exactly 1 row VTB-001-36-SILV x1. DevTools Network open, filter `cart`.",,"LQ-34-AC4,LQ-65,tech-st,regression",high,normal,regression,positive,to-be-automated,actual,no,e2e,classic,"1. ""Sign in as qa_a""
+2. ""Press F5 three times, open the cart after each""
+3. ""Run SQL-C""
+4. ""Sign out, sign in again""
+5. ""Run SQL-C""
+","1. ""Cart icon 1. Network: `GET \/cart` 200, **no** `POST \/cart`""
+2. ""Quantity stays 1. No `POST \/cart`""
+3. ""quantity = 1""
+4. ""Quantity 1. No `POST \/cart`""
+5. ""quantity = 1""
+","1. """"
+2. """"
+3. ""L\u1ec7nh SQL-C t\u01b0\u01a1ng \u1ee9ng: <br\/>SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.\""userId\"" JOIN products p ON p.id = ci.\""productId\"" LEFT JOIN product_variants v ON v.id = ci.\""variantId\"" WHERE u.username = 'qa_a';""
+4. """"
+5. ""L\u1ec7nh SQL-C t\u01b0\u01a1ng \u1ee9ng: <br\/>SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.\""userId\"" JOIN products p ON p.id = ci.\""productId\"" LEFT JOIN product_variants v ON v.id = ci.\""variantId\"" WHERE u.username = 'qa_a';""
+",,,16,13,US-M5-03 Cart across sign-in and sign-out (LQ-34),,,no

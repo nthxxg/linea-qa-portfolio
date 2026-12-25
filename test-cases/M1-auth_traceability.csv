@@ -23,5 +23,5 @@ US-M1-03,AC5,Yes,LINEA-122,1,,0,0,1,"Designed, not run",,
 (no AC tag),BR-05,Yes,LINEA-98,1,,0,0,1,"Designed, not run",,"Traces to a business rule, not an AC"
 (no AC tag),BR-10,Yes,LINEA-111,1,,0,0,1,"Designed, not run",,"Traces to a business rule, not an AC"
 (no AC tag),BR-07,Yes,LINEA-112,1,,0,0,1,"Designed, not run",,"Traces to a business rule, not an AC"
-(no AC tag),BR-15,Yes,LINEA-123,1,Run #1,0,1,0,Failed,LQ-30,"Traces to a business rule, not an AC"
+(no AC tag),BR-15,Yes,LINEA-123,1,Run #6,1,0,0,Passed,LQ-30,"Traces to a business rule, not an AC"
 (no AC tag),BR-11,Yes,LINEA-124,1,,0,0,1,"Designed, not run",,"Traces to a business rule, not an AC"
