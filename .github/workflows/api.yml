@@ -1,0 +1,140 @@
+# LQ-86 · Run the Postman API collections with Newman on every push / PR.
+# Own job and own database: the Playwright job (e2e.yml) places orders, which would change the stock.
+# The collections are red by design while their bugs are open (D45), so ci/newman-check.py
+# compares the result with ci/newman-known-failures.csv and turns red only for something new.
+name: API (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: linea
+          POSTGRES_PASSWORD: linea
+          POSTGRES_DB: linea_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U linea"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      CI: true
+      # Throwaway database that lives only for this run. These values are NOT real secrets.
+      DATABASE_URL: postgresql://linea:linea@localhost:5432/linea_ci
+      DIRECT_URL: postgresql://linea:linea@localhost:5432/linea_ci
+      PW_USER: qa_pw
+      PW_PASSWORD: CiOnly-Pw-2026
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: admin123
+      API_URL: http://localhost:3001/api
+
+    steps:
+      - name: Checkout QA repo
+        uses: actions/checkout@v4
+
+      - name: Checkout app repo (private, read-only token)
+        uses: actions/checkout@v4
+        with:
+          repository: nthxxg/linea-accessorize-jewelry
+          ref: main
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/backend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install backend and Newman
+        run: |
+          npm ci --prefix app/backend
+          npm install -g newman@6.2.3 newman-reporter-htmlextra@1.23.1
+          pip install pyyaml==6.0.2
+
+      - name: Database — migrate, app seed, test data
+        working-directory: app/backend
+        run: |
+          npx prisma generate
+          npx prisma migrate deploy
+          npm run prisma:seed
+          PW_HASH=$(node -e "console.log(require('bcryptjs').hashSync(process.env.PW_PASSWORD, 10))")
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v pw_hash="$PW_HASH" -f "$GITHUB_WORKSPACE/ci/e2e-fixture.sql"
+
+      - name: Start backend (:3001)
+        env:
+          NODE_ENV: development
+          PORT: 3001
+          JWT_SECRET: ci-jwt-secret-not-real
+          JWT_REFRESH_SECRET: ci-refresh-secret-not-real
+          CORS_ORIGIN: http://localhost:8080
+          RATE_LIMIT_ENABLED: 'false'
+          ENABLE_CRON: 'false'
+          # Fake mail server: no email leaves the runner. Without these values the
+          # backend asks an outside service for a test account at start, and stops if it is down.
+          SMTP_HOST: localhost
+          SMTP_PORT: 1025
+          SMTP_USER: ci
+          SMTP_PASS: ci
+        run: |
+          (cd app/backend && nohup npx tsx src/index.ts > "$RUNNER_TEMP/backend.log" 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:3001/api/health > /dev/null && break; sleep 2; done
+          curl -sf http://localhost:3001/api/health || (cat "$RUNNER_TEMP/backend.log"; exit 1)
+
+      - name: Build collections and environment for Newman
+        run: |
+          python3 tools/postman-yaml-to-v21.py
+          python3 ci/newman-env.py
+
+      # Cart runs first: it needs the exact stock, and the other two place orders.
+      # "|| true": known bugs make Newman exit 1, the next step decides red or green.
+      - name: Run Newman
+        run: |
+          mkdir -p newman/results
+          for c in Cart Checkout Voucher; do
+            newman run "newman/Linea API – $c.postman_collection.json" \
+              -e newman/ci.postman_environment.json \
+              --reporters cli,json,htmlextra --reporter-cli-no-console \
+              --reporter-json-export "newman/results/$c.json" \
+              --reporter-htmlextra-export "newman/results/$c.html" || true
+          done
+
+      - name: Compare with the known open bugs
+        run: python3 ci/newman-check.py newman/results/Cart.json newman/results/Checkout.json newman/results/Voucher.json
+
+      - name: Upload Newman reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports
+          path: newman/results/*.html
+          retention-days: 14
+
+      - name: Upload backend log
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: ${{ runner.temp }}/backend.log
+          retention-days: 7

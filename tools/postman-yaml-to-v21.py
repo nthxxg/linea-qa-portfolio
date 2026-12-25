@@ -7,7 +7,7 @@ Output goes to newman/ (gitignored). Needs: pip3 install pyyaml
 
 Usage: python3 tools/postman-yaml-to-v21.py "Linea API – Cart" "Linea API – Checkout" ...
 """
-import json, sys, uuid
+import json, os, sys, uuid
 from pathlib import Path
 import yaml
 
@@ -78,4 +78,5 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for c in sys.argv[1:] or ["Linea API – Cart", "Linea API – Checkout", "Linea API – Voucher"]:
         convert(c)
-    convert_env()
+    if not os.environ.get("CI"):  # CI builds its own environment (ci/newman-env.py)
+        convert_env()

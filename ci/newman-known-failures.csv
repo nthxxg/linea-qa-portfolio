@@ -1,0 +1,13 @@
+jira,collection,request,test
+LQ-38,Linea API – Cart,C04 [LQ-38] Add 1 more (cart already holds all stock),LQ-38: API refuses because cart + new quantity > stock (400)
+LQ-38,Linea API – Cart,C04 [LQ-38] Add 1 more (cart already holds all stock),"400 is about stock, not a malformed body"
+LQ-38,Linea API – Cart,C05 [LQ-37][LQ-38][LQ-32] Get my cart from the server,LQ-38: quantity in cart is not above stock
+LQ-62,Linea API – Checkout,O02 [Guest] Guest order WITHOUT email,400: a guest must give an email
+LQ-46,Linea API – Checkout,O03 [LQ-46] Phone is letters,LQ-46: API refuses a phone that is not 10 digits (400)
+LQ-47,Linea API – Checkout,O04 [LQ-47] Name is only spaces,LQ-47: API refuses a name made only of spaces (400)
+LQ-48,Linea API – Checkout,O05 [LQ-48] Spaces around name and phone,LQ-48: saved phone has no spaces around it
+LQ-48,Linea API – Checkout,O05 [LQ-48] Spaces around name and phone,LQ-48: saved name has no spaces around it
+LQ-57,Linea API – Voucher,V04 [LQ-57] Check the same code in lower case,LQ-57: lower-case code is accepted (200)
+LQ-63,Linea API – Voucher,V09 [Per-user] Same guest email uses the code a 2nd time,400 the same guest email cannot use the code again
+LQ-63,Linea API – Voucher,V09 [Per-user] Same guest email uses the code a 2nd time,"400 is about the per-user limit, not stock or an invalid code"
+LQ-64,Linea API – Voucher,V10 [Scope][LQ-56] Order a product outside the code's category,Scope: code for another category is refused (400)
