@@ -49,6 +49,7 @@
 | D66 | 25/12 | Last day of the sprint | 31/12 with a buffer day · 30/12 | **30/12**, same as in Jira. There is no buffer day, so work is moved forward and the cut order in §7 applies | Thong |
 | D67 | 25/12 | Order of the remaining work | (A) README first, then Run #9 · (B) LQ-87 → LQ-89 → LQ-83 → LQ-84 → LQ-88 | **(B)**: test first, conclude, then present. The README is written once, with final results. LQ-83 stops at its first draft; the clean-up of the CSV files waits for it too. Only the `v1.0.0` release and closing the sprint in Jira stay on the last day | Thong |
 | D68 | 25/12 | Go/No-Go for v1.0 | (A) No-Go for a real release, Go for a local portfolio demo · (B) Go with conditions | **(A)**: 0 critical bugs open, but 23 major; P1 pass rate 69% of the written cases (95% needed); only 6 of 13 modules have test cases. See [S4-summary.md](S4-summary.md) | Thong, mentor proposed |
+| D69 | 26/12 | What must be ready before test cases are written | (A) risk table written by the mentor, then cases (Sprint 1–4) · (B) Thong explores the app first, then both agree on a feature map (FE, BE, DB, gaps, edge cases), then cases | **(B)**, from the next module on. Reason: retrospective, §9 | Thong |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 
@@ -135,5 +136,51 @@ Order changed on 24/12 after a question from Thong (D62): LQ-85 and LQ-86 come b
 
 Cut order if late (updated 25/12, the first items are done): landing page → second mock interview. First plan: Newman in CI → performance smoke → M10 cases (keep the charter). Checkpoint on the evening of 24/12: M10 stops there, finished or not, so the portfolio keeps its days. The "Must" items are always kept.
 
-## 8. Sprint Review
-To be filled at the end of the sprint.
+## 8. Sprint Review (testing part, 26/12)
+
+**Held:** Sat 26/12/2026, Thong + Claude, one day before the plan. Results: [S4-summary.md](S4-summary.md). The rows still open are filled on 30/12, when the sprint is closed.
+
+| Planned | Points | Actual | PR |
+|---|---|---|---|
+| LQ-82 M10 Returns | 5 | Done 24/12: charter, rules D48–D50 and D52–D58, story LQ-99, 16 cases, Run #8 5P/11F, bugs LQ-90..98 and LQ-100 | #32 |
+| LQ-85 Performance + accessibility smoke | 2 | Done 25/12: 5 of 7 criteria passed, bugs LQ-103..107 | #33 |
+| LQ-86 Newman in CI | 3 | Done 25/12, one day early: red only for new failures (D64) | #34 |
+| LQ-87 Final regression + Test Summary + Go/No-Go | 3 | Done 25/12, one day early: Run #9 12P/2F, No-Go for a release, Go for a demo (D68) | #35 |
+| LQ-89 Planning, retrospective, `v1.0.0` | 2 | In progress: review and retrospective done, release on 30/12 | |
+| LQ-83 README, bug stories, readable CSV files | 3 | First draft only | |
+| LQ-84 Go public | 2 | Not started | |
+| LQ-88 CV + 2 mock interviews | 3 | Not started | |
+| **Total** | **23** | **13 done on day 5 of 9** | |
+
+Not planned, but done: 4 bugs fixed in the Dev role (LQ-90, LQ-91, LQ-103, LQ-107; app PR #4 and #5) and confirmed in Run #9.
+
+**Sprint goal:** "M10 Returns P1 is tested" is met. "A recruiter can open the public repo" is not met yet (LQ-83, LQ-84).
+
+## 9. Retrospective (26/12)
+
+**Thong's answers** (translated from Vietnamese):
+
+1. *What went well?* Sprint 4 was acceptable overall.
+2. *What cost the most time?* Manual testing with unclear test data, and test cases that were not complete or did not fit the app (edge cases missing). We must first be clear with each other about what the FE, BE and DB of the app really have, and only then decide.
+3. *What would you change?* Analyse every requirement clearly first, by exploring the web app, before designing test cases.
+
+**What the project data says**
+
+| Point | Evidence |
+|---|---|
+| Written cases find less than exploring | Only 23 of the 61 bugs are linked to a planned case in a run. In Sprint 4 it is 1 of 19: 9 came from the M10 charter, 5 from the performance and accessibility check, 4 from retests of fixes |
+| Test data was unclear | Run #8: 5 of 16 cases had to be repeated. Run #9: 7 old cases still had old order codes, some cases said "SQL-1" without the query |
+| The analysis was not shared | The mentor read the code and wrote a list of risks, but never showed one table of what the FE, BE and DB do for Thong to check. These are mentor mistakes, not tester mistakes |
+
+**What to keep** (from the results): criteria and rules agreed before the test (D48–D58, D63); a fix is searched for in every place, not only the one in the report (LQ-103); known bugs are kept in a list, so CI turns red only for something new (D64).
+
+**Actions**
+
+| # | Action | Owner | From when | How we see it is done |
+|---|---|---|---|---|
+| 1 | Explore first: 45 minutes on the real app before any case is written (D69) | Thong | Next module | Notes of the charter exist before the CSV of the cases |
+| 2 | Feature map: one table per function with FE, BE, DB, gaps and edge cases, checked by Thong (D69; template and example in playbook §2.1) | Claude writes, Thong checks | Next module | Thong agreed on it before the first case |
+| 3 | Every edge case in the map gets a case, or a written reason why not | Claude | Next module | No empty cell in the last column of the map |
+| 4 | Test data and full SQL inside each case, checked before the run is created (CLAUDE.md rule 12) | Claude prepares, Thong agrees | Now | Step 1 of each case matches the database |
+
+No new module is tested in this sprint, so actions 1–3 start with the next module (first in line: VNPay, Test Plan §4.2).
