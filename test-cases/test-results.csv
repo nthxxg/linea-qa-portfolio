@@ -1,0 +1,140 @@
+Run,Date,Case ID,Title,Result,Actual result (if failed),Bug
+Run 1,2026-12-04,LINEA-63,Verify registration succeeds with all required fields valid and phone empty,Passed,,
+Run 1,2026-12-04,LINEA-65,Verify email verification activates the account with a valid link,Passed,,
+Run 1,2026-12-05,LINEA-71,Verify username differing only in letter case from an existing one is rejected as duplicate,Failed,The system still accepts an account whose username already exists in UPPER CASE,LQ-28
+Run 1,2026-12-05,LINEA-73,Verify email differing only in case and surrounding spaces from an existing one is rejected as duplicate,Failed,the HTTP response code differs from the Expected Result,LQ-28
+Run 1,2026-12-04,LINEA-77,Verify password of 5 characters is rejected,Passed,,
+Run 1,2026-12-04,LINEA-78,Verify password of 6 characters is accepted,Passed,,
+Run 1,2026-12-04,LINEA-88,Verify registration with an existing username shows the duplicate message under Username,Failed,Expected 409 but actual is 401,LQ-28
+Run 1,2026-12-04,LINEA-90,Verify unverified account with a still-valid link cannot sign in and no new email is sent,Failed,Expected HTTP 401 but actual is 403,LQ-25
+Run 1,2026-12-04,LINEA-91,Verify unverified account with only expired links gets a new verification email on sign-in,Failed,Expected HTTP 401 but actual is 403,LQ-25
+Run 1,2026-12-04,LINEA-94,Verify verification link that is replaced by a newer link is rejected,Passed,,
+Run 1,2026-12-04,LINEA-99,Verify sign-in succeeds from the sign-in page and lands on Home,Passed,,
+Run 1,2026-12-04,LINEA-100,Verify protected page redirects to sign-in and returns to that page after sign-in,Failed,Goes back to the 'home' page instead of 'My order',LQ-29
+Run 1,2026-12-04,LINEA-101,Verify sign-in with wrong password shows the generic error,Passed,,
+Run 1,2026-12-04,LINEA-102,Verify sign-in with a non-existent username shows the same generic error,Passed,,
+Run 1,2026-12-04,LINEA-103,Verify disabled account with correct password shows the locked dialog,Failed,The UI shows the wrong message to the user although the backend message is correct,LQ-26
+Run 1,2026-12-04,LINEA-104,Verify disabled account with wrong password does not reveal it is locked,Failed,"The account was locked by an admin; signing in with a wrong password still returns the message ""Tài khoản bị khóa""",LQ-27
+Run 1,2026-12-04,LINEA-108,Verify sign-out returns to guest state and blocks protected pages,Passed,,
+Run 1,2026-12-05,LINEA-114,Verify reset request for a registered email shows confirmation and sends the email,Passed,,
+Run 1,2026-12-05,LINEA-115,Verify reset request for an unregistered email shows the same confirmation and sends nothing,Passed,,
+Run 1,2026-12-05,LINEA-116,Verify password reset with a valid link changes the password,Passed,,
+Run 1,2026-12-05,LINEA-120,Verify reset link that is already used is rejected,Passed,,
+Run 1,2026-12-05,LINEA-121,Verify reset link that is replaced by a newer request is rejected,Passed,,
+Run 1,2026-12-05,LINEA-123,Verify a successful reset signs out other devices,Failed,"Signed in on browser A, reset the password on browser B; back on browser A pages still load and no new sign-in is asked by the UI or the system",LQ-30
+Run 2,2026-12-07,LINEA-125,Verify adding a product with material and size selected creates a new cart line,Passed,,
+Run 2,2026-12-08,LINEA-126,Verify adding the same variant again increases the existing line quantity,Passed,,
+Run 2,2026-12-07,LINEA-128,Verify quantity can reach exactly the variant stock and '+' is then disabled,Passed,,
+Run 2,2026-12-07,LINEA-129,Verify adding once more at the stock limit adds nothing and shows a message,Failed,No stock-limit message is shown; the UI says the product was added although the quantity stays at the stock limit,LQ-36
+Run 2,2026-12-07,LINEA-130,Verify adding a quantity that would push the line over stock is blocked,Failed,Adding more than the stock still shows a success message,LQ-36
+Run 2,2026-12-07,LINEA-134,Verify '+' increases the line quantity by 1 and updates all totals,Passed,,
+Run 2,2026-12-07,LINEA-136,Verify '+' becomes disabled when the line quantity reaches stock,Passed,,
+Run 2,2026-12-07,LINEA-137,Verify 'Xóa' removes the line immediately and updates totals,Passed,,
+Run 2,2026-12-07,LINEA-141,Verify guest cart items are added to an empty account cart on sign-in,Passed,,
+Run 2,2026-12-07,LINEA-143,Verify same-variant merge is capped at stock with a message,Failed,No stock-limit message is shown as expected (the cart saved in localStorage seems not to sync on sign-in when the account already had items),LQ-37
+Run 2,2026-12-07,LINEA-144,Verify the signed-in cart is the same in another browser,Failed,The cart is not synced between the 2 browsers where the account is signed in,LQ-37
+Run 2,2026-12-07,LINEA-145,Verify signing out and in again does not change any quantity,Failed,"The test DB still holds the cart quantity, but after signing in (Chrome incognito; earlier signed in on a normal tab as qa_05 with the cart in both localStorage and the test DB) the cart quantity is not synced.",LQ-37
+Run 2,2026-12-07,LINEA-146,Verify the cart on this browser is empty after sign-out and items stay on the account,Failed,"I signed in on a normal tab earlier (not incognito, so localStorage may hold data; I did not check it in DevTools); after signing out, the cart still shows quantity 2",LQ-35
+Run 2,2026-12-08,LINEA-147,Verify a second user on the same browser does not get the previous user's items,Failed,"After signing out {customer_a} the cart is not cleared and keeps 2 products, and the test DB keeps the cart. Then signing in {customer_b} adds 2 products to the DB automatically. Removing the product on the cart page deletes all products in the test DB.",LQ-35
+Run 3,2026-12-09,LINEA-127,Verify adding a different variant of the same product creates a separate line,Passed,,
+Run 3,2026-12-09,LINEA-131,Verify a guest can add to cart and the cart is kept after a page reload,Passed,,
+Run 3,2026-12-09,LINEA-132,Verify an out-of-stock size is crossed out and cannot be selected,Passed,,
+Run 3,2026-12-09,LINEA-133,Verify an out-of-stock product without sizes shows 'Hết hàng' and cannot be added,Passed,,
+Run 3,2026-12-09,LINEA-135,Verify '−' decreases the line quantity by 1 when quantity is 2,Passed,,
+Run 3,2026-12-09,LINEA-138,Verify '−' at quantity 1 removes the line,Passed,,
+Run 3,2026-12-09,LINEA-139,Verify a change in the drawer matches the cart page and is kept after reload,Passed,,
+Run 3,2026-12-09,LINEA-140,Verify removing the last line shows the empty cart state,Passed,,
+Run 3,2026-12-09,LINEA-142,Verify same-variant quantities are summed on sign-in when below stock,Failed,The UI is not updated; only the DB updates the quantity of {account_b},LQ-37
+Run 3,2026-12-09,LINEA-148,Verify an unavailable guest item is removed with a message on sign-in,Passed,,
+Run 3,2026-12-09,LINEA-149,Verify cart quantity does not grow after several sign-out and sign-in cycles,Failed,Done 3 times: the cart UI still shows quantity 1 but the test DB shows 3 (not in sync).,LQ-38
+Run 4,2026-12-12,LINEA-150,Verify a signed-in customer can place a COD order and sees the order code,Passed,,
+Run 4,2026-12-12,LINEA-151,Verify the new order appears in 'Đơn hàng của tôi' with a pending status,Passed,,
+Run 4,2026-12-12,LINEA-152,Verify a guest is asked to sign in or continue as a guest,Passed,,
+Run 4,2026-12-12,LINEA-153,Verify a guest can place a COD order and gets the email,Passed,,
+Run 4,2026-12-12,LINEA-154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",Passed,,
+Run 4,2026-12-12,LINEA-155,Verify the cart is emptied and stock goes down by the ordered quantity,Passed,,
+Run 4,2026-12-12,LINEA-156,Verify a required field with only spaces blocks the order with a Vietnamese message,Failed,"Order placed (""Đặt hàng thành công"") with ""Họ"" = 3 spaces; no validation message. Steps 4-5 not run. ORD-20261212-015 saved name ""Tran"". Known bug LQ-47.",LQ-47
+Run 4,2026-12-12,LINEA-157,Verify leading and trailing spaces are removed before saving,Failed,"Spaces are not trimmed before saving: ORD-20261212-016 saved phone ""  0912345678  "" and name ""Lan    Tran"". Bug LQ-48.",LQ-48
+Run 4,2026-12-12,LINEA-158,Verify a phone number of 10 digits starting with 0 is accepted (boundary),Passed,,
+Run 4,2026-12-12,LINEA-159,"Verify invalid phone numbers are rejected (9 digits, 11 digits, letters, not starting with 0)",Failed,"Failed; screenshots attached to each step. Known bug LQ-46. Note: step 6 was marked Passed by mistake; orders ORD-20261212-018 (091234567), -019 (abc), -020 (1912345678) were created, so step 6 is actually Failed.",LQ-46
+Run 4,2026-12-12,LINEA-160,Verify the order is blocked when stock drops below the cart quantity before placing,Passed,,
+Run 5,2026-12-14,LINEA-181,Verify a percentage voucher below its maximum gives the full percentage,Passed,,
+Run 5,2026-12-14,LINEA-182,Verify a percentage voucher is capped at its maximum discount,Failed,"with a ""Phần trăm"" voucher of 50% and a maximum discount of 50k, an 800k product gets 400k off.",LQ-55
+Run 5,2026-12-14,LINEA-183,Verify a percentage discount exactly equal to the maximum is given in full,Passed,,
+Run 5,2026-12-14,LINEA-184,Verify a fixed voucher smaller than the subtotal is deducted in full,Passed,,
+Run 5,2026-12-14,LINEA-185,Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid,Failed,"with a ""Số tiền cố định"" voucher of 1,000k on an 800k product, the total becomes 0k, so the 30k shipping is not charged (it is not a free-shipping voucher; unknown whether 2 codes can be used on one order)",LQ-56
+Run 5,2026-12-14,LINEA-186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,Passed,,
+Run 5,2026-12-14,LINEA-187,Verify a voucher is accepted when the subtotal equals the minimum order value,Passed,,
+Run 5,2026-12-14,LINEA-188,Verify a voucher is rejected when the subtotal is 1 below the minimum order value,Passed,,
+Run 5,2026-12-14,LINEA-189,Verify an applied voucher is removed when the quantity drops below the minimum order value,Failed,"Step 2: After removing 1 item the order is 800k and the voucher is still accepted, not removed. Only at payment does the UI show ""Giá trị đơn hàng tối thiểu để áp dụng mã này là 1.000.000₫"" with HTTP 400",LQ-60
+Run 5,2026-12-14,LINEA-190,Verify a code that does not exist is rejected,Passed,,
+Run 5,2026-12-14,LINEA-191,Verify an inactive voucher is rejected,Passed,,
+Run 5,2026-12-14,LINEA-192,Verify a voucher is rejected after its end time,Passed,,
+Run 5,2026-12-14,LINEA-193,Verify a voucher is rejected once its usage limit is reached,Passed,,
+Run 5,2026-12-14,LINEA-194,Verify a code typed in lower case with spaces around it is applied,Failed,The system does not accept the code in lower case with spaces,LQ-57
+Run 5,2026-12-14,LINEA-195,"Verify amounts and used count match on checkout, order detail and database",Passed,,
+Run 6,2026-12-19,LINEA-123,Verify a successful reset signs out other devices,Passed,,
+Run 6,2026-12-19,LINEA-141,Verify guest cart items are added to an empty account cart on sign-in,Passed,,
+Run 6,2026-12-19,LINEA-144,Verify the signed-in cart is the same in another browser,Passed,,
+Run 6,2026-12-19,LINEA-146,Verify the cart on this browser is empty after sign-out and items stay on the account,Passed,,
+Run 6,2026-12-19,LINEA-147,Verify a second user on the same browser does not get the previous user's items,Passed,,
+Run 6,2026-12-19,LINEA-154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",Passed,,
+Run 6,2026-12-19,LINEA-161,Verify checkout blocks an address or phone that contains only spaces,Failed,The address field is not validated: 3 spaces are accepted and the order is placed (LQ-47 still open).,LQ-47
+Run 6,2026-12-18,LINEA-162,Verify admin can remove a product's sale price,Skipped,,
+Run 6,2026-12-18,LINEA-163,Verify deleting a variant does not leave an orphan cart row or unlink past orders,Skipped,,
+Run 6,2026-12-19,LINEA-164,Verify order detail shows the items subtotal as 'Tạm tính',Failed,"DB subtotal = items only (correct), but the UI shows the total as 'Tạm tính' (LQ-51 still open).",LQ-51
+Run 6,2026-12-19,LINEA-165,Verify an out-of-stock size looks unavailable even when it is selected by default,Failed,"The out-of-stock first size is not greyed out, crossed out and hovers like an available size (LQ-52 still open).",LQ-52
+Run 6,2026-12-19,LINEA-181,Verify a percentage voucher below its maximum gives the full percentage,Passed,,
+Run 6,2026-12-19,LINEA-182,Verify a percentage voucher is capped at its maximum discount,Passed,,
+Run 6,2026-12-19,LINEA-184,Verify a fixed voucher smaller than the subtotal is deducted in full,Passed,,
+Run 6,2026-12-19,LINEA-185,Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid,Passed,,
+Run 6,2026-12-19,LINEA-186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,Passed,,
+Run 6,2026-12-19,LINEA-196,Verify the account cart is restored once after sign-in and does not grow after reloads,Passed,,
+Run 6,2026-12-18,LINEA-197,Verify the server refuses to add a product with sizes when no size is sent,Passed,,
+Run 7,2026-12-20,LINEA-215,"Verify an admin moves a COD order forward one step at a time until ""Đã giao hàng""",Passed,,
+Run 7,2026-12-20,LINEA-216,Verify the status menu offers only the allowed next status in each state,Failed,"UI does not display as expected and show dropdown with title ""Yêu cầu đổi trả""",LQ-74
+Run 7,2026-12-20,LINEA-217,Verify the server refuses skipping a step or going back a step,Passed,,
+Run 7,2026-12-20,LINEA-218,Verify a cancelled or delivered order cannot be moved to another status,Passed,,
+Run 7,2026-12-20,LINEA-219,Verify an out-of-date admin page cannot confirm an order the customer already cancelled,Passed,,
+Run 7,2026-12-20,LINEA-220,"Verify delivering a member COD order saves the delivery date, marks it paid and informs the customer",Passed,,
+Run 7,2026-12-20,LINEA-221,Verify a guest receives the delivered email at the email typed at checkout,Failed,"Email: +guestm9 did not receive the ""Đơn hàng #ORD-20261220-001"" notification email  as expected",LQ-81
+Run 7,2026-12-21,LINEA-222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use",Passed,,
+Run 7,2026-12-20,LINEA-223,"Verify a customer cancel in ""Đang đóng gói"" adds a warehouse note and notifies the admin",Passed,,
+Run 7,2026-12-20,LINEA-224,"Verify a customer cannot cancel an order in ""Đang giao hàng""",Passed,,
+Run 7,2026-12-20,LINEA-225,"Verify the cancel reason ""Khác"" accepts a 200-character note and stops at 200",Passed,,
+Run 7,2026-12-20,LINEA-226,"Verify an admin cancel sends a cancellation email without a payment request and clears ""Chờ thanh toán""",Failed,"Even though the order was canceled, ""ORD-20261219-001"" still received ""Vui lòng chuẩn bị tiền ..."" in notification email.","LQ-76, LQ-79"
+Run 7,2026-12-20,LINEA-227,Verify a STAFF user can move an order forward but cannot cancel it,Passed,,
+Run 7,2026-12-21,LINEA-228,Verify the admin is notified when a customer cancels a confirmed order,Failed,"Even though the order management UI in admin panel displays a red banner that says ""Đơn hàng đã bị huỷ ngày 21 thg 12, 2026"", the bell UI notification still does not display the message.",LQ-78
+Run 7,2026-12-21,LINEA-229,Verify a customer can use the same voucher again after cancelling the order,Passed,,
+Run 7,2026-12-21,LINEA-230,Verify a customer cannot cancel another customer's order,Passed,,
+Run 7,2026-12-21,LINEA-231,Verify only a consistent result is kept when the customer cancels and the admin confirms at the same moment,Passed,,
+Run 8,2026-12-22,LINEA-232,Verify a return request without a real reason is refused,Passed,,
+Run 8,2026-12-22,LINEA-233,Verify the order page updates at once after a return request is sent,Failed,"The UI still displays ""Yêu cầu đổi trả"" button even after the user completes the ""Yêu cầu đổi trả"" action.",LQ-97
+Run 8,2026-12-22,LINEA-234,Verify the approve form proposes the order total without the shipping fee,Failed,"The ""Tổng đơn"" field displays 1,630,000 instead of 1,600,000 (shipping fee is not included with item price).",LQ-91
+Run 8,2026-12-24,LINEA-235,Verify an amount 1đ above the maximum refund is refused,Failed,Step 2: The approve form accepted 750001. The maximum is 750000 and no message was shown. / Step 4: The refund form accepted 750001. The maximum is 750000 and no message was shown. / Step 5: The field refundAmount = 750001 is saved in the database.,LQ-90
+Run 8,2026-12-22,LINEA-236,Verify a full refund at the maximum amount for an order with a voucher,Passed,,
+Run 8,2026-12-24,LINEA-237,Verify damaged goods are not put back in stock by a refund,Failed,Stock went from 30 to 31 after the refund. The damaged item was put back in stock and the form has no choice to prevent it.,LQ-92
+Run 8,2026-12-24,LINEA-238,Verify a second refund from an old page is refused and stock does not move again,Failed,"Step 2: The second refund was refused, but the message is only ""Có lỗi xảy ra, vui lòng thử lại"". It does not say the request was already handled.",LQ-98
+Run 8,2026-12-22,LINEA-239,Verify a request can be rejected only with a reason of at least 5 characters,Passed,,
+Run 8,2026-12-22,LINEA-240,Verify a customer cannot ask again after the request was rejected,Failed,"The first return request was rejected, but the customer can still send a second one. The app accepts it and shows a success message.",LQ-93
+Run 8,2026-12-24,LINEA-241,"Verify the customer is told ""cancelled"" when the admin cancels an approved request",Failed,"Step 4: The request badge status shows ""Đã từ chối"" (rejected) instead of cancelled. / Step 5: The last email says the request was ""không được chấp nhận"" (not accepted). It does not say that the approved request was cancelled.",LQ-95
+Run 8,2026-12-22,LINEA-242,Verify a customer cannot ask again after the request was cancelled by the admin,Failed,"After the admin closes the request, the order goes back to its earlier status and the customer can send a new request. This can repeat without a limit until an admin accepts one.",LQ-93
+Run 8,2026-12-22,LINEA-243,Verify a return cannot be requested when the customer paid 0 for the goods,Failed,"The customer paid 0đ for this order but can still send a return request, and it reaches the admin like any other request. Nothing blocks it.",LQ-94
+Run 8,2026-12-22,LINEA-244,Verify a return can be requested just before the 7 days end and not just after,Passed,,
+Run 8,2026-12-24,LINEA-245,Verify a customer cannot act on returns of other people,Passed,,
+Run 8,2026-12-22,LINEA-246,Verify a STAFF user can approve a return but cannot refund money,Failed,"Step 4: The ""Hoàn tiền"" button appears in dashboard management with staff account. / Step 5: Staff can use ""Hoàn tiền"" button and approve the request order / Step 6: status = RETURNED, pay_status= REFUNDED, requests = COMPLETED",LQ-100
+Run 8,2026-12-22,LINEA-247,Verify all policy pages say 7 days and that the shop pays the return shipping,Failed,Step 2: The web app UI displays 30 days. / Step 3: The web app UI displays 30 days. / Step 4: The web app UI displays 30 days. / Step 5: The web app UI displays 30 days.,LQ-96
+Run 9,2026-12-25,LINEA-154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",Passed,,
+Run 9,2026-12-25,LINEA-186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,Passed,,
+Run 9,2026-12-25,LINEA-215,"Verify an admin moves a COD order forward one step at a time until ""Đã giao hàng""",Passed,,
+Run 9,2026-12-25,LINEA-220,"Verify delivering a member COD order saves the delivery date, marks it paid and informs the customer",Passed,,
+Run 9,2026-12-25,LINEA-222,"Verify a customer cancel in ""Chờ xử lý"" returns the stock and the voucher use",Passed,,
+Run 9,2026-12-25,LINEA-234,Verify the approve form proposes the order total without the shipping fee,Passed,,
+Run 9,2026-12-25,LINEA-235,Verify an amount 1đ above the maximum refund is refused,Passed,,
+Run 9,2026-12-25,LINEA-236,Verify a full refund at the maximum amount for an order with a voucher,Passed,,
+Run 9,2026-12-25,LINEA-239,Verify a request can be rejected only with a reason of at least 5 characters,Passed,,
+Run 9,2026-12-25,LINEA-248,Verify the full amount paid can be refunded for an order with a free-shipping voucher,Passed,,
+Run 9,2026-12-25,LINEA-249,Verify the cost price is hidden from visitors and customers but visible to ADMIN and STAFF,Passed,,
+Run 9,2026-12-25,LINEA-250,Verify hidden products are not returned by the public product API,Passed,,
+Run 9,2026-12-25,LINEA-251,Verify an admin can create a voucher without a minimum order and without a usage limit,Failed,"Toast ""Tạo mã giảm giá thất bại"" after clicking ""Lưu"". Known bug LQ-58",LQ-58
+Run 9,2026-12-25,LINEA-252,Verify the admin voucher search finds a voucher that is on another page,Failed,Step 2: The list did not show that voucher in search box (i copy from page 2),LQ-59

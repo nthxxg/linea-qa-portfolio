@@ -1,0 +1,63 @@
+Case ID,Title,Requirement,Technique,Priority,Type,Step,Action,Test data,Expected result
+LINEA-150,Verify a signed-in customer can place a COD order and sees the order code,LQ-45-AC1,Use case,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-150,,,,,,Setup,Cart has 1 line: {variant_a} quantity 1.,,
+LINEA-150,,,,,,1,Open the cart and click 'Tiến hành thanh toán',,
+LINEA-150,,,,,,2,Fill in all fields with {valid_form} (phone {valid_phone}),{valid_form},
+LINEA-150,,,,,,3,Choose 'Thanh toán khi nhận hàng (COD)',,
+LINEA-150,,,,,,4,Click 'Hoàn tất đơn hàng',,Confirmation page shows an order code ORD-yyyymmdd-nnn
+LINEA-150,,,,,,5,Open the inbox of {customer_a},,Email 'Xác nhận đơn hàng #<order code>' arrives
+LINEA-151,Verify the new order appears in 'Đơn hàng của tôi' with a pending status,LQ-45-AC1,Use case,High,Positive,Setup,M6-01 passed.,,
+LINEA-151,,,,,,Setup,Signed in as {customer_a}.,,
+LINEA-151,,,,,,1,Open the account menu and click 'Đơn hàng của tôi',,The order from M6-01 is at the top of the list with a pending status
+LINEA-151,,,,,,2,Open the order from M6-01,,"Items, quantity, address and total match what was ordered"
+LINEA-152,Verify a guest is asked to sign in or continue as a guest,LQ-45-AC2,Use case,High,Positive,Setup,Not signed in (new Incognito window).,,
+LINEA-152,,,,,,Setup,Cart has 1 line: {variant_a} quantity 1.,,
+LINEA-152,,,,,,1,Open the cart and click 'Tiến hành thanh toán',,
+LINEA-152,,,,,,2,Fill in all fields with {valid_form} (phone {valid_phone}) and email {guest_email},,
+LINEA-152,,,,,,3,Click 'Hoàn tất đơn hàng',,A dialog offers to sign in or continue as a guest; no order is created yet
+LINEA-153,Verify a guest can place a COD order and gets the email,LQ-45-AC2,Use case,High,Positive,Setup,M6-03 dialog is open.,,
+LINEA-153,,,,,,1,Choose to continue as a guest,{guest_email},Confirmation page shows an order code
+LINEA-153,,,,,,2,Open the inbox of {guest_email},,Email 'Xác nhận đơn hàng #<order code>' arrives
+LINEA-153,,,,,,3,Run SQL-1 in DBeaver (linea_test),,"Newest order: member = false, guestEmail = {guest_email}"
+LINEA-154,"Verify the order total equals subtotal plus 30,000 shipping and the saved order matches",LQ-45-AC3,Data check,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-154,,,,,,Setup,Cart has {variant_a} quantity 2.,,
+LINEA-154,,,,,,1,"Open checkout and write down 'Tạm tính', 'Vận chuyển', 'Tổng cộng' and the amount on the button",,"Vận chuyển = 30,000; Tổng cộng = Tạm tính + 30,000; button shows the same total"
+LINEA-154,,,,,,2,"Fill in all fields with {valid_form} (phone {valid_phone}), choose COD, click 'Hoàn tất đơn hàng'",,
+LINEA-154,,,,,,3,Run SQL-1 in DBeaver,,"subtotal, shippingFee, totalAmount of the new order = the amounts written down; discountAmount = 0"
+LINEA-155,Verify the cart is emptied and stock goes down by the ordered quantity,LQ-45-AC4,Data check,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-155,,,,,,Setup,Run SQL-2 and write down the stock of {variant_a}.,,
+LINEA-155,,,,,,Setup,Cart has {variant_a} quantity 2.,,
+LINEA-155,,,,,,1,Place a COD order with {valid_form},,
+LINEA-155,,,,,,2,Open the cart,,Cart is empty; cart icon has no count
+LINEA-155,,,,,,3,Run SQL-2 again,,Stock of {variant_a} = value before − 2; cart_items of {customer_a} has no row for it
+LINEA-156,Verify a required field with only spaces blocks the order with a Vietnamese message,LQ-45-AC5,Equivalence partitioning,High,Negative,Setup,Signed in as {customer_a}.,,
+LINEA-156,,,,,,Setup,Cart has 1 line.,,
+LINEA-156,,,,,,1,Open checkout and fill in {valid_form},,
+LINEA-156,,,,,,2,Replace 'Họ' with 3 spaces,'   ',
+LINEA-156,,,,,,3,Click 'Hoàn tất đơn hàng',,Order is not placed; a Vietnamese message says 'Họ' is required
+LINEA-156,,,,,,4,"Restore 'Họ', replace 'Địa chỉ' with 3 spaces and click again",,Order is not placed; a Vietnamese message says 'Địa chỉ' is required
+LINEA-156,,,,,,5,Run SQL-1,,No new order
+LINEA-157,Verify leading and trailing spaces are removed before saving,LQ-45-AC5,Equivalence partitioning,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-157,,,,,,Setup,Cart has 1 line.,,
+LINEA-157,,,,,,1,"Open checkout and fill in {valid_form}, but type '  Lan  ' in 'Họ' and '  0912345678  ' in 'Số điện thoại'",,
+LINEA-157,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,Order is placed
+LINEA-157,,,,,,3,Run SQL-1,,recipientName starts with 'Lan' (no leading space); recipientPhone = '0912345678'
+LINEA-158,Verify a phone number of 10 digits starting with 0 is accepted (boundary),LQ-45-AC6,Boundary value analysis,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-158,,,,,,Setup,Cart has 1 line.,,
+LINEA-158,,,,,,1,Open checkout and fill in {valid_form} with phone 0912345678 (10 digits),0912345678,
+LINEA-158,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,Order is placed; no phone error
+LINEA-159,"Verify invalid phone numbers are rejected (9 digits, 11 digits, letters, not starting with 0)",LQ-45-AC6,"Boundary value analysis, Equivalence partitioning",High,Negative,Setup,Signed in as {customer_a}.,,
+LINEA-159,,,,,,Setup,Cart has 1 line.,,
+LINEA-159,,,,,,1,Open checkout and fill in {valid_form},,
+LINEA-159,,,,,,2,Enter phone 091234567 (9 digits) and click 'Hoàn tất đơn hàng',091234567,Not placed; message: phone must have 10 digits and start with 0
+LINEA-159,,,,,,3,Enter 09123456789 (11 digits) and click again,09123456789,Same message
+LINEA-159,,,,,,4,Enter 'abc' and click again,abc,Same message
+LINEA-159,,,,,,5,"Enter 1912345678 (10 digits, not starting with 0) and click again",1912345678,Same message
+LINEA-159,,,,,,6,Run SQL-1,,No new order
+LINEA-160,Verify the order is blocked when stock drops below the cart quantity before placing,LQ-45-AC7,Use case,High,Negative,Setup,Signed in as {customer_a} in Chrome.,,
+LINEA-160,,,,,,Setup,Cart has {variant_b} quantity 2.,,
+LINEA-160,,,,,,Setup,Admin signed in in another browser.,,
+LINEA-160,,,,,,1,Open checkout as {customer_a} and fill in {valid_form},,
+LINEA-160,,,,,,2,"As admin, set the stock of {variant_b} to 1",,
+LINEA-160,,,,,,3,"As {customer_a}, choose COD and click 'Hoàn tất đơn hàng'",,Order is not placed; a Vietnamese message names the product that does not have enough stock
+LINEA-160,,,,,,4,Run SQL-1 and SQL-2,,No new order; stock of {variant_b} is still 1

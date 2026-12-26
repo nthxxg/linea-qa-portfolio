@@ -1,0 +1,141 @@
+Case ID,Title,Requirement,Technique,Priority,Type,Step,Action,Test data,Expected result
+LINEA-125,Verify adding a product with material and size selected creates a new cart line,LQ-31-AC1,Use case,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-125,,,,,,Setup,Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).,,
+LINEA-125,,,,,,1,Open the product page of {variant_low},{variant_low},
+LINEA-125,,,,,,2,"Keep the pre-selected material and size, quantity 1",,
+LINEA-125,,,,,,3,Click 'Thêm vào giỏ hàng',,Toast 'Đã thêm vào giỏ' shows '1x <product name>'; cart icon count = 1
+LINEA-125,,,,,,4,Open the cart drawer,,"Drawer has 1 line with product name, material in Vietnamese, size (if any), unit price"
+LINEA-126,Verify adding the same variant again increases the existing line quantity,LQ-31-AC2,Equivalence partitioning,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-126,,,,,,Setup,Cart has exactly 1 line: {variant_low} quantity 1.,,
+LINEA-126,,,,,,1,Open the product page of {variant_low},{variant_low},
+LINEA-126,,,,,,2,Click 'Thêm vào giỏ hàng' with quantity 1,,Toast shows; cart icon count = 2
+LINEA-126,,,,,,3,Open the cart drawer,,Still 1 line; its quantity = 2; no second line
+LINEA-127,Verify adding a different variant of the same product creates a separate line,LQ-31-AC3,Equivalence partitioning,Medium,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-127,,,,,,Setup,"Cart has exactly 1 line: {product_multi} variant 1, quantity 1.",,
+LINEA-127,,,,,,1,Open the product page of {product_multi},{product_multi},
+LINEA-127,,,,,,2,Select variant 2 (another material or size),variant 2,
+LINEA-127,,,,,,3,Click 'Thêm vào giỏ hàng',,Toast shows; cart icon count = 2
+LINEA-127,,,,,,4,Open the cart drawer,,"2 separate lines of the same product, each quantity 1, each showing its own material/size"
+LINEA-128,Verify quantity can reach exactly the variant stock and '+' is then disabled,LQ-31-AC4,Boundary value analysis,High,Positive,Setup,Signed in as {customer_a}.,,
+LINEA-128,,,,,,Setup,Cart has {variant_low} quantity 4.,,
+LINEA-128,,,,,,Setup,{variant_low} stock = 5.,,
+LINEA-128,,,,,,1,Open the product page of {variant_low},{variant_low} (stock 5),
+LINEA-128,,,,,,2,Click 'Thêm vào giỏ hàng' with quantity 1,"quantity 1 (4 → 5, boundary = stock)",Toast shows; item is added
+LINEA-128,,,,,,3,Open the cart drawer,,Line quantity = 5 (= stock); '+' button on the line is disabled
+LINEA-129,Verify adding once more at the stock limit adds nothing and shows a message,LQ-31-AC4,Boundary value analysis,High,Negative,Setup,Signed in as {customer_a}.,,
+LINEA-129,,,,,,Setup,Cart has {variant_low} quantity 5 (= stock).,,
+LINEA-129,,,,,,1,Open the product page of {variant_low},{variant_low} (stock 5),
+LINEA-129,,,,,,2,Click 'Thêm vào giỏ hàng' with quantity 1,"quantity 1 (5 → 6, boundary = stock + 1)",Nothing is added; a message explains the stock limit; NO success toast
+LINEA-129,,,,,,3,Open the cart drawer,,Line quantity stays 5; cart icon count unchanged
+LINEA-130,Verify adding a quantity that would push the line over stock is blocked,LQ-31-AC4,"Boundary value analysis, Error guessing",High,Negative,Setup,Signed in as {customer_a}.,,
+LINEA-130,,,,,,Setup,Cart has {variant_low} quantity 4.,,
+LINEA-130,,,,,,Setup,{variant_low} stock = 5.,,
+LINEA-130,,,,,,1,Open the product page of {variant_low},{variant_low} (stock 5),
+LINEA-130,,,,,,2,Set quantity to 2 on the product page,2 (4 + 2 = 6 > stock),
+LINEA-130,,,,,,3,Click 'Thêm vào giỏ hàng',,"Line is not pushed over stock: either nothing is added with a message, or the quantity is capped at 5 with a message"
+LINEA-130,,,,,,4,Open the cart drawer,,Line quantity is not above 5
+LINEA-131,Verify a guest can add to cart and the cart is kept after a page reload,LQ-31-AC5,Use case,Medium,Positive,Setup,"Signed out (guest), new private window, empty cart.",,
+LINEA-131,,,,,,1,Open the product page of {variant_low},{variant_low},
+LINEA-131,,,,,,2,Click 'Thêm vào giỏ hàng',,Toast shows; cart icon count = 1
+LINEA-131,,,,,,3,Reload the page (F5),,Cart icon count still 1
+LINEA-131,,,,,,4,Open the cart drawer,,Line {variant_low} quantity 1 is still there
+LINEA-132,Verify an out-of-stock size is crossed out and cannot be selected,LQ-31-AC6,Equivalence partitioning,Medium,Negative,Setup,Signed out (guest).,,
+LINEA-132,,,,,,Setup,{variant_oos_size} has stock 0; other sizes of the same material are in stock.,,
+LINEA-132,,,,,,1,Open the product page of {product_multi},{product_multi},
+LINEA-132,,,,,,2,Select the material of {variant_oos_size},{variant_oos_size},
+LINEA-132,,,,,,3,Look at the size of {variant_oos_size},,The size is shown crossed out
+LINEA-132,,,,,,4,Click that size,,The size is not selected; the selected in-stock size stays selected
+LINEA-133,Verify an out-of-stock product without sizes shows 'Hết hàng' and cannot be added,LQ-31-AC6,Equivalence partitioning,Medium,Negative,Setup,"Signed out (guest), empty cart.",,
+LINEA-133,,,,,,Setup,{product_oos} has no sizes and stock 0.,,
+LINEA-133,,,,,,1,Open the product page of {product_oos},{product_oos},Add button shows 'Hết hàng' and is disabled
+LINEA-133,,,,,,2,Click the 'Hết hàng' button,,Nothing is added; cart icon has no count
+LINEA-197,Verify the server refuses to add a product with sizes when no size is sent,LQ-31-AC7,Equivalence partitioning,Medium,Negative,Setup,*Postman: request 00 of folder Cart sent (signed in as qa_a).,,
+LINEA-197,,,,,,Setup,"Env m8ProductId = ""Lắc tay Bạc đính đá 060275"", a product with sizes.*",,
+LINEA-197,,,,,,1,"In Postman, send `C09 [LQ-31 AC7]` (folder Cart): `POST /cart` with the productId of the product and no `variantId`",,"Refused (400) with a message asking to choose a variant (""chọn biến thể"")"
+LINEA-197,,,,,,2,Run SQL-C,"Lệnh SQL-C tương ứng:  SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa_a';","*No row ""Lắc tay Bạc đính đá 060275"" with sku NULL*."
+LINEA-134,Verify '+' increases the line quantity by 1 and updates all totals,LQ-33-AC1,Equivalence partitioning,High,Positive,Setup,Signed out (guest).,,
+LINEA-134,,,,,,Setup,Cart has {variant_low} quantity 1 (stock 5).,,
+LINEA-134,,,,,,Setup,Cart page '/gio-hang' is open.,,
+LINEA-134,,,,,,1,Click '+' on the line,,Quantity = 2; line total = 2 x unit price; 'Tạm tính' and 'Tổng cộng' update; cart icon count = 2
+LINEA-135,Verify '−' decreases the line quantity by 1 when quantity is 2,LQ-33-AC2,Boundary value analysis,Medium,Positive,Setup,Signed out (guest).,,
+LINEA-135,,,,,,Setup,Cart has {variant_low} quantity 2.,,
+LINEA-135,,,,,,Setup,Cart page is open.,,
+LINEA-135,,,,,,1,Click '−' on the line,quantity 2 → 1 (boundary),"Quantity = 1; line total, 'Tạm tính', 'Tổng cộng' and cart icon count update"
+LINEA-136,Verify '+' becomes disabled when the line quantity reaches stock,LQ-33-AC3,Boundary value analysis,High,Negative,Setup,Signed out (guest).,,
+LINEA-136,,,,,,Setup,Cart has {variant_low} quantity 4 (stock 5).,,
+LINEA-136,,,,,,Setup,Cart page is open.,,
+LINEA-136,,,,,,1,Click '+' on the line,4 → 5 (= stock),Quantity = 5; '+' is disabled
+LINEA-136,,,,,,2,Click '+' again,5 → 6 (stock + 1),Nothing happens; quantity stays 5
+LINEA-137,Verify 'Xóa' removes the line immediately and updates totals,LQ-33-AC4,Equivalence partitioning,High,Positive,Setup,Signed out (guest).,,
+LINEA-137,,,,,,Setup,Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1.,,
+LINEA-137,,,,,,Setup,Cart page is open.,,
+LINEA-137,,,,,,1,Click 'Xóa' on the {variant_low} line,,"The line disappears with no confirmation; 'Tạm tính', 'Tổng cộng' and cart icon count only include {product_multi}"
+LINEA-137,,,,,,2,Open the cart drawer,,Drawer shows only {product_multi}
+LINEA-138,Verify '−' at quantity 1 removes the line,LQ-33-AC5,Boundary value analysis,Medium,Positive,Setup,Signed out (guest).,,
+LINEA-138,,,,,,Setup,Cart has 2 lines: {variant_low} quantity 1 and {product_multi} quantity 1.,,
+LINEA-138,,,,,,Setup,Cart drawer is open.,,
+LINEA-138,,,,,,1,Click '−' on the {variant_low} line,quantity 1 → 0 (boundary),The {variant_low} line is removed; totals and cart icon count update
+LINEA-139,Verify a change in the drawer matches the cart page and is kept after reload,LQ-33-AC6,Use case,Medium,Positive,Setup,Signed out (guest).,,
+LINEA-139,,,,,,Setup,Cart has {variant_low} quantity 1.,,
+LINEA-139,,,,,,1,Open the cart drawer and click '+' on the line,,Drawer quantity = 2
+LINEA-139,,,,,,2,Click 'Xem giỏ hàng',,Cart page quantity = 2; totals match 2 x unit price; cart icon count = 2
+LINEA-139,,,,,,3,Reload the page (F5),,Quantity still 2
+LINEA-140,Verify removing the last line shows the empty cart state,LQ-33-AC7,Equivalence partitioning,Medium,Positive,Setup,Signed out (guest).,,
+LINEA-140,,,,,,Setup,Cart has 1 line.,,
+LINEA-140,,,,,,Setup,Cart page is open.,,
+LINEA-140,,,,,,1,Click 'Xóa' on the line,,Page shows 'Giỏ hàng của bạn đang trống' and button 'Tiếp tục mua sắm'; cart icon shows no count
+LINEA-140,,,,,,2,Click 'Tiếp tục mua sắm',,Shopping page opens
+LINEA-140,,,,,,3,Open the cart drawer,,Drawer shows 'Giỏ hàng trống'
+LINEA-141,Verify guest cart items are added to an empty account cart on sign-in,LQ-34-AC1,Use case,High,Positive,Setup,Guest in a new private window.,,
+LINEA-141,,,,,,Setup,Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).,,
+LINEA-141,,,,,,1,"As guest, add {variant_low} quantity 2",,
+LINEA-141,,,,,,2,Sign in as {customer_b},{customer_b},
+LINEA-141,,,,,,3,Open the cart page,,1 line {variant_low} quantity 2
+LINEA-141,,,,,,4,Run the cart SQL in DBeaver,SQL: cart_items of the account (query from Mentor),1 row for {customer_b}: {variant_low} quantity 2 (added once)
+LINEA-142,Verify same-variant quantities are summed on sign-in when below stock,LQ-34-AC2,Equivalence partitioning,Medium,Positive,Setup,{customer_b} account cart (DB) has {variant_low} quantity 1; no other lines.,,
+LINEA-142,,,,,,Setup,"Guest in a new private window, empty cart.",,
+LINEA-142,,,,,,1,"As guest, add {variant_low} quantity 2",,
+LINEA-142,,,,,,2,Sign in as {customer_b},{customer_b},
+LINEA-142,,,,,,3,Open the cart page and run the cart SQL,SQL: cart_items of the account (query from Mentor),UI and DB both show {variant_low} quantity 3 (1 + 2)
+LINEA-143,Verify same-variant merge is capped at stock with a message,LQ-34-AC2,Boundary value analysis,High,Negative,Setup,{customer_b} account cart (DB) has {variant_low} quantity 3 (stock 5).,,
+LINEA-143,,,,,,Setup,"Guest in a new private window, empty cart.",,
+LINEA-143,,,,,,1,"As guest, add {variant_low} quantity 3",,
+LINEA-143,,,,,,2,Sign in as {customer_b},{customer_b},A message says the quantity was limited by stock
+LINEA-143,,,,,,3,Open the cart page and run the cart SQL,SQL: cart_items of the account (query from Mentor),UI and DB both show quantity 5 (not 6)
+LINEA-144,Verify the signed-in cart is the same in another browser,LQ-34-AC3,Use case,High,Positive,Setup,{customer_b} signed in on Chrome with cart {variant_low} quantity 2 (UI and DB match).,,
+LINEA-144,,,,,,Setup,"Safari private window is open, signed out.",,
+LINEA-144,,,,,,1,"In Safari, sign in as {customer_b}",{customer_b},
+LINEA-144,,,,,,2,Open the cart page,,"Cart shows {variant_low} quantity 2, same as Chrome and DB"
+LINEA-145,Verify signing out and in again does not change any quantity,LQ-34-AC4,State transition,High,Negative,Setup,"{customer_b} signed in, cart {variant_low} quantity 2 (UI and DB match).",,
+LINEA-145,,,,,,1,Sign out,,
+LINEA-145,,,,,,2,Sign in again as {customer_b},{customer_b},
+LINEA-145,,,,,,3,Open the cart page and run the cart SQL,SQL: cart_items of the account (query from Mentor),UI and DB both show quantity 2
+LINEA-145,,,,,,4,Repeat steps 1–3 once more,,UI and DB still show quantity 2
+LINEA-146,Verify the cart on this browser is empty after sign-out and items stay on the account,LQ-34-AC5,State transition,High,Positive,Setup,"{customer_b} signed in, cart {variant_low} quantity 2.",,
+LINEA-146,,,,,,1,Click 'Đăng Xuất',,
+LINEA-146,,,,,,2,Open the cart page,,Cart icon has no count; 'Giỏ hàng của bạn đang trống' is shown
+LINEA-146,,,,,,3,Run the cart SQL,SQL: cart_items of the account (query from Mentor),{customer_b} still has {variant_low} quantity 2 in the DB
+LINEA-147,Verify a second user on the same browser does not get the previous user's items,LQ-34-AC6,Error guessing,High,Negative,Setup,Same private window.,,
+LINEA-147,,,,,,Setup,{customer_b} signed in with cart {variant_low} quantity 2.,,
+LINEA-147,,,,,,Setup,Cart of {customer_a} is empty in the browser AND in the DB (no cart_items rows).,,
+LINEA-147,,,,,,1,Sign out {customer_b},,
+LINEA-147,,,,,,2,Sign in as {customer_a},{customer_a},
+LINEA-147,,,,,,3,Open the cart page,,{customer_a} cart is empty
+LINEA-147,,,,,,4,Run the cart SQL for {customer_a},SQL: cart_items of the account (query from Mentor),No cart_items rows for {customer_a}
+LINEA-148,Verify an unavailable guest item is removed with a message on sign-in,LQ-34-AC7,Error guessing,Medium,Negative,Setup,Guest in a new private window with {product_temp} quantity 1 in the cart.,,
+LINEA-148,,,,,,Setup,Cart of {customer_b} is empty in the browser AND in the DB (no cart_items rows).,,
+LINEA-148,,,,,,1,"In another browser, as admin, hide or deactivate {product_temp}",admin / admin123,
+LINEA-148,,,,,,2,"Back as guest, sign in as {customer_b}",{customer_b},A message names {product_temp} as no longer available
+LINEA-148,,,,,,3,Open the cart page,,{product_temp} is not in the cart
+LINEA-149,Verify cart quantity does not grow after several sign-out and sign-in cycles,"LQ-34-AC4, LQ-38",State transition,Medium,Negative,Setup,{customer_a} cart is empty in the UI and in the DB,,
+LINEA-149,,,,,,1,Sign in as {customer_a} and add {variant_low} quantity 1,"{customer_a}, {variant_low}",Cart quantity = 1
+LINEA-149,,,,,,2,"Sign out, then sign in as {customer_a} again. Repeat 3 times",3 cycles,Cart quantity is still 1
+LINEA-149,,,,,,3,Open the cart page and run the cart SQL,SQL: cart_items of the account (query from Mentor),UI and DB both show quantity 1
+LINEA-196,Verify the account cart is restored once after sign-in and does not grow after reloads,"LQ-34-AC4, LQ-65",State transition,High,Positive,Setup,qa_a signed out.,,
+LINEA-196,,,,,,Setup,DB cart of qa_a = exactly 1 row VTB-001-36-SILV x1.,,
+LINEA-196,,,,,,Setup,"DevTools Network open, filter `cart`.",,
+LINEA-196,,,,,,1,Sign in as qa_a,,"Cart icon 1. Network: `GET /cart` 200, no `POST /cart`"
+LINEA-196,,,,,,2,"Press F5 three times, open the cart after each",,Quantity stays 1. No `POST /cart`
+LINEA-196,,,,,,3,Run SQL-C,"Lệnh SQL-C tương ứng:  SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa_a';",quantity = 1
+LINEA-196,,,,,,4,"Sign out, sign in again",,Quantity 1. No `POST /cart`
+LINEA-196,,,,,,5,Run SQL-C,"Lệnh SQL-C tương ứng:  SELECT p.name, v.sku, ci.quantity FROM cart_items ci JOIN users u ON u.id = ci.""userId"" JOIN products p ON p.id = ci.""productId"" LEFT JOIN product_variants v ON v.id = ci.""variantId"" WHERE u.username = 'qa_a';",quantity = 1

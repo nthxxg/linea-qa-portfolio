@@ -1,0 +1,62 @@
+Bug,Title,Severity,Status,Found by,Test cases
+LQ-25,[Auth][BE] Sign-in with unverified account returns 403 instead of 401 EMAIL_NOT_VERIFIED,Major,Open,Run #1,LINEA-90 LINEA-91
+LQ-26,"[Auth][FE] Disabled account sees ""wrong credentials"" message instead of locked-account dialog",Major,Open,Run #1,LINEA-103
+LQ-27,[Auth][BE][Security] Wrong password on a disabled account reveals the account is locked,Major,Open,Run #1,LINEA-104
+LQ-28,[Auth][BE] Duplicate username/email returns HTTP 400 instead of 409,Minor,Open,Run #1,LINEA-71 LINEA-73 LINEA-88
+LQ-29,"[Auth][FE] After sign-in from a protected page, user lands on Home instead of the original page",Minor,Open,Run #1,LINEA-100
+LQ-30,[Auth][BE][Security] Password reset does not sign out other sessions,Critical,Fixed,Run #1,LINEA-123
+LQ-32,"[Cart][FE] Cart shows material in English (""White Gold"") instead of Vietnamese (""Vàng trắng"")",Minor,Open,Exploratory charter M5 (07/12),None
+LQ-35,"[Cart][FE][Security] Cart is not cleared on sign-out, so the next user on the same browser gets it saved to their account",Critical,Fixed,Run #2,LINEA-146 LINEA-147
+LQ-36,[Cart][FE] Adding more than the stock shows a success message and the quantity is capped silently,Major,Open,Run #2,LINEA-129 LINEA-130
+LQ-37,[Cart][FE] Signed-in cart is not loaded from the account on another browser or tab,Major,Open,Run #2; Run #2 (blocked by); Run #3,LINEA-143 LINEA-144 LINEA-145 LINEA-142
+LQ-38,[Cart][BE][FE] Cart quantity grows on every sign-in and goes above stock,Major,Open,Run #3,LINEA-149
+LQ-39,[Auth][FE] Sign-in and sign-up forms do not mark required fields or show input rules before submit,Minor,Open,GUI checklist (LQ-20),None
+LQ-40,[Auth][FE] First field is not focused when the sign-in or sign-up form opens,Minor,Open,GUI checklist (LQ-20),None
+LQ-41,"[Footer][FE] Footer email is plain text, not a clickable mailto link",Minor,Open,GUI checklist (LQ-20),None
+LQ-46,"[Checkout][FE][BE] Phone number accepts any text, such as letters or 36 characters",Major,Open,Run #4,LINEA-159
+LQ-47,[Checkout][FE][BE] Required fields with only spaces are accepted at checkout,Major,Open,Regression (not run); Run #4,LINEA-156 LINEA-161
+LQ-48,[Checkout][FE][BE] Spaces around name and phone are saved as typed (not trimmed),Minor,Open,Run #4,LINEA-157
+LQ-49,[Admin][FE] Admin cannot remove a product's sale price once it is set,Major,Open,Exploratory charter #2 M6 (13/12),LINEA-162
+LQ-50,[Admin][BE] Deleting a variant leaves orphan cart rows and unlinks past orders,Major,Open,Exploratory charter #2 M6 (13/12),LINEA-163
+LQ-51,"[Orders][FE] [BE]Order detail shows the order total as ""Tạm tính"" (subtotal)",Major,Open,Exploratory charter #2 M6 (13/12),LINEA-164
+LQ-52,[Product][FE] Out-of-stock size looks available when it is selected by default,Major,Open,Exploratory charter #2 M6 (13/12),LINEA-165
+LQ-55,[Voucher][FE][BE] Percentage voucher ignores the maximum discount,Critical,Fixed,Run #5,LINEA-182
+LQ-56,[Voucher][BE] Fixed voucher larger than the subtotal also removes shipping and saves a discount larger than the order,Critical,Fixed,Run #5,LINEA-185
+LQ-57,[Voucher][FE][BE] Voucher code is case-sensitive at checkout,Minor,Open,Run #5,LINEA-194
+LQ-58,[Voucher][FE][BE] Admin cannot create a voucher without a minimum order or usage limit,Major,Open,Exploratory charter M8 (14/12),LINEA-251
+LQ-59,[Voucher][FE] Admin voucher search and filters only look at the current page,Minor,Open,Found during Run #5 (admin page),LINEA-252
+LQ-60,[Voucher][FE] Voucher stays applied after the subtotal drops below the minimum order value,Minor,Fixed,Run #5,LINEA-189
+LQ-61,"[Checkout][BE] Server takes the shipping fee from the request, so an order can be placed with no shipping fee",Critical,Fixed,Postman Checkout O01 (LQ-42),None
+LQ-62,[Checkout][BE] Guest order is accepted without an email address,Major,Open,Postman Checkout O02 (LQ-42),None
+LQ-63,[Voucher][BE] Guest checkout ignores the per-customer usage limit of a voucher,Major,Open,Postman Voucher V08-V09 (LQ-42),None
+LQ-64,[Voucher][BE] Category and product limits of a voucher are never checked when an order is placed,Major,Open,Postman Voucher V10 (LQ-42),None
+LQ-65,[Cart][FE] Server cart is not restored after sign-in (GET /cart response shape mismatch),Major,Fixed,Retest of the LQ-35 fix (17/12),None
+LQ-66,"[Checkout][FE] Placing an order empties the whole server cart, including items added in another tab",Minor,Open,Retest of the LQ-35 fix (18/12),None
+LQ-72,"[Checkout][FE] ""Voucher removed, below minimum"" warning appears after a successful order",Minor,Open,Found during Run #6 (19/12),None
+LQ-73,[Auth][BE] A locked customer can still change the cart until the access token expires (up to 15 min),Major,Open,Account lock check in Run #6 (19/12),None
+LQ-74,"[Orders][FE] Admin status menu offers ""Yêu cầu đổi trả"" on a delivered order, and the update fails",Minor,Open,Run #7,LINEA-216
+LQ-75,"[Orders][FE] Order progress bar shows every step as ""Chờ xử lý"" after a return request",Minor,Open,Exploratory charter M9 (20/12),None
+LQ-76,[Orders][BE] Cancellation email of a COD order still asks the customer to prepare cash on delivery,Minor,Open,Run #7,LINEA-226
+LQ-77,[Orders][BE] Order screens show internal codes and English text to Vietnamese users,Cosmetic,Open,Exploratory charter M9 (20/12),None
+LQ-78,[Orders][BE] Admin gets no notification when a customer cancels a confirmed order,Minor,Open,Run #7,LINEA-228
+LQ-79,"[Orders][BE] A cancelled COD order still shows payment status ""Chờ thanh toán""",Minor,Open,Run #7,LINEA-226
+LQ-81,[Orders][BE] Guest receives no email when the order is delivered,Major,Open,Run #7,LINEA-221
+LQ-90,[Returns][FE][BE] Admin can approve and refund more money than the customer paid,Critical,Fixed,Exploratory charter M10 (22/12),LINEA-235
+LQ-91,[Returns][FE] Approve form proposes a refund that includes the shipping fee,Major,Fixed,Exploratory charter M10 (22/12),LINEA-234
+LQ-92,[Returns][BE] Refund puts damaged items back in stock automatically,Major,Open,Exploratory charter M10 (22/12),LINEA-237
+LQ-93,[Returns][BE] Customer can send a new return request after the first one was rejected,Minor,Open,Exploratory charter M10 (22/12),LINEA-240 LINEA-242
+LQ-94,[Returns][FE][BE] Return request is accepted for an order where the customer paid 0,Minor,Open,Exploratory charter M10 (22/12),LINEA-243
+LQ-95,"[Returns][BE] Cancelling an approved return sends the ""không được chấp nhận"" email",Minor,Open,Exploratory charter M10 (22/12),LINEA-241
+LQ-96,[Returns][FE] Policy pages promise 30 days for returns instead of 7,Minor,Open,Exploratory charter M10 (22/12),LINEA-247
+LQ-97,"[Returns][FE] Order page still shows ""Đã giao"" and the return button after a request is sent",Minor,Open,Exploratory charter M10 (22/12),LINEA-233
+LQ-98,"[Returns][FE] Admin sees only ""Có lỗi xảy ra"" when a return action is refused",Minor,Open,Exploratory charter M10 (22/12),LINEA-238
+LQ-100,"[Returns][FE][BE] STAFF user can refund money, only ADMIN should",Major,Open,Run #8,LINEA-246
+LQ-101,[Returns][FE] Refunded amount is missing on the return request page,Minor,Open,Retest of the LQ-90 fix (24/12),None
+LQ-102,"[Orders][FE] ""Hoàn tiền"" on the order list shows success but nothing is refunded",Major,Open,Retest of the LQ-90 fix (24/12),None
+LQ-103,[Product][BE][Security] Public product API returns the cost price,Major,Fixed,Performance smoke LQ-85 (25/12),LINEA-249
+LQ-104,"[Product][FE] Home, product list and product detail load too slowly on mobile (LCP 11–47 s)",Major,Open,Performance smoke LQ-85 (25/12),None
+LQ-105,"[Product][FE] Quantity, image and sort buttons have no name for screen readers",Minor,Open,Accessibility smoke LQ-85 (25/12),None
+LQ-106,[Footer][FE] Footer text is too light to read easily (contrast 3.66:1),Minor,Open,Accessibility smoke LQ-85 (25/12),None
+LQ-107,[Product][BE][Security] Public product API lists hidden products when a status is added to the address,Major,Fixed,Performance smoke LQ-85 (25/12),LINEA-250
+LQ-108,[Product][BE][Security] Public materials API shows the data of hidden products,Major,Open,Retest of the LQ-103 fix (25/12),None
+LQ-109,[Order][BE] Customer can read the internal note of the shop in the order response,Minor,Open,Retest of the LQ-103 fix (25/12),None

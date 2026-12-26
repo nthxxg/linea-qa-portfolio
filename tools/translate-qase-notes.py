@@ -4,19 +4,19 @@
 Why: the intern sometimes writes the Actual / step notes in Vietnamese while running
 in Qase, but the repo is a public English portfolio. Qase stays the source of truth
 (raw exports in the gitignored qase-export/ are never touched); this script only
-rewrites the committed copies in test-cases/ using a reviewed glossary
-(test-cases/qase-notes-glossary.csv, columns vi,en). Matching is exact, per note line
+rewrites the committed copies in evidence/qase-export/ using a reviewed glossary
+(tools/data/qase-notes-glossary.csv, columns vi,en). Matching is exact, per note line
 ("1. <note>"), so nothing is guessed. A Vietnamese note that is not in the glossary
 stops the script: add it to the glossary (Mentor translates, intern reviews), then rerun.
 UI strings inside quotes stay Vietnamese on purpose (they are what the app shows).
 
-Usage: python3 tools/translate-qase-notes.py test-cases/<file>_qase-export.csv [...]
+Usage: python3 tools/translate-qase-notes.py evidence/qase-export/<file>_qase-export.csv [...]
 """
 import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GLOSSARY = ROOT / "test-cases" / "qase-notes-glossary.csv"
+GLOSSARY = ROOT / "tools" / "data" / "qase-notes-glossary.csv"
 VI = re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", re.I)
 FIELDS = ("comment", "steps_comments")
 

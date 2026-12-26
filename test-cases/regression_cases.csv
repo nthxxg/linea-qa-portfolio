@@ -1,0 +1,64 @@
+Case ID,Title,Requirement,Technique,Priority,Type,Step,Action,Test data,Expected result
+LINEA-161,Verify checkout blocks an address or phone that contains only spaces,LQ-47,Equivalence partitioning,High,Negative,Setup,Signed in as {customer_a}.,,
+LINEA-161,,,,,,Setup,Cart has 1 line: {variant_a} quantity 1.,,
+LINEA-161,,,,,,1,"Open checkout and fill {valid_form}, but type 3 spaces in the address field",,
+LINEA-161,,,,,,2,Click 'Hoàn tất đơn hàng',,Order is blocked; a Vietnamese message names the address field
+LINEA-161,,,,,,3,"Fix the address, type 3 spaces in the phone field, click 'Hoàn tất đơn hàng'",,Order is blocked; a Vietnamese message names the phone field
+LINEA-161,,,,,,4,"In DBeaver (linea_test) run: SELECT ""orderCode"", ""recipientPhone"", ""shippingAddress"", ""createdAt"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 3; (shows the 3 newest orders, to confirm no new order was created)",,No new order created in steps 2-3
+LINEA-162,Verify admin can remove a product's sale price,LQ-49,,High,Negative,Setup,Signed in as admin.,,
+LINEA-162,,,,,,Setup,A test product has a sale price (Giá khuyến mãi) lower than its price.,,
+LINEA-162,,,,,,1,"Open the product in admin, clear 'Giá khuyến mãi', click save",,
+LINEA-162,,,,,,2,Reopen the product in admin,,'Giá khuyến mãi' is empty
+LINEA-162,,,,,,3,Open the product page in the shop,,"Only the normal price is shown, no sale price"
+LINEA-162,,,,,,4,"In DBeaver run: SELECT name, price, ""discountPrice"" FROM products WHERE name = '<test product name>'; (shows the saved prices of the test product)",,discountPrice is NULL
+LINEA-163,Verify deleting a variant does not leave an orphan cart row or unlink past orders,LQ-50,,High,Negative,Setup,Admin creates a new test variant (stock 5) on a test product.,,
+LINEA-163,,,,,,Setup,{customer_a} has this variant in the cart and 1 past order with it.,,
+LINEA-163,,,,,,1,"As admin, delete the test variant",,"Delete is blocked with a message, or the variant is hidden instead of deleted"
+LINEA-163,,,,,,2,"As {customer_a}, open the cart",,Cart shows no broken line; any line can be removed
+LINEA-163,,,,,,3,"In DBeaver run: SELECT ci.id, ci.""variantId"" FROM cart_items ci JOIN users u ON u.id = ci.""userId"" WHERE u.username = 'qa_a'; (lists the cart rows of qa_a and their variant)",,No row with variantId NULL for a product that has variants
+LINEA-163,,,,,,4,"In DBeaver run: SELECT o.""orderCode"", oi.""variantId"", oi.""variantAttributes"" FROM order_items oi JOIN orders o ON o.id = oi.""orderId"" ORDER BY o.""createdAt"" DESC LIMIT 5; (shows if past order lines still point to a variant)",,Past order lines keep their variantId
+LINEA-164,Verify order detail shows the items subtotal as 'Tạm tính',LQ-51,,Medium,Negative,Setup,"Signed in as {customer_a}, who has a COD order with shipping fee 30,000 (e.g.",,
+LINEA-164,,,,,,Setup,ORD-20261213-004).,,
+LINEA-164,,,,,,1,Open 'Đơn hàng của tôi' and open the order,,
+LINEA-164,,,,,,2,"Compare 'Tạm tính', shipping fee and total",,'Tạm tính' = items only; Tạm tính + shipping fee - discount = total
+LINEA-164,,,,,,3,"In DBeaver run: SELECT ""orderCode"", subtotal, ""shippingFee"", ""totalAmount"" FROM orders WHERE ""orderCode"" = 'ORD-20261213-004'; (shows the stored amounts of that order)",,"UI values match subtotal, shippingFee, totalAmount"
+LINEA-165,Verify an out-of-stock size looks unavailable even when it is selected by default,LQ-52,,Medium,Negative,Setup,A product whose first size has stock 0 and another size has stock > 0.,,
+LINEA-165,,,,,,1,Open the product page,,
+LINEA-165,,,,,,2,Look at the first (auto-selected) size,,The size is greyed out and crossed out like other out-of-stock sizes
+LINEA-165,,,,,,3,Hover over it,,Cursor shows it cannot be chosen
+LINEA-248,Verify the full amount paid can be refunded for an order with a free-shipping voucher,"LQ-99-AC3, LQ-99-AC5",Boundary value analysis,High,Positive,Setup,"App runs locally (shop localhost:8080, API localhost:3001/api, DB linea_test).",,
+LINEA-248,,,,,,Setup,"ORD-20261225-004 was moved step by step to ""Đã giao hàng"" and has no return request.",,
+LINEA-248,,,,,,Setup,qa_a signed in on Chrome Incognito; admin signed in on Safari Private.,,
+LINEA-248,,,,,,1,Data check: run the SQL in DBeaver,"SELECT o.""orderCode"", o.status, p.status AS pay, o.""totalAmount"" AS max_refund, vo.code AS voucher, (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses, (SELECT string_agg(r.status::text || ' ' || COALESCE(r.""refundAmount""::text, ''), ', ') FROM return_requests r WHERE r.""orderId"" = o.id) AS request FROM orders o JOIN payments p ON p.""orderId"" = o.id LEFT JOIN vouchers vo ON vo.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-004';","DELIVERED, PAID, max_refund 800000, voucher QA_SHIP, request empty. If not: mark Blocked and tell the mentor"
+LINEA-248,,,,,,2,Customer sends a return request,"Order ORD-20261225-004 · ""Yêu cầu đổi trả"" · reason: ""Không vừa cỡ"" · no photo","Toast ""Yêu cầu đổi trả đã được gửi…"""
+LINEA-248,,,,,,3,"Admin opens ""Duyệt yêu cầu"" and reads the form","Admin → ""Yêu cầu đổi trả"" → search ORD-20261225-004 → ""Xem chi tiết"" → ""Duyệt yêu cầu""",The amount field shows 800000 and the hint says the maximum is 800.000
+LINEA-248,,,,,,4,Admin types max + 1,Amount: 800001,A red message appears and the approve button cannot be clicked
+LINEA-248,,,,,,5,Admin approves the maximum,Amount: 800000,"Status ""Đã duyệt"""
+LINEA-248,,,,,,6,"Admin opens ""Hoàn tiền"" and types max + 1","Amount: 800001 · method ""Chuyển khoản ngân hàng""",A red message appears and the refund button cannot be clicked
+LINEA-248,,,,,,7,Admin refunds the maximum,"Amount: 800000 · method ""Chuyển khoản ngân hàng""","Toast ""Đã hoàn tiền thành công""; status ""Hoàn tất"""
+LINEA-248,,,,,,8,Run the same SQL again,"SELECT o.""orderCode"", o.status, p.status AS pay, o.""totalAmount"" AS max_refund, vo.code AS voucher, (SELECT COUNT(1) FROM voucher_usages vu WHERE vu.""orderId"" = o.id) AS voucher_uses, (SELECT string_agg(r.status::text || ' ' || COALESCE(r.""refundAmount""::text, ''), ', ') FROM return_requests r WHERE r.""orderId"" = o.id) AS request FROM orders o JOIN payments p ON p.""orderId"" = o.id LEFT JOIN vouchers vo ON vo.id = o.""voucherId"" WHERE o.""orderCode"" = 'ORD-20261225-004';","RETURNED, REFUNDED, voucher_uses 1 (not given back, D56), request COMPLETED 800000"
+LINEA-249,Verify the cost price is hidden from visitors and customers but visible to ADMIN and STAFF,LQ-103,Decision table,High,Negative,Setup,"App runs locally (shop localhost:8080, API localhost:3001/api, DB linea_test).",,
+LINEA-249,,,,,,Setup,"Product ""Lắc tay Bạc đính đá 060275"" has cost price 400000.",,
+LINEA-249,,,,,,Setup,"Users: visitor, qa_a, admin, staff.",,
+LINEA-249,,,,,,1,Visitor (not signed in) calls the public APIs and searches each response for costPrice,http://localhost:3001/api/products?limit=50 · http://localhost:3001/api/products/slug/lac-tay-bac-dinh-da-060275 · http://localhost:3001/api/products/related/lac-tay-bac-dinh-da-060275 · http://localhost:3001/api/products/cmxmy13vp0003zuqgnzotcq0r/variants · http://localhost:3001/api/materials · http://localhost:3001/api/sizes,costPrice is found 0 times in all 6 responses
+LINEA-249,,,,,,2,Visitor sorts the list by cost price,http://localhost:3001/api/products?limit=50&sort=costPrice:asc compared with http://localhost:3001/api/products?limit=50,"Same order in both lists: the sort value is ignored, so nobody can guess which product is cheaper to buy in"
+LINEA-249,,,,,,3,Customer opens an own order and searches the API response for costPrice,qa_a → order ORD-20261225-002 · DevTools → Network → request named with the order id → Response,costPrice is found 0 times
+LINEA-249,,,,,,4,"Admin opens the product form, then closes it without saving","Admin → ""Sản phẩm"" → edit ""Lắc tay Bạc đính đá 060275""",The cost price field shows 400000
+LINEA-249,,,,,,5,"Staff opens the same form, then closes it without saving","Sign in as staff, same product",The cost price field shows 400000
+LINEA-250,Verify hidden products are not returned by the public product API,LQ-107,Equivalence partitioning,High,Negative,Setup,"App runs locally (shop localhost:8080, API localhost:3001/api, DB linea_test).",,
+LINEA-250,,,,,,Setup,Not signed in. 8 products are on sale.,,
+LINEA-250,,,,,,Setup,"""Shadowline"" is hidden (INACTIVE).",,
+LINEA-250,,,,,,1,Ask the public list for hidden products,http://localhost:3001/api/products?status=INACTIVE,"total = 8, every product has status ACTIVE"
+LINEA-250,,,,,,2,Ask with a status that does not exist,http://localhost:3001/api/products?status=abc,Same list: total = 8
+LINEA-250,,,,,,3,"Open the hidden product by id, by slug and by its variants",http://localhost:3001/api/products/by-id/cmx5tbtmw001izucysdj5lbnb · http://localhost:3001/api/products/slug/shadowline · http://localhost:3001/api/products/cmx5tbtmw001izucysdj5lbnb/variants,404 for all 3
+LINEA-250,,,,,,4,Admin filters the product list by hidden status,"Admin → ""Sản phẩm"" → status filter: ""Ngưng hoạt động""","Hidden products, ""Shadowline"" included, are still listed for the admin"
+LINEA-251,Verify an admin can create a voucher without a minimum order and without a usage limit,LQ-58,Equivalence partitioning,High,Positive,Setup,"App runs locally (shop localhost:8080, API localhost:3001/api, DB linea_test).",,
+LINEA-251,,,,,,Setup,Signed in as admin.,,
+LINEA-251,,,,,,1,Admin fills the new voucher form and leaves 2 fields empty,"Admin → ""Mã giảm giá"" → ""Thêm mã giảm giá"" · code: QA_NOLIMIT · type: fixed amount · value: 10000 · end date: 31/12/2026 · minimum order: leave empty · maximum uses: leave empty",No error message in the form
+LINEA-251,,,,,,2,"Click ""Lưu""",,"Toast ""Đã tạo mã giảm giá""; QA_NOLIMIT is in the list with uses 0 / ∞"
+LINEA-252,Verify the admin voucher search finds a voucher that is on another page,LQ-59,Equivalence partitioning,Medium,Positive,Setup,"App runs locally (shop localhost:8080, API localhost:3001/api, DB linea_test).",,
+LINEA-252,,,,,,Setup,Signed in as admin.,,
+LINEA-252,,,,,,Setup,The voucher list has at least 2 pages (10 per page).,,
+LINEA-252,,,,,,1,Go to page 2 of the voucher list and write down the first code,"Admin → ""Mã giảm giá"" → page 2",Page 2 has at least 1 voucher. If there is no page 2: mark Blocked
+LINEA-252,,,,,,2,"Go back to page 1, type that code in the search box",The code from step 1,The list shows that voucher
+LINEA-252,,,,,,3,Clear the search box,,Page 1 shows its vouchers again

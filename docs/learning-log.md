@@ -1,40 +1,25 @@
 # Learning Log
 
-## D0 – Onboarding (01–02/12/2026) · Jira LQ-9
-- **Đã xong:** Git/SSH/gh · repo `linea-qa-portfolio` (Public + ruleset `protect-main`) · Jira (4 epic, 4 sprint, 10 task) · Qase (LINEA, 7 suite) · app chạy trên DB test `linea_test`
-- **Sản phẩm:** github.com/nthxxg/linea-qa-portfolio · Jira `LQ` · Qase `LINEA`
-- **Test đã chạy:** C8 push thẳng lên `main` → bị chặn (GH013), PASS · Smoke test E7 (trang chủ, login admin, thêm giỏ hàng): PASS
-- **Bug mới:** 0 (1 lỗi cấu hình: ruleset không có hiệu lực khi repo Private)
-- **Học được:**
-  - "Ruleset created" ≠ "đang hoạt động" → kiểm chứng hành vi (verify behavior, not status)
-  - Epic ≠ Sprint ≠ Task; thêm thẻ vào sprint đang chạy = scope change
-  - Test Environment: `linea_test` (TEST, được phá, reset tuỳ ý) ≠ Neon (giữ sạch để demo). Lý do: test có tính phá huỷ, cần lặp lại được (repeatable), cần cô lập (isolation)
-  - Smoke test = kiểm tra build đủ ổn định trước khi test sâu
-- **Git:** `git init` vs `clone` · `.gitignore` trước commit đầu · `git status -uall` · `git check-ignore -v` · `git stash` / `git reset --hard origin/main` (`--hard` xoá cả thay đổi chưa commit → luôn `git status` trước lệnh phá huỷ)
-- **Vướng mắc:** `pbcopy` thiếu `<` · repo bị tạo Private · gõ nhầm `git status pop` (đúng: `git stash pop`)
-- **Đổi môi trường** (trong `backend/`):
-  ```bash
-  cp .env.test.local .env      # làm việc QA (mặc định từ nay)
-  cp .env.neon.local .env      # chỉ khi thật sự cần database Neon
-  ```
-- **Tiếp theo:** D1 (LQ-13): 7 nguyên tắc kiểm thử + STLC
-## D1 – Testing fundamentals (02/12/2026) · Jira LQ-13
-- **Đã xong:** Đóng D0 (PR #1, #2) · đổi key `LQA` → `LQ` trong docs · tài liệu `docs/d1-testing-fundamentals.md` (7 nguyên tắc, STLC, defect clustering áp vào Linea)
-- **Phát hiện thực tế:** repo app chỉ có 1 file test placeholder; cụm lỗi tập trung ở logic tiền (giá, checkout, voucher, doanh thu)
-- **Học được:**
-  - Error → Defect → Failure → Root cause; tester báo *failure*, không đoán dòng code
-  - Không bao giờ nói "không có bug", mà nói "trong phạm vi X chưa phát hiện lỗi S1/S2"
-  - Số liệu là tín hiệu: phải làm sạch dữ liệu (loại 9 commit chỉ dịch thông báo) và ghi rõ giới hạn
-  - Tester làm việc từ **SRS / user story / acceptance criteria**, không từ source code
-- **Git:** không commit trên `main` · cẩn thận `commit -am` và phím ↑ · sau squash merge dùng `git reset --hard origin/main` hoặc `git pull --ff-only` · đặt `--title` cho PR nhiều commit · `git rebase --abort` để thoát rebase dở dang
-- **Vướng mắc:** commit nhầm "test: protection" lên main → PR #1 dính dòng `test` → dọn bằng PR #2
-- **Đổi hướng:** khảo sát tin tuyển intern/fresher VN → chuyển sang học thực chiến: black-box từ user story, test case biên/âm, bug report, Postman + SQL, Playwright cơ bản, AI-assisted testing, luyện phỏng vấn
-- **Tiếp theo:** 03/12 · PO giao user story + AC cho M1 Auth → gửi câu hỏi làm rõ → viết test case
+## D0 · 01–02/12/2026
+- Done (LQ-9): Git, SSH and GitHub CLI; this repository with a protected `main`; Jira (4 epics, 4 sprints, 10 tasks); Qase project LINEA (7 suites); the app runs on the test database `linea_test`
+- Tests: a direct push to `main` is refused (GH013), passed. Smoke test of the home page, admin sign-in and add to cart, passed
+- Found: no app bug. One setup problem: the branch rule has no effect while the repository is private
+- Learned: check the behaviour, not the status ("rule created" does not mean "rule works"); epic, sprint and task are different things; adding a task to a running sprint is a scope change; tests need their own database, because they destroy data and must be repeatable; a smoke test shows that a build is stable enough for deeper testing
+- Problems: repository first created as private, a wrong `git stash pop` command
+- Next: testing fundamentals (LQ-13)
+
+## D1 · 02/12/2026
+- Done (LQ-13): the 7 testing principles, the test process (STLC) and defect clustering, applied to Linea; Jira key changed from `LQA` to `LQ`
+- Found: the app repository has only one placeholder test file. Past fixes are concentrated in the money logic: price, checkout, voucher, revenue
+- Learned: error, defect, failure and root cause are different; a tester reports the failure and does not guess the line of code; never say "there are no bugs", say "in this scope no S1 or S2 defect was found"; numbers need clean data and a stated limit; expected results come from the requirements, not from the source code
+- Problems: a test commit reached `main` by mistake and was cleaned up in PR #2
+- Changed: more practice, less theory: user stories, boundary and negative cases, bug reports, Postman, SQL, basic Playwright
+- Next: review the user stories of M1 Auth and send questions
 
 ## D2 · 03/12/2026
 - Done: LQ-15 Test Plan v1.0.1 + templates (PR #5) · LQ-14 M1 static review, story v1.1 (PR #6) · LQ-23 working model v4 (PR #7) · Jira re-plan Sprint 1
 - In progress: LQ-14 M1 test design – 62 cases drafted (W1), not yet reviewed/imported
-- Learned: 6 câu thần chú đặt câu hỏi làm rõ · 1 nguồn sự thật (Qase/Jira) · CSV import vs export · stash trước khi tạo branch
+- Learned: 6 standard questions to make a requirement clear · one source of truth (Qase and Jira) · CSV import vs export · stash before creating a branch
 - Blockers: none
 - Tomorrow: review + import M1 into Qase, Run #1
 
@@ -86,6 +71,7 @@
 - Done: M6 step 0 risk table (code review), 45' exploratory charter, story LQ-45 (7 AC), bugs LQ-46/LQ-47, 11 P1 cases LINEA-150..160, Run #4 M6 P1: 8 passed / 3 failed
 - Learned: exploratory testing finds what code reading cannot (UI message "Validation failed"); trim-then-check rule; BVA 9/10/11 digits; keep test data, compare before/after with SQL
 - Tomorrow: classify 157, PR test/LQ-17-m6-run4, start M8 voucher decision table
+
 ## D12 · 13/12/2026
 - Done: classified case 157 (no trim, LQ-48); exploratory session #2 (E1–E4): bugs LQ-49 (sale price cannot be removed), LQ-50 (deleting a variant orphans cart rows and unlinks orders), LQ-51 ("Tạm tính" shows total), LQ-52 (out-of-stock size looks available); LQ-47 widened to every required field (sev-major); 5 regression cases LINEA-161..165; full Qase repository export (103 cases); Day plan v2 (5 h/day)
 - Learned: data testing – ask "where did this row come from?" (cuid ids hold a timestamp); a workaround (delete + re-create variant) can hide a second bug; bugs have no parent epic, label = module where the bug lives; Qase CSV steps must be JSON strings
@@ -126,13 +112,13 @@
 - Tomorrow (19/12, Qase down 15:00–18:00): Run 6 blocks A (146, 147, 144, 141, 196), B (154, 181, 182, 184, 185, 186), C (161, 164, 165), D (123 last), account lock check, export, Jira comments, playbook update, PR
 
 ## D18 · 19/12/2026
-- Done: LQ-68 Run #6 finished. Qase Run 6 (18 cases): 13 Passed, 3 Failed (LINEA-161 → LQ-47, 164 → LQ-51, 165 → LQ-52, bugs not fixed yet, as expected), 2 Skipped (162, 163, D34). All cases of the fixed bugs passed (LQ-61, 55, 56, 35, 30, 65), new cases LINEA-196 and 197 passed. Exports: `test-cases/S3-regression_run6_qase-export.csv` + repository export 19/12. Jira: "Confirmed fixed in Run 6" on LQ-61/55/56/35/30/65, "Still reproduces" on LQ-47/51/52, LQ-60 Done (fixed as a side effect of the LQ-55 fix, manual check with QA_MIN1M). New bugs: LQ-72 (voucher-removed warning after a successful order, regression caused by the LQ-55 fix, sev-minor), LQ-73 (a locked customer keeps using the old access token up to 15 min, sev-major, PO rule D35). Decision D36: Vietnamese tester notes in committed run exports are translated with `tools/translate-qase-notes.py` + `test-cases/qase-notes-glossary.csv` (183 notes in 6 exports).
+- Done: LQ-68 Run #6 finished. Qase Run 6 (18 cases): 13 Passed, 3 Failed (LINEA-161 → LQ-47, 164 → LQ-51, 165 → LQ-52, bugs not fixed yet, as expected), 2 Skipped (162, 163, D34). All cases of the fixed bugs passed (LQ-61, 55, 56, 35, 30, 65), new cases LINEA-196 and 197 passed. Exports: `evidence/qase-export/S3-regression_run6_qase-export.csv` + repository export 19/12. Jira: "Confirmed fixed in Run 6" on LQ-61/55/56/35/30/65, "Still reproduces" on LQ-47/51/52, LQ-60 Done (fixed as a side effect of the LQ-55 fix, manual check with QA_MIN1M). New bugs: LQ-72 (voucher-removed warning after a successful order, regression caused by the LQ-55 fix, sev-minor), LQ-73 (a locked customer keeps using the old access token up to 15 min, sev-major, PO rule D35). Decision D36: Vietnamese tester notes in committed run exports are translated with `tools/translate-qase-notes.py` + `tools/data/qase-notes-glossary.csv` (183 notes in 6 exports).
 - Learned: grade a case against its own Expected; an anomaly outside it is a separate bug linked to the case (LQ-72). A correct fix can wake dormant code (the API now returns `minOrderValue`), so regression belongs around the changed code. A "blocked" result needs a control step right before (first lock check was inconclusive: the token had already expired; second check 201 → lock → 200 proved LQ-73). Read the message: "expired" is not "locked".
 - Environment changes (test DB, local, 19/12): orders ORD-20261219-001..011 created by Run 6 (stock of VTB-001-36-SILV and BT-Piper-Hoop-WHIT used); LINEA-123 changed the qa_a password (new value kept by Thong; Postman and newman env to update); qa_05 locked at 08:32:20 UTC for the LQ-73 check, then unlocked by Thong, and its cart item (VTB-001-36-SILV x2) removed.
 - Tomorrow: 20/12 M9 Order status step 0 (LQ-19, P1 only); extend the QA_* vouchers (they expire 21/12 00:00 VN) before Playwright on 22/12.
 
 ## D19 · 20–21/12/2026
-- Done: LQ-19 M9 Order status. Charter (6 qa_a orders, branches A–E) → PO decisions D37–D44 in `docs/reports/S3-planning.md` → bugs LQ-74..79 → story LQ-80 (7 AC) → 17 P1 cases LINEA-215..231 (first import 198..214 deleted: test data rewritten per step, D-rule in CLAUDE.md rule 12). Qase Run 7: 13 Passed / 4 Failed after the LINEA-222 retest (216 → LQ-74, 221 → new LQ-81 guest gets no delivered email, 226 → LQ-76 + LQ-79, 228 → LQ-78). Exports `test-cases/M9-order_qase-export.csv` + `M9-order_run7_qase-export.csv`; traceability: LQ-80 AC 7/7 covered, 5 AC failed. "Reproduced in Run #7" comments on LQ-74, 76, 77, 78, 79.
+- Done: LQ-19 M9 Order status. Charter (6 qa_a orders, branches A–E) → PO decisions D37–D44 in `docs/reports/S3-planning.md` → bugs LQ-74..79 → story LQ-80 (7 AC) → 17 P1 cases LINEA-215..231 (first import 198..214 deleted: test data rewritten per step, D-rule in CLAUDE.md rule 12). Qase Run 7: 13 Passed / 4 Failed after the LINEA-222 retest (216 → LQ-74, 221 → new LQ-81 guest gets no delivered email, 226 → LQ-76 + LQ-79, 228 → LQ-78). Exports `evidence/qase-export/M9-order_qase-export.csv` + `M9-order_run7_qase-export.csv`; traceability: LQ-80 AC 7/7 covered, 5 AC failed. "Reproduced in Run #7" comments on LQ-74, 76, 77, 78, 79.
 - Learned: state transition testing finds bugs on the arrows nobody walks (FE menu offers a transition the BE forbids, LQ-74). Expected results must come from the screen under test and the FE limit (customer page has no cancel banner; note limit is 200, not the BE 300). Keep running steps after a non-blocking failure. A race test that passes 5/5 only shows the risky order was not seen (confirm and cancel landed ~20 ms apart, confirm first every time).
 - Environment changes (test DB, local, 20–21/12): qa_a orders moved/cancelled by the charter (ORD-20261219-004, 008–012) and Run 7 (ORD-20261214-001..010, ORD-20261216-016/018/021/022/025/031/034, ORD-20261217-017/020, ORD-20261218-007/010, ORD-20261219-001); ORD-20261219-011 left in "Yêu cầu đổi trả" with a pending return request (for M10); new guest order ORD-20261220-001 (delivered) and qa_a order ORD-20261221-001 (cancelled, QA_ONCE); voucher QA_ONCE created via Postman (fixed 10,000, 1 use per customer, until 31/12); VTB-001-36-SILV stock 8 → 27 after all restocks.
 - Tomorrow: 22–23/12 Playwright (LQ-69); extend or recreate the QA_* vouchers first (they expired 21/12 00:00 VN).
@@ -196,4 +182,6 @@
 - Retrospective (Thong): most time was lost on unclear test data and on test cases that missed edge cases. Next time: explore the web app and make every requirement clear before designing test cases
 - Checked with the data: only 23 of 61 bugs were found by a planned case; exploring, API and performance checks and retests found the rest
 - Decided (D69): explore first, then a feature map (FE, BE, DB, gaps, edge cases) that both agree on, then test cases
-- Next: README and readable CSV files (LQ-83)
+- Done (LQ-83): README and 3 bug stories with the final numbers; test case files rebuilt for readers (11 files instead of 27, one row per step); documents in English only, learning notes moved to a private folder (D70 to D72)
+- Learned (LQ-83): GitHub ignores line breaks inside a CSV cell, so each step needs its own row; a file made for a tool is not a file made for a reader
+- Next: publish both repositories (LQ-84)

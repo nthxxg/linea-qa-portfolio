@@ -15,10 +15,10 @@ newman/
 .DS_Store
 
 # Qase import files (Qase is the master; repo keeps only exports)
-qase-import/
+/qase-import/
 
 # Qase export files (repo keeps only exports)
-qase-export/
+/qase-export/
 
 # Obsidian vault settings (personal, per machine)
 .obsidian/

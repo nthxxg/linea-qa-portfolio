@@ -1,0 +1,94 @@
+Case ID,Title,Requirement,Technique,Priority,Type,Step,Action,Test data,Expected result
+LINEA-181,Verify a percentage voucher below its maximum gives the full percentage,LQ-54-AC1,Decision table,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-181,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-181,,,,,,Setup,"Shipping 30,000.",,
+LINEA-181,,,,,,Setup,"Voucher QA_PCT10 exists: 10%, max discount 100,000, min order 1, limit 100.",,
+LINEA-181,,,,,,1,Open checkout and apply QA_PCT10,"Code QA_PCT10 (10%, max discount 100,000, min order 1, limit 100)","Giảm giá shows -80,000 and Tổng cộng 750,000"
+LINEA-181,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-181,,,,,,3,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: discountAmount 80,000, totalAmount 750,000"
+LINEA-182,Verify a percentage voucher is capped at its maximum discount,LQ-54-AC1,"Decision table, Boundary value analysis",High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-182,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-182,,,,,,Setup,"Shipping 30,000.",,
+LINEA-182,,,,,,Setup,"Voucher QA_PCT50 exists: 50%, max discount 50,000, min order 100,000, limit 100.",,
+LINEA-182,,,,,,1,Open checkout and apply QA_PCT50,"Code QA_PCT50 (50%, max discount 50,000, min order 100,000, limit 100)","Giảm giá shows -50,000 (cap), not -400,000; Tổng cộng 780,000"
+LINEA-182,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-182,,,,,,3,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: discountAmount 50,000, totalAmount 780,000"
+LINEA-183,Verify a percentage discount exactly equal to the maximum is given in full,LQ-54-AC1,Boundary value analysis,Medium,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-183,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-183,,,,,,Setup,"Shipping 30,000.",,
+LINEA-183,,,,,,Setup,"Voucher QA_PCT10C80 exists: 10%, max discount 80,000, min order 1, limit 100.",,
+LINEA-183,,,,,,1,Open checkout and apply QA_PCT10C80,"Code QA_PCT10C80 (10%, max discount 80,000, min order 1, limit 100)","Giảm giá shows -80,000 and Tổng cộng 750,000"
+LINEA-184,Verify a fixed voucher smaller than the subtotal is deducted in full,LQ-54-AC2,Decision table,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-184,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-184,,,,,,Setup,"Shipping 30,000.",,
+LINEA-184,,,,,,Setup,"Voucher QA_FIX100K exists: fixed 100,000, min order 1, limit 100.",,
+LINEA-184,,,,,,1,Open checkout and apply QA_FIX100K,"Code QA_FIX100K (fixed 100,000, min order 1, limit 100)","Giảm giá shows -100,000 and Tổng cộng 730,000"
+LINEA-184,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-184,,,,,,3,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: discountAmount 100,000, totalAmount 730,000"
+LINEA-185,Verify a fixed voucher larger than the subtotal is capped at the subtotal and shipping is still paid,LQ-54-AC2,"Decision table, Boundary value analysis",High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-185,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-185,,,,,,Setup,"Shipping 30,000.",,
+LINEA-185,,,,,,Setup,"Voucher QA_FIX1M exists: fixed 1,000,000, min order 1,000, limit 100.",,
+LINEA-185,,,,,,1,Open checkout and apply QA_FIX1M,"Code QA_FIX1M (fixed 1,000,000, min order 1,000, limit 100)","Giảm giá shows -800,000 and Tổng cộng 30,000"
+LINEA-185,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-185,,,,,,3,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: discountAmount 800,000, totalAmount 30,000"
+LINEA-186,Verify a free-shipping voucher sets shipping to 0 and keeps item prices,LQ-54-AC3,Decision table,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-186,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-186,,,,,,Setup,"Shipping 30,000.",,
+LINEA-186,,,,,,Setup,"Voucher QA_SHIP exists: free shipping, min order 1, limit 100.",,
+LINEA-186,,,,,,1,Open checkout and apply QA_SHIP,"Code QA_SHIP (free shipping, min order 1, limit 100)","Vận chuyển shows 0 (or 'Miễn phí'), item price 800,000, Tổng cộng 800,000"
+LINEA-186,,,,,,2,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-186,,,,,,3,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: shippingFee 30,000 and discountAmount 30,000, or shippingFee 0; totalAmount 800,000 either way"
+LINEA-187,Verify a voucher is accepted when the subtotal equals the minimum order value,LQ-54-AC4,Boundary value analysis,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-187,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-187,,,,,,Setup,"Shipping 30,000.",,
+LINEA-187,,,,,,Setup,"Voucher QA_MIN800 exists: fixed 10,000, min order 800,000, limit 100.",,
+LINEA-187,,,,,,1,Open checkout and apply QA_MIN800,"Code QA_MIN800 (fixed 10,000, min order 800,000, limit 100)","Voucher is applied: Giảm giá -10,000, Tổng cộng 820,000"
+LINEA-188,Verify a voucher is rejected when the subtotal is 1 below the minimum order value,LQ-54-AC4,Boundary value analysis,High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-188,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-188,,,,,,Setup,"Shipping 30,000.",,
+LINEA-188,,,,,,Setup,"Voucher QA_MIN800K1 exists: fixed 10,000, min order 800,001, limit 100.",,
+LINEA-188,,,,,,1,Open checkout and apply QA_MIN800K1,"Code QA_MIN800K1 (fixed 10,000, min order 800,001, limit 100)","Message 'Giá trị đơn hàng tối thiểu để áp dụng mã này là 800.001₫'; Giảm giá not shown; Tổng cộng 830,000"
+LINEA-189,Verify an applied voucher is removed when the quantity drops below the minimum order value,LQ-54-AC4,Decision table,High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-189,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 2 (subtotal 1,600,000).",,
+LINEA-189,,,,,,Setup,"Voucher QA_MIN1M exists: fixed 10,000, min order 1,000,000, limit 100.",,
+LINEA-189,,,,,,1,Open checkout and apply QA_MIN1M,"Code QA_MIN1M (fixed 10,000, min order 1,000,000, limit 100)","Voucher is applied: Giảm giá -10,000"
+LINEA-189,,,,,,2,"On the checkout page, click '−' to change quantity to 1",,"Voucher is removed with a message showing 1.000.000₫; Giảm giá not shown; Tổng cộng 830,000"
+LINEA-190,Verify a code that does not exist is rejected,LQ-54-AC5,Equivalence partitioning,High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-190,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-190,,,,,,Setup,"Shipping 30,000.",,
+LINEA-190,,,,,,1,Open checkout and apply code NOPE123,Code NOPE123 (does not exist),"Vietnamese error message, e.g. 'Mã giảm giá không hợp lệ hoặc đã bị vô hiệu hóa'; Tổng cộng stays 830,000"
+LINEA-191,Verify an inactive voucher is rejected,LQ-54-AC5,Decision table,High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-191,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-191,,,,,,Setup,"Shipping 30,000.",,
+LINEA-191,,,,,,Setup,"Voucher QA_OFF exists: fixed 10,000, min order 1, status OFF.",,
+LINEA-191,,,,,,1,Open checkout and apply QA_OFF,"Code QA_OFF (fixed 10,000, min order 1, status OFF)","Vietnamese error message (invalid or disabled); Tổng cộng stays 830,000"
+LINEA-192,Verify a voucher is rejected after its end time,LQ-54-AC5,Decision table,High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-192,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-192,,,,,,Setup,"Shipping 30,000.",,
+LINEA-192,,,,,,Setup,Current time is after the end time of QA_EXP.,,
+LINEA-192,,,,,,Setup,"Voucher QA_EXP exists: fixed 10,000, min order 1, end time = 1 hour before the run.",,
+LINEA-192,,,,,,1,Open checkout and apply QA_EXP,"Code QA_EXP (fixed 10,000, min order 1, end time = 1 hour before the run)","Message 'Mã giảm giá đã hết hạn'; Tổng cộng stays 830,000"
+LINEA-193,Verify a voucher is rejected once its usage limit is reached,LQ-54-AC5,"Boundary value analysis, Decision table",High,Negative,Setup,Signed in as customer qa_a.,,
+LINEA-193,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-193,,,,,,Setup,"Shipping 30,000.",,
+LINEA-193,,,,,,Setup,QA_LIM1 has usage limit 1 and used 0.,,
+LINEA-193,,,,,,Setup,"Voucher QA_LIM1 exists: fixed 10,000, min order 1, limit 1, used 0.",,
+LINEA-193,,,,,,1,"Open checkout, apply QA_LIM1 and place a COD order","Code QA_LIM1 (fixed 10,000, min order 1, limit 1, used 0)","Order is placed with Giảm giá -10,000"
+LINEA-193,,,,,,2,"Add Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) to the cart again and open checkout",,
+LINEA-193,,,,,,3,Apply QA_LIM1,,Message 'Mã giảm giá đã đạt giới hạn sử dụng'; no discount
+LINEA-194,Verify a code typed in lower case with spaces around it is applied,LQ-54-AC6,Equivalence partitioning,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-194,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-194,,,,,,Setup,"Shipping 30,000.",,
+LINEA-194,,,,,,Setup,"Voucher QA_PCT10 exists: 10%, max discount 100,000, min order 1, limit 100.",,
+LINEA-194,,,,,,1,"Open checkout and type '  qa_pct10  ' (2 spaces before and after) in the voucher field, then apply",Typed value: 2 spaces + qa_pct10 + 2 spaces,"Voucher QA_PCT10 is applied: Giảm giá -80,000"
+LINEA-195,"Verify amounts and used count match on checkout, order detail and database",LQ-54-AC7,Use case,High,Positive,Setup,Signed in as customer qa_a.,,
+LINEA-195,,,,,,Setup,"Cart has 1 line: Lắc tay Bạc đính đá 060275 (SKU VTB-001-36-SILV, 800,000) quantity 1 (subtotal 800,000).",,
+LINEA-195,,,,,,Setup,"Shipping 30,000.",,
+LINEA-195,,,,,,Setup,"Voucher QA_FIX100K exists: fixed 100,000, min order 1, limit 100.",,
+LINEA-195,,,,,,1,Run SQL-2 in DBeaver (full query in Input data) and note usedCount of QA_FIX100K,"SELECT code, ""usedCount"", ""usageLimit"" FROM vouchers WHERE code = 'QA_FIX100K';",
+LINEA-195,,,,,,2,"Open checkout, apply QA_FIX100K, note Tạm tính / Vận chuyển / Giảm giá / Tổng cộng","Code QA_FIX100K (fixed 100,000, min order 1, limit 100)","800,000 / 30,000 / -100,000 / 730,000"
+LINEA-195,,,,,,3,Choose COD and click 'Hoàn tất đơn hàng',,
+LINEA-195,,,,,,4,Open 'Đơn hàng của tôi' and the new order,,Order detail shows the same 4 amounts
+LINEA-195,,,,,,5,Run SQL-1 in DBeaver (full query in Input data),"SELECT ""orderCode"", subtotal, ""shippingFee"", ""discountAmount"", ""totalAmount"" FROM orders ORDER BY ""createdAt"" DESC LIMIT 1;","Newest order: subtotal 800,000, shippingFee 30,000, discountAmount 100,000, totalAmount 730,000"
+LINEA-195,,,,,,6,Run SQL-2 again in DBeaver (full query in Input data),"SELECT code, ""usedCount"", ""usageLimit"" FROM vouchers WHERE code = 'QA_FIX100K';",usedCount of QA_FIX100K is 1 higher than in step 1

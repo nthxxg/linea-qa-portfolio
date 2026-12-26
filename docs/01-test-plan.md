@@ -1,7 +1,7 @@
-| **Linea Jewelry** | Version: **1.5** |
+| **Linea Jewelry** | Version: **1.5.1** |
 |---|---|
 | **Master Test Plan** | Date: **26/Dec/26** |
-| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5 (Sprint Review 4), waiting for Tester review |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5.1 (Sprint Review 4), waiting for Tester review |
 
 # Linea Jewelry — Master Test Plan
 
@@ -22,6 +22,7 @@
 | 21/Dec/26 | 1.4 | Sprint Review 3 (LQ-71), sprint closed 4 days early (D46): automation of fixed flows in the approach and module loop (§1.2, §5); S3 results, S4 scope incl. Newman in CI (D45) and M10 (§4.1, §4.2); S3 results of function and business cycle testing (§5.2.2, §5.2.3); Run #6/#7 and S4 run numbering, CI runs (§6.2); S3 exports, Playwright `e2e/`, CI workflow and fixture, M9 traceability (§7.6.1, §7.6.2, §7.6.4); Node 22, Playwright 1.57, GitHub Actions, ci environment (§9.2–§9.4); actual S3 dates and S4 start 22/12 (§11); risks that happened and new risks (§12); S3 results reference (§1.5) | Test Manager / PO (Mentor) |
 | 22/Dec/26 | 1.4.1 | Sprint 4 planning: M10 Returns P1 moves from candidate to S4 scope (D47), rules D48–D50 (§4.1, §4.2) | Test Manager / PO (Mentor) |
 | 26/Dec/26 | 1.5 | Sprint Review 4 (LQ-89), plan aligned with how Sprint 4 was really run: feature map agreed before test design (D69; §1.2, §5, §8, §13.2); S4 results and the parts never tested (§4.1, §4.2); results per test type, performance and accessibility (§5.2); exit criteria result, Run #8/#9 and API runs in CI (§6); no separate smoke suite (§7.5), S4 exports, Newman and performance assets, traceability with M10 (§7.4, §7.6); tool versions, CI jobs (§9); actual S4 dates (§11); risks that happened and new risks (§12); S4 references (§1.5) | Test Manager / PO (Mentor) |
+| 26/Dec/26 | 1.5.1 | Repository prepared for readers (LQ-83, D70, D71): readable CSV files in `test-cases/`, raw Qase exports in `evidence/qase-export/` (§1.4, §7.6.1, §7.6.4); the Vietnamese learning notes are no longer in this repository (§1.4, §1.5); API documents of the app repository (§1.5) | Test Manager / PO (Mentor) |
 
 ## Table of Contents
 1. Introduction · 2. Evaluation Mission and Test Motivation · 3. Target Test Items · 4. Outline of Planned Tests · 5. Test Approach · 6. Entry and Exit Criteria · 7. Deliverables · 8. Testing Workflow · 9. Environmental Needs · 10. Responsibilities, Staffing and Training Needs · 11. Iteration Milestones · 12. Risks, Dependencies, Assumptions and Constraints · 13. Management Process and Procedures
@@ -64,26 +65,27 @@ This Master Test Plan gathers the information needed to plan and control testing
 | RBAC, IDOR | Role-Based Access Control; Insecure Direct Object Reference |
 | Test Run | One execution cycle of a set of test cases in Qase |
 | AI-first working model | Working model v4 (Roadmap §0): the AI (Claude Code + skills) drafts the artefacts; the tester verifies them, executes tests on the real app, confirms defects and takes the decisions |
-| Walkthrough | `docs/walkthroughs/W<n>-*.md`: explains one AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question) |
+| Private learning notes | The tester's notes in Vietnamese: Testing Compass, Roadmap, PROJECT-PLAN, TEMPLATES, E2E playbook, knowledge guides (K) and walkthroughs (W). They were removed from this repository on 26/12 (D71). Where this plan names one of them, it is background, not needed to read the plan |
+| Walkthrough | Private learning note that explains one AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question) |
 | Qase import CSV | Test cases drafted by the AI in Qase CSV import format; **transport only**, kept in the gitignored `qase-import/` folder and never committed |
-| Qase export CSV | CSV exported from Qase after a module or run is done; **evidence**, committed to `test-cases/` or `evidence/S<n>/` |
+| Qase export CSV | CSV exported from Qase after a module or run is done; **evidence**, committed to `evidence/qase-export/`. The readable files in `test-cases/` are generated from it |
 
 ## 1.5 References
 | # | Document | Location |
 |---|---|---|
 | R1 | User stories + AC per module (PO) | M1: `docs/stories/M1-auth.md` · from M5: Jira Story issues (e.g. LQ-31, LQ-33, LQ-34, label `M5-cart`) |
-| R2 | API specification (20 files), `ERROR-CODES.md`, `ENDPOINT-TO-UC.md` | App repo `docs/api-specification/` |
-| R3 | Auth design document | App repo `docs/auth-system.md` |
+| R2 | API documents (endpoint index, `ERROR-CODES.md`); from 25/12 the full API specification is the Swagger page of the app | App repo `docs/api-specification/` |
+| R3 | Auth design document (removed from the app repo in its clean-up on 25/12) | App repo, tag `qa-tested-2026-12-25`, `docs/auth-system.md` |
 | R4 | Thesis requirement brief A08 | App repo `requirement/A08_VuVanVinh.pdf` |
-| R5 | Testing Compass v3 (risk map, conventions, DoD); working model per Roadmap v4 §0 | `docs/TESTING-COMPASS.md` |
-| R6 | Full-stack tester roadmap v4 (§0 working model) | `docs/FULLSTACK-TESTER-ROADMAP.md` |
-| R7 | Project plan (Gantt, Plan vs Actual) | `docs/PROJECT-PLAN.md` |
+| R5 | Testing Compass v3 (risk map, conventions, DoD); working model per Roadmap v4 §0 | Private learning notes |
+| R6 | Full-stack tester roadmap v4 (§0 working model) | Private learning notes |
+| R7 | Project plan (Gantt, Plan vs Actual) | Private learning notes |
 | R8 | ISTQB CTFL Syllabus v4.0.1 · *Full Stack Testing* (O'Reilly 2022) | Project "Software Testing" |
-| R9 | Walkthroughs, one per AI-produced artefact | `docs/walkthroughs/W<n>-*.md` |
+| R9 | Walkthroughs, one per AI-produced artefact | Private learning notes |
 | R10 | Claude Code skill `testcase-design-from-ac` (test design from reviewed stories, AC and API spec) | Claude Code skill, used in W1 |
 | R11 | Sprint 1 results: Test Summary, defect severity, short summary | `docs/reports/S1_*.csv`, `docs/reports/S1-summary.md` |
 | R12 | Sprint 2 planning record, decisions D1–D25, Sprint Review 2; results | `docs/reports/S2-planning.md`, `docs/reports/S2_*.csv`, `docs/reports/S2-summary.md` |
-| R13 | E2E testing playbook (living process doc, 6 STLC phases, lessons) | `docs/02-e2e-testing-playbook.md` |
+| R13 | E2E testing playbook (living process doc, 6 STLC phases, lessons) | Private learning notes |
 | R14 | Sprint 3 planning record, decisions D27–D46, Sprint Review 3; results | `docs/reports/S3-planning.md`, `docs/reports/S3_*.csv`, `docs/reports/S3-summary.md` |
 | R15 | Sprint 4 planning record, decisions D47–D69, Sprint Review 4, retrospective; final Test Summary | `docs/reports/S4-planning.md`, `docs/reports/S4_*.csv`, `docs/reports/S4-summary.md` |
 | R16 | Performance and accessibility plan and report | `perf/performance-test-plan.md`, `perf/performance-report.md` |
@@ -183,7 +185,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 | 4a | API check of failed cases and of risks the UI cannot reach (from S2): Postman requests, Newman HTML report | AI drafts the collection, **Tester runs** | Layer FE / BE in a Jira "Confirmed by API" comment; report in `evidence/` |
 | 4b | Automation (from S3): a flow is automated only after its fix is confirmed in a Qase run; Playwright test in `e2e/`, stability check × 3, then it runs in CI on every push/PR | AI drafts the test, **Tester runs and reviews** | `e2e/` test, green CI run |
 | 5 | Defects: AI drafts → tester reproduces and decides severity | Both | Jira |
-| 6 | Lessons of the module | AI explains in the chat, **tester writes the learning log** | `docs/learning-log.md`; a walkthrough `docs/walkthroughs/W<n>-*.md` only for a new technique (rule "less but solid", 04/12) |
+| 6 | Lessons of the module | AI explains in the chat, **tester writes the learning log** | `docs/learning-log.md`; a walkthrough only for a new technique (rule "less but solid", 04/12) |
 
 **Verifying AI output is a test activity** (static testing of a test work product, ISTQB 3.2), not an admin step. For every AI-drafted test suite the tester:
 - reviews it with the review checklist of the walkthrough (W1 §7.1);
@@ -196,7 +198,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 - **Web GUI Checklist** (Project template) → `test-cases/gui-checklist.csv`
 - **Test-data sheet:** test cases use variables (`{customer_a}`, `{variant_low}`…); one table per module maps each variable to real data (account, SKU, stock). Dirty data is cleaned **before** a run, never during it
 - **Exploratory charters** (45 min, one risk each) → findings become bug candidates and, for bugs found outside a case, one **regression case** (e.g. LINEA-149 for LQ-38)
-- K1 review checklist (7 defect types in requirements) → `docs/knowledge/K1-review-user-story.md`
+- K1 review checklist (7 defect types in requirements) (private learning notes)
 - `ERROR-CODES.md` (expected error codes and frontend handling)
 - Error-guessing ideas from *Full Stack Testing* Ch2 (exploratory heuristics)
 - Claude Code skill `testcase-design-from-ac` (R10): designs black-box test cases from reviewed stories, AC and API spec, with techniques, traceability, priority and a quality gate; its output is a draft that the tester reviews (§5)
@@ -279,7 +281,7 @@ Single local environment, no infrastructure redundancy to test. One related chec
 Limited: Chrome latest (primary) and Safari (used in S1 to reproduce LQ-37 and for GUI checklist 3.1); responsive check with DevTools device toolbar (iPhone 12, 390 px) and desktop width. Firefox stays a candidate (§4.2).
 
 ### 5.2.12 Installation Testing — **N/A**
-Web application, no installation by end users. Environment setup is covered by `D0-ONBOARDING-GUIDE.md`.
+Web application, no installation by end users. Environment setup is described in the README of the app repository.
 
 ---
 
@@ -320,7 +322,7 @@ One **Test Run** in Qase = one cycle, **one run per module × priority**, number
 - Every *Failed* case is linked to a Jira defect (Qase *Add Defect*, title = Jira link). One root cause = one Jira bug, even when it fails several cases. A precondition broken by the bug under test is *Failed*, not *Blocked*.
 - Every logged defect was **reproduced by the tester** before it was logged; the AI never logs a defect that has not been reproduced.
 - Every bug found outside a test case (exploratory) has one regression case added to Qase.
-- Run exported to CSV (`test-cases/<module>_run<n>_qase-export.csv`, real emails masked) and summarized in the Test Summary Report.
+- Run exported to CSV (`evidence/qase-export/<module>_run<n>_qase-export.csv`, real emails masked) and summarized in the Test Summary Report.
 
 ### 6.2.3 Test Cycle Abnormal Termination
 Stop the cycle if the build under test changes mid-run (new commit deployed) or the suspension criteria in §6.1.3 occur. Restart the cycle on the new build.
@@ -341,7 +343,7 @@ Reported at every Sprint Review.
 Defect counts by severity and module (defect clustering), open vs closed trend from Jira, at every Sprint Review.
 
 ## 7.4 Incident Logs and Change Requests
-- **Defects:** Jira project `LQ`, issue type *Bug*, workflow in PROJECT-PLAN §4.2. Mandatory fields follow the extended bug template (`docs/TEMPLATES.md` §2.2). The Jira space is team-managed and has no Priority field: severity is a label (`sev-critical` = S1, `sev-major` = S2, `sev-minor` = S3, `sev-cosmetic` = S4; S4 not used in Sprint 1) and priority is written in the Description. Jira is the master; a CSV export is saved to `bug-reports/jira-export_S<n>.csv` at each Sprint Review. Three notable bugs are written up in `docs/bug-stories.md` (LQ-83, portfolio).
+- **Defects:** Jira project `LQ`, issue type *Bug*, workflow in PROJECT-PLAN §4.2. Mandatory fields follow the extended bug template (TEMPLATES §2.2). The Jira space is team-managed and has no Priority field: severity is a label (`sev-critical` = S1, `sev-major` = S2, `sev-minor` = S3, `sev-cosmetic` = S4; S4 not used in Sprint 1) and priority is written in the Description. Jira is the master; a CSV export is saved to `bug-reports/jira-export_S<n>.csv` at each Sprint Review. Three notable bugs are written up in `docs/bug-stories.md` (LQ-83, portfolio).
 - **Change requests:** spec changes decided by PO are recorded in `docs/clarifications/M*.md` and the story version is bumped (v1.0 → v1.1).
 
 ## 7.5 Smoke Test Suite and Supporting Test Scripts
@@ -350,17 +352,19 @@ The separate smoke suite planned here (≤ 10 cases, tag `smoke` in Qase) was **
 ## 7.6 Additional Work Products
 
 ### 7.6.1 Detailed Test Results
-Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs are exported right after each run to `test-cases/<module>_run<n>_qase-export.csv` (S1: `M1-auth_run1`, `M5-cart_run2`, `M5-cart_run3`; S2: `M6-checkout_run4`, `M8-voucher_run5`, repository exports `M6-checkout`, `M8-voucher`, `S2-regression`; S3: `S3-regression_run6`, `M9-order_run7`, repository export `M9-order`; S4: `M10-return_run8`, `S4-regression_run9`, repository exports `M10-return`, `S4-regression`). The raw export first lands in the gitignored `qase-export/` folder; the committed copy has real emails masked and short rows padded (`tools/normalize-qase-csv.py`). Qase moved to the Free plan after the trial (~15/12): runs are deleted about 30 days after creation, so the repo export is the long-term evidence. The AI-drafted **Qase import CSV** lives in `qase-import/`: transport only, gitignored, never a deliverable.
+**For readers:** `test-cases/` holds one CSV of test cases per module (one row per step), `test-results.csv` with every result of Runs 1 to 9, and the matrices of §7.6.4. `test-cases/README.md` explains them. `tools/build-test-cases.py` generates them from the raw exports.
+
+**Raw exports:** Qase test cases are exported to `evidence/qase-export/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs are exported right after each run to `evidence/qase-export/<module>_run<n>_qase-export.csv` (S1: `M1-auth_run1`, `M5-cart_run2`, `M5-cart_run3`; S2: `M6-checkout_run4`, `M8-voucher_run5`, repository exports `M6-checkout`, `M8-voucher`, `S2-regression`; S3: `S3-regression_run6`, `M9-order_run7`, repository export `M9-order`; S4: `M10-return_run8`, `S4-regression_run9`, repository exports `M10-return`, `S4-regression`). The raw export first lands in the gitignored `qase-export/` folder; the committed copy has real emails masked and short rows padded (`tools/normalize-qase-csv.py`). Qase moved to the Free plan after the trial (~15/12): runs are deleted about 30 days after creation, so the repo export is the long-term evidence. The AI-drafted **Qase import CSV** lives in `qase-import/`: transport only, gitignored, never a deliverable.
 
 ### 7.6.2 Additional Automated Functional Test Scripts
 `api/` (Postman v12 collections Auth, Cart, Checkout, Voucher, stored as Git YAML `api/<Collection>/*.request.yaml`; `tools/postman-yaml-to-v21.py` converts them to v2.1 JSON in the gitignored `newman/`; Newman HTML reports with sensitive data hidden in `evidence/LQ-42/`), `e2e/` (Playwright 1.57 TypeScript, POM: 8 tests on the 5 fixed flows; projects setup → chromium → session-killers so the password-change test runs last; evidence `evidence/LQ-69/README.md`, the HTML report is not committed because it shows typed values), `.github/workflows/e2e.yml` + `ci/e2e-fixture.sql` (CI: new Postgres 16, app repo checked out with a read-only token, CI test data + readiness check, Playwright on every push/PR), `.github/workflows/api.yml` + `ci/newman-check.py` + `ci/newman-known-failures.csv` (Newman in CI, compared with the known open bugs, D64), `perf/` (k6 script, Lighthouse CI configuration, plan and report), `sql/` (readiness and reconciliation queries). **AI QA harness** (optional, D33): not done.
 
 ### 7.6.3 Test Guidelines
-`docs/knowledge/K*.md` (short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
-**Walkthroughs** `docs/walkthroughs/W<n>-*.md`: one per AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question); the tester's review findings are recorded in it.
+Knowledge guides (K, short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
+**Walkthroughs**: one per AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question); the tester's review findings are recorded in it.
 
 ### 7.6.4 Traceability Matrices
-Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase exports by `python3 tools/build-traceability.py` → `test-cases/<module>_traceability.csv` (one row per AC: cases, last run result, bugs, *Covered*). Case → bug links come from the Qase defects and live in `test-cases/case-defect-links.csv`; the backward matrix (bug → case, charter or API request that found it) is `test-cases/defect_traceability.csv`. Produced 17/12 (LQ-43), rebuilt 25/12 with M9, M10 and the regression runs. "AC failed" = at least one case of the AC failed in its last run.
+Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase exports by `python3 tools/build-traceability.py` → `test-cases/traceability.csv` (one row per AC of every module: cases, last run result, bugs, *Covered*). Case → bug links come from the Qase defects and live in `tools/data/case-defect-links.csv`; the backward matrix (bug → case, charter or API request that found it) is `test-cases/bugs-to-cases.csv`. Produced 17/12 (LQ-43), rebuilt 25/12 with M9, M10 and the regression runs. "AC failed" = at least one case of the AC failed in its last run.
 
 | Module | AC with ≥ 1 case | AC executed | AC failed |
 |---|---|---|---|
@@ -450,8 +454,8 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 | Developer | Thong (in "Dev role", S3 and S4, with Claude Code) | Fixes selected defects in a `bugfix/` branch for confirmation testing practice |
 
 ## 10.2 Staffing and Training Needs
-Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`docs/knowledge/`), mapped to ISTQB CTFL v4.0.1, *Full Stack Testing* and course lectures 02–11 (Roadmap §5).
-- **Walkthroughs** (`docs/walkthroughs/`): the tester reads one per artefact and answers its interview question (~20% of the day).
+Just-in-time training: a ≤ 15-minute knowledge doc before each technique (private learning notes), mapped to ISTQB CTFL v4.0.1, *Full Stack Testing* and course lectures 02–11 (Roadmap §5).
+- **Walkthroughs**: the tester reads one per artefact and answers its interview question (~20% of the day).
 - **Daily hands-on exercise without AI** (~20% of the day): one small task, e.g. write 5 test cases on the spot (Roadmap §0.4).
 
 ---
@@ -585,7 +589,7 @@ Each cycle: confirm entry criteria (§6.2.1) → run in Qase → log defects →
 9. The Test Summary Report (`docs/reports/S<n>_*`) and the Jira bug export are in the same PR.
 
 ## 13.5 Traceability Strategies
-Story (`US-M1-02`) → AC (`AC2`) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`) → Qase run → Jira bug (links Qase case ID + commit hash). Coverage gaps are visible in the generated `test-cases/<module>_traceability.csv` (column *Covered*). From M5 the Story is a Jira key (tag e.g. `LQ-34-AC4`) and the Qase defect title is the Jira link.
+Story (`US-M1-02`) → AC (`AC2`) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`) → Qase run → Jira bug (links Qase case ID + commit hash). Coverage gaps are visible in the generated `test-cases/traceability.csv` (column *Covered*). From M5 the Story is a Jira key (tag e.g. `LQ-34-AC4`) and the Qase defect title is the Jira link.
 
 ## 13.6 Approval and Signoff
 | Role | Name | Decision | Date |
