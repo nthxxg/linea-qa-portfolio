@@ -1,0 +1,286 @@
+Case ID,Title,Requirement,Technique,Priority,Type,Step,Action,Test data,Expected result
+LINEA-63,Verify registration succeeds with all required fields valid and phone empty,"US-M1-01-AC1, BR-01",Equivalence partitioning,High,Positive,Setup,Signed out.,,
+LINEA-63,,,,,,Setup,Sign-up page is open.,,
+LINEA-63,,,,,,1,Fill the sign-up form,First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123;,
+LINEA-63,,,,,,2,Click 'Đăng ký',,Account is created; user is NOT signed in; message asks to check email; a verification email arrives at {new_email}
+LINEA-64,Verify registration succeeds with a valid optional phone number,"US-M1-01-AC1, BR-18",Equivalence partitioning,Medium,Positive,Setup,Signed out.,,
+LINEA-64,,,,,,Setup,Sign-up page is open.,,
+LINEA-64,,,,,,1,Fill the sign-up form with valid data,First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty),
+LINEA-64,,,,,,2,Enter phone,0901234567,
+LINEA-64,,,,,,3,Click 'Đăng ký',,Account is created; message asks to check email
+LINEA-65,Verify email verification activates the account with a valid link,"US-M1-01-AC4, BR-06",Use case,High,Positive,Setup,"A newly registered, unverified account {unverified_user} with an unused link received less than 24 h ago.",,
+LINEA-65,,,,,,1,Open the verification link from the email,,
+LINEA-65,,,,,,2,Wait for the verification page to finish,,Success message; account is activated
+LINEA-65,,,,,,3,Sign in with the account credentials,,Sign-in succeeds
+LINEA-66,Verify username of 2 characters is rejected,"US-M1-01-AC6, BR-02",Boundary value analysis,Medium,Negative,Setup,Signed out.,,
+LINEA-66,,,,,,Setup,Sign-up page is open.,,
+LINEA-66,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-66,,,,,,2,Enter Username,ab (2 characters),
+LINEA-66,,,,,,3,Click 'Đăng ký',,Error shown under Username; no account created
+LINEA-67,Verify username of 3 characters is accepted,"US-M1-01-AC6, BR-02",Boundary value analysis,Medium,Positive,Setup,Signed out.,,
+LINEA-67,,,,,,Setup,Sign-up page is open.,,
+LINEA-67,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-67,,,,,,2,Enter Username,abc (3 characters),
+LINEA-67,,,,,,3,Click 'Đăng ký',,Account is created
+LINEA-68,Verify username of 30 characters is accepted,"US-M1-01-AC6, BR-02",Boundary value analysis,Medium,Positive,Setup,Signed out.,,
+LINEA-68,,,,,,Setup,Sign-up page is open.,,
+LINEA-68,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-68,,,,,,2,Enter Username,"30 characters, e.g. user_ + 25 x 'a'",
+LINEA-68,,,,,,3,Click 'Đăng ký',,Account is created
+LINEA-69,Verify username of 31 characters is rejected,"US-M1-01-AC6, BR-02",Boundary value analysis,Medium,Negative,Setup,Signed out.,,
+LINEA-69,,,,,,Setup,Sign-up page is open.,,
+LINEA-69,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-69,,,,,,2,Enter Username,"31 characters, e.g. user_ + 26 x 'a'",
+LINEA-69,,,,,,3,Click 'Đăng ký',,Error shown under Username; no account created
+LINEA-70,"Verify username with a character outside letters, digits and underscore is rejected","US-M1-01-AC6, BR-02",Equivalence partitioning,Low,Negative,Setup,Signed out.,,
+LINEA-70,,,,,,Setup,Sign-up page is open.,,
+LINEA-70,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-70,,,,,,2,Enter Username,lan.tran,
+LINEA-70,,,,,,3,Click 'Đăng ký',,Error shown under Username; no account created
+LINEA-71,Verify username differing only in letter case from an existing one is rejected as duplicate,"US-M1-01-AC2, BR-02",Error guessing,High,Negative,Setup,An account with username {existing_username} (lower case) exists.,,
+LINEA-71,,,,,,Setup,Signed out.,,
+LINEA-71,,,,,,Setup,Sign-up page is open.,,
+LINEA-71,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-71,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123;",
+LINEA-71,,,,,,2,Enter Username,{existing_username} in UPPER CASE,
+LINEA-71,,,,,,3,Click 'Đăng ký',,HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+LINEA-72,"Verify email without ""@"" is rejected","US-M1-01-AC6, BR-03",Equivalence partitioning,Medium,Negative,Setup,Signed out.,,
+LINEA-72,,,,,,Setup,Sign-up page is open.,,
+LINEA-72,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: (leave empty, filled in step 2); Password: Abc123; Phone: (empty)",
+LINEA-72,,,,,,2,Enter Email,lan.tran.linea.test,
+LINEA-72,,,,,,3,Click 'Đăng ký',,Error shown under Email; no request sent
+LINEA-73,Verify email differing only in case and surrounding spaces from an existing one is rejected as duplicate,"US-M1-01-AC2, BR-03",Error guessing,High,Negative,Setup,An account with email {existing_email} exists.,,
+LINEA-73,,,,,,Setup,Signed out.,,
+LINEA-73,,,,,,Setup,Sign-up page is open.,,
+LINEA-73,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-73,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: (leave empty, filled in step 2); Password: Abc123;",
+LINEA-73,,,,,,2,Enter Email,'  ' + {existing_email} in UPPER CASE + '  ',
+LINEA-73,,,,,,3,Click 'Đăng ký',,HTTP 409; 'Email đã được sử dụng' under Email; no account created
+LINEA-74,Verify email with leading and trailing spaces is accepted and stored trimmed,"US-M1-01-AC1, BR-03",Error guessing,Low,Positive,Setup,Signed out.,,
+LINEA-74,,,,,,Setup,Sign-up page is open.,,
+LINEA-74,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-74,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: (leave empty, filled in step 2); Password: Abc123; Phone: (empty)",
+LINEA-74,,,,,,2,Enter Email,2 spaces + {new_email} + 2 spaces,
+LINEA-74,,,,,,3,Click 'Đăng ký',,Account is created; verification email arrives at {new_email} (no spaces)
+LINEA-74,,,,,,4,Open the sign-up page again and register a new user with the same email without spaces,Username: {new_username_2}; Email: {new_email},HTTP 409; 'Email đã được sử dụng' under Email (proves the first email was stored without spaces)
+LINEA-75,Verify email of 254 characters is accepted,"US-M1-01-AC6, BR-03",Boundary value analysis,Low,Positive,Setup,Signed out.,,
+LINEA-75,,,,,,Setup,Sign-up page is open.,,
+LINEA-75,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: (leave empty, filled in step 2); Password: Abc123; Phone: (empty)",
+LINEA-75,,,,,,2,Enter Email,254 characters: 242 x 'a' + '@linea.test',
+LINEA-75,,,,,,3,Click 'Đăng ký',,Account is created
+LINEA-76,Verify email of 255 characters is rejected,"US-M1-01-AC6, BR-03",Boundary value analysis,Low,Negative,Setup,Signed out.,,
+LINEA-76,,,,,,Setup,Sign-up page is open.,,
+LINEA-76,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: (leave empty, filled in step 2); Password: Abc123; Phone: (empty)",
+LINEA-76,,,,,,2,Enter Email,255 characters: 243 x 'a' + '@linea.test',
+LINEA-76,,,,,,3,Click 'Đăng ký',,Error shown under Email; no account created
+LINEA-77,Verify password of 5 characters is rejected,"US-M1-01-AC6, BR-04",Boundary value analysis,High,Negative,Setup,Signed out.,,
+LINEA-77,,,,,,Setup,Sign-up page is open.,,
+LINEA-77,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: (leave empty, filled in step 2)",
+LINEA-77,,,,,,2,Enter Password,Abc12 (5 characters),
+LINEA-77,,,,,,3,Click 'Đăng ký',,Error shown under Password; no account created
+LINEA-78,Verify password of 6 characters is accepted,"US-M1-01-AC6, BR-04",Boundary value analysis,High,Positive,Setup,Signed out.,,
+LINEA-78,,,,,,Setup,Sign-up page is open.,,
+LINEA-78,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: (leave empty, filled in step 2)",
+LINEA-78,,,,,,2,Enter Password,Abc123 (6 characters),
+LINEA-78,,,,,,3,Click 'Đăng ký',,Account is created
+LINEA-79,Verify password of 64 characters is accepted,"US-M1-01-AC6, BR-04",Boundary value analysis,Medium,Positive,Setup,Signed out.,,
+LINEA-79,,,,,,Setup,Sign-up page is open.,,
+LINEA-79,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: (leave empty, filled in step 2); Phone: (empty)",
+LINEA-79,,,,,,2,Enter Password,64 characters: 'Abc1' + 60 x 'x',
+LINEA-79,,,,,,3,Click 'Đăng ký',,Account is created
+LINEA-80,Verify password of 65 characters is rejected,"US-M1-01-AC6, BR-04",Boundary value analysis,Medium,Negative,Setup,Signed out.,,
+LINEA-80,,,,,,Setup,Sign-up page is open.,,
+LINEA-80,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: (leave empty, filled in step 2); Phone: (empty)",
+LINEA-80,,,,,,2,Enter Password,65 characters: 'Abc1' + 61 x 'x',
+LINEA-80,,,,,,3,Click 'Đăng ký',,Error shown under Password; no account created
+LINEA-81,Verify password made only of spaces is rejected,"US-M1-01-AC6, BR-04",Equivalence partitioning,Medium,Negative,Setup,Signed out.,,
+LINEA-81,,,,,,Setup,Sign-up page is open.,,
+LINEA-81,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: (leave empty, filled in step 2); Phone: (empty)",
+LINEA-81,,,,,,2,Enter Password,8 spaces,
+LINEA-81,,,,,,3,Click 'Đăng ký',,Error shown under Password; no account created
+LINEA-82,Verify first name of 51 characters is rejected,"US-M1-01-AC6, BR-18",Boundary value analysis,Low,Negative,Setup,Signed out.,,
+LINEA-82,,,,,,Setup,Sign-up page is open.,,
+LINEA-82,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: (leave empty, filled in step 2); Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-82,,,,,,2,Enter First name,51 x 'a',
+LINEA-82,,,,,,3,Click 'Đăng ký',,Error shown under First name; no account created
+LINEA-83,Verify empty last name is rejected,"US-M1-01-AC6, BR-01",Equivalence partitioning,Medium,Negative,Setup,Signed out.,,
+LINEA-83,,,,,,Setup,Sign-up page is open.,,
+LINEA-83,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: (leave empty, filled in step 2); Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-83,,,,,,2,Enter Last name,(empty),
+LINEA-83,,,,,,3,Click 'Đăng ký',,Error 'required' shown under Last name; no request sent
+LINEA-84,Verify first name with Vietnamese diacritics and a space is accepted,"US-M1-01-AC1, BR-18",Equivalence partitioning,Low,Positive,Setup,Signed out.,,
+LINEA-84,,,,,,Setup,Sign-up page is open.,,
+LINEA-84,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: (leave empty, filled in step 2); Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty)",
+LINEA-84,,,,,,2,Enter First name,Ngọc Ánh,
+LINEA-84,,,,,,3,Click 'Đăng ký',,Account is created; name displayed exactly 'Ngọc Ánh'
+LINEA-85,Verify phone number with with 9 digits is rejected,"US-M1-01-AC6, BR-18",Boundary value analysis,Low,Negative,Setup,Signed out.,,
+LINEA-85,,,,,,Setup,Sign-up page is open.,,
+LINEA-85,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (leave empty, filled in step 2)",
+LINEA-85,,,,,,2,Enter Phone,090123456 (9 digits),
+LINEA-85,,,,,,3,Click 'Đăng ký',,Error shown under Phone; no account created
+LINEA-86,Verify phone number with with 11 digits is rejected,"US-M1-01-AC6, BR-18",Boundary value analysis,Low,Negative,Setup,Signed out.,,
+LINEA-86,,,,,,Setup,Sign-up page is open.,,
+LINEA-86,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (leave empty, filled in step 2)",
+LINEA-86,,,,,,2,Enter Phone,09012345678 (11 digits),
+LINEA-86,,,,,,3,Click 'Đăng ký',,Error shown under Phone; no account created
+LINEA-87,Verify phone number with not starting with 0 is rejected,"US-M1-01-AC6, BR-18",Equivalence partitioning,Low,Negative,Setup,Signed out.,,
+LINEA-87,,,,,,Setup,Sign-up page is open.,,
+LINEA-87,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (leave empty, filled in step 2)",
+LINEA-87,,,,,,2,Enter Phone,"1901234567 (10 digits, starts with 1)",
+LINEA-87,,,,,,3,Click 'Đăng ký',,Error shown under Phone; no account created
+LINEA-88,Verify registration with an existing username shows the duplicate message under Username,"US-M1-01-AC2, BR-02",Equivalence partitioning,High,Negative,Setup,An account with username {existing_username} exists.,,
+LINEA-88,,,,,,Setup,Signed out.,,
+LINEA-88,,,,,,Setup,Sign-up page is open.,,
+LINEA-88,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-88,,,,,,1,Fill the sign-up form with valid data except the field under test,"First name: Lan; Last name: Tran; Username: (leave empty, filled in step 2); Email: {new_email}; Password: Abc123;",
+LINEA-88,,,,,,2,Enter Username,{existing_username},
+LINEA-88,,,,,,3,Click 'Đăng ký',,HTTP 409; 'Tên đăng nhập đã tồn tại' under Username; no account created
+LINEA-89,Verify registration with both existing username and email shows both duplicate messages,"US-M1-01-AC2, BR-02, BR-03",Equivalence partitioning,Medium,Negative,Setup,An account {existing_username} / {existing_email} exists.,,
+LINEA-89,,,,,,Setup,Signed out.,,
+LINEA-89,,,,,,Setup,Sign-up page is open.,,
+LINEA-89,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-89,,,,,,1,Fill the sign-up form with valid data,First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty),
+LINEA-89,,,,,,2,Enter existing username and email,"{existing_username}, {existing_email}",
+LINEA-89,,,,,,3,Click 'Đăng ký',,HTTP 409; both 'Tên đăng nhập đã tồn tại' and 'Email đã được sử dụng' shown under their fields
+LINEA-90,Verify unverified account with a still-valid link cannot sign in and no new email is sent,US-M1-01-AC3,State transition,High,Negative,Setup,Unverified account {unverified_user} with an unused link issued less than 24 h ago.,,
+LINEA-90,,,,,,Setup,Signed out.,,
+LINEA-90,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-90,,,,,,1,Sign in with correct username and password,{unverified_user},HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email
+LINEA-90,,,,,,2,Check the mailbox,,No new verification email received
+LINEA-91,Verify unverified account with only expired links gets a new verification email on sign-in,"US-M1-01-AC3, BR-06",State transition,High,Negative,Setup,Unverified account {unverified_user} whose only link has expired (see W1 §4: set expiry in the past).,,
+LINEA-91,,,,,,Setup,Signed out.,,
+LINEA-91,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-91,,,,,,1,Sign in with correct username and password,{unverified_user},HTTP 401 EMAIL_NOT_VERIFIED; redirected to /verify-email; message 'Email xác thực mới đã được gửi tới' with masked email (e.g. m*@...)
+LINEA-91,,,,,,2,Check the mailbox,,Exactly one new verification email received
+LINEA-92,Verify verification link that is expired (older than 24 h) is rejected,"US-M1-01-AC5, BR-06",Boundary value analysis,Medium,Negative,Setup,Unverified account with a link whose expiry is in the past (W1 §4).,,
+LINEA-92,,,,,,1,Open the link,,
+LINEA-92,,,,,,2,Observe the verification page,,'Link không hợp lệ' message; button to resend verification email is shown; account stays unverified
+LINEA-93,Verify verification link that is already used is rejected,"US-M1-01-AC5, BR-06",Error guessing,Medium,Negative,Setup,Account already verified using this link.,,
+LINEA-93,,,,,,1,Open the link,,
+LINEA-93,,,,,,2,Observe the verification page,,'Link không hợp lệ' message; button to resend verification email is shown; account stays unverified
+LINEA-94,Verify verification link that is replaced by a newer link is rejected,"US-M1-01-AC5, BR-06",Error guessing,High,Negative,Setup,"Unverified account; a verification email was resent, so an older link exists.",,
+LINEA-94,,,,,,1,Open the link (the OLDER one),,
+LINEA-94,,,,,,2,Observe the verification page,,'Link không hợp lệ' message; button to resend verification email is shown; account stays unverified
+LINEA-95,Verify verification link that is tampered (token edited) is rejected,"US-M1-01-AC5, BR-06",Error guessing,Low,Negative,Setup,Unverified account with a valid link; change the last character of the token in the URL.,,
+LINEA-95,,,,,,1,Open the link,,
+LINEA-95,,,,,,2,Observe the verification page,,'Link không hợp lệ' message; button to resend verification email is shown; account stays unverified
+LINEA-96,Verify the 4th resend of the verification email within 15 minutes is blocked,"US-M1-01-AC5, BR-19",Boundary value analysis,Medium,Negative,Setup,RATE_LIMIT_ENABLED=true.,,
+LINEA-96,,,,,,Setup,Unverified account.,,
+LINEA-96,,,,,,Setup,Verification email already resent 3 times from this IP within the last 15 minutes.,,
+LINEA-96,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-96,,,,,,1,Click 'Gửi lại email xác thực' a 4th time,,HTTP 429; button disabled with countdown; no email sent
+LINEA-97,Verify the 6th registration from the same IP within 1 hour is blocked,BR-17,Boundary value analysis,Medium,Negative,Setup,RATE_LIMIT_ENABLED=true. 5 registration requests already sent from this IP within the last hour.,,
+LINEA-97,,,,,,Setup,Signed out.,,
+LINEA-97,,,,,,Setup,Sign-up page is open.,,
+LINEA-97,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-97,,,,,,1,Fill the sign-up form with valid new data,First name: Lan; Last name: Tran; Username: {new_username}; Email: {new_email}; Password: Abc123; Phone: (empty),
+LINEA-97,,,,,,2,Click 'Đăng ký',,HTTP 429; button disabled with countdown; no account created
+LINEA-98,Verify a newly registered account gets the CUSTOMER role only,BR-05,Equivalence partitioning,Medium,Negative,Setup,Newly registered and verified account {new_username}.,,
+LINEA-98,,,,,,Setup,Signed out.,,
+LINEA-98,,,,,,1,Sign in with the new account,{new_username},
+LINEA-98,,,,,,2,Open the admin area URL directly,/admin,Access denied (redirect or 'no permission' message); no admin data shown
+LINEA-99,Verify sign-in succeeds from the sign-in page and lands on Home,"US-M1-02-AC1, BR-07",Equivalence partitioning,High,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-99,,,,,,Setup,Signed out.,,
+LINEA-99,,,,,,Setup,Sign-in page opened directly.,,
+LINEA-99,,,,,,1,Sign in with correct username and password,{customer_a},Signed in; header shows the customer name; current page is Home
+LINEA-100,Verify protected page redirects to sign-in and returns to that page after sign-in,"US-M1-02-AC1, US-M1-02-AC6",Use case,High,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-100,,,,,,Setup,Signed out.,,
+LINEA-100,,,,,,1,Open the 'My orders' URL directly,,Redirected to the sign-in page
+LINEA-100,,,,,,2,Sign in with correct credentials,{customer_a},"Returned to 'My orders' page, not Home"
+LINEA-101,Verify sign-in with wrong password shows the generic error,"US-M1-02-AC2, BR-08",Equivalence partitioning,High,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-101,,,,,,Setup,Signed out.,,
+LINEA-101,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-101,,,,,,1,Sign in with correct username and wrong password,{customer_a} / WrongPass1,HTTP 401 INVALID_CREDENTIALS; inline 'Thông tin đăng nhập không chính xác'; stays on sign-in page
+LINEA-102,Verify sign-in with a non-existent username shows the same generic error,"US-M1-02-AC2, BR-08",Error guessing,High,Negative,Setup,Signed out.,,
+LINEA-102,,,,,,Setup,Username {unknown_username} does not exist.,,
+LINEA-102,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-102,,,,,,1,Sign in,{unknown_username} / Abc123,"Same response as wrong password: HTTP 401, same message text; nothing reveals that the username does not exist"
+LINEA-103,Verify disabled account with correct password shows the locked dialog,US-M1-02-AC3,State transition,High,Negative,Setup,Account {disabled_user} disabled by Admin.,,
+LINEA-103,,,,,,Setup,Signed out.,,
+LINEA-103,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-103,,,,,,1,Sign in with correct credentials,{disabled_user},"HTTP 403 ACCOUNT_DISABLED; dialog 'Tài khoản bị khoá, liên hệ admin'; not signed in"
+LINEA-104,Verify disabled account with wrong password does not reveal it is locked,US-M1-02-AC3b,Error guessing,High,Negative,Setup,Account {disabled_user} disabled by Admin.,,
+LINEA-104,,,,,,Setup,Signed out.,,
+LINEA-104,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-104,,,,,,1,Sign in with wrong password,{disabled_user} / WrongPass1,HTTP 401 INVALID_CREDENTIALS; inline 'Thông tin đăng nhập không chính xác'; no locked dialog
+LINEA-105,Verify the 5th sign-in attempt within 1 minute is still processed,"US-M1-02-AC4, BR-09",Boundary value analysis,Medium,Positive,Setup,RATE_LIMIT_ENABLED=true.,,
+LINEA-105,,,,,,Setup,No sign-in attempts from this IP in the last minute.,,
+LINEA-105,,,,,,Setup,Signed out.,,
+LINEA-105,,,,,,1,Submit 4 sign-in attempts with a wrong password within 1 minute,{customer_a} / WrongPass1,
+LINEA-105,,,,,,2,Submit a 5th attempt with the correct password,{customer_a},Signed in (not blocked)
+LINEA-106,Verify the 6th sign-in attempt within 1 minute is blocked,"US-M1-02-AC4, BR-09",Boundary value analysis,Medium,Negative,Setup,RATE_LIMIT_ENABLED=true. 5 sign-in attempts already sent from this IP within the last minute.,,
+LINEA-106,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-106,,,,,,1,Submit a 6th sign-in attempt with correct credentials,{customer_a},HTTP 429 RATE_LIMITED; button disabled with countdown; not signed in
+LINEA-107,Verify sign-in is allowed again after the 1-minute block ends,"US-M1-02-AC4, BR-09",Boundary value analysis,Low,Positive,Setup,RATE_LIMIT_ENABLED=true.,,
+LINEA-107,,,,,,Setup,Sign-in blocked (429) from this IP.,,
+LINEA-107,,,,,,1,Wait until the countdown ends (about 1 minute),,
+LINEA-107,,,,,,2,Sign in with correct credentials,{customer_a},Signed in
+LINEA-108,Verify sign-out returns to guest state and blocks protected pages,US-M1-02-AC5,State transition,High,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-108,,,,,,Setup,Signed in as {customer_a}.,,
+LINEA-108,,,,,,1,Click 'Đăng xuất',,Header shows guest state (sign-in link)
+LINEA-108,,,,,,2,Open the 'My orders' URL directly,,Redirected to the sign-in page
+LINEA-109,Verify browser Back after sign-out does not show protected data,US-M1-02-AC5,Error guessing,Medium,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-109,,,,,,Setup,"Signed in as {customer_a}; ""My orders"" page opened.",,
+LINEA-109,,,,,,1,Click 'Đăng xuất',,
+LINEA-109,,,,,,2,Press the browser Back button,,'My orders' data is not shown; user is asked to sign in
+LINEA-110,Verify signing in on a second browser signs out the first and keeps the cart,"US-M1-02-AC7, BR-16",State transition,Medium,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-110,,,,,,Setup,Signed in as {customer_a} in browser A with 1 product in the cart.,,
+LINEA-110,,,,,,1,"In browser B, sign in as {customer_a}",,
+LINEA-110,,,,,,2,"In browser A, open any page that needs sign-in",,Browser A is redirected to the sign-in page
+LINEA-110,,,,,,3,Sign in again in browser A and open the cart,,The cart still contains the product
+LINEA-111,Verify session persists after closing and reopening the browser,BR-10,State transition,Low,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-111,,,,,,Setup,Signed in as {customer_a}.,,
+LINEA-111,,,,,,1,Close the browser completely,,
+LINEA-111,,,,,,2,Reopen the browser and open the site,,Still signed in; no sign-in prompt
+LINEA-112,Verify sign-in accepts the username typed in a different letter case,BR-07,Equivalence partitioning,Medium,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-112,,,,,,Setup,Signed out.,,
+LINEA-112,,,,,,1,Sign in with the username in UPPER CASE and the correct password,{customer_a} in UPPER CASE,Signed in as {customer_a}
+LINEA-113,Verify sign-in with empty username and password is blocked on the form,US-M1-02-AC8,Equivalence partitioning,Medium,Negative,Setup,Signed out.,,
+LINEA-113,,,,,,Setup,Sign-in page is open.,,
+LINEA-113,,,,,,1,Leave username and password empty and click 'Đăng nhập',,Required errors shown under both fields; no request sent (Network tab shows no /auth/signin call)
+LINEA-114,Verify reset request for a registered email shows confirmation and sends the email,"US-M1-03-AC1, BR-11",Equivalence partitioning,High,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-114,,,,,,Setup,Signed out.,,
+LINEA-114,,,,,,Setup,"""Quên mật khẩu"" page is open.",,
+LINEA-114,,,,,,1,Enter the registered email and click 'Gửi',{customer_a_email},Confirmation message shown; a reset email arrives at {customer_a_email}
+LINEA-115,Verify reset request for an unregistered email shows the same confirmation and sends nothing,"US-M1-03-AC2, BR-12",Equivalence partitioning,High,Negative,Setup,Signed out.,,
+LINEA-115,,,,,,Setup,"""Quên mật khẩu"" page is open.",,
+LINEA-115,,,,,,Setup,Email {unknown_email} is not registered.,,
+LINEA-115,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-115,,,,,,1,Enter the unregistered email and click 'Gửi',{unknown_email},HTTP 200; exactly the same message as F01; no email sent
+LINEA-116,Verify password reset with a valid link changes the password,US-M1-03-AC3,Use case,High,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-116,,,,,,Setup,"Reset link for {customer_a} requested less than 1 h ago, unused.",,
+LINEA-116,,,,,,1,Open the reset link,,
+LINEA-116,,,,,,2,"Enter new password and the same confirmation, click 'Lưu'",NewPass123 / NewPass123,Success; redirected to sign-in page
+LINEA-116,,,,,,3,Sign in with the new password,{customer_a} / NewPass123,Signed in
+LINEA-116,,,,,,4,"Sign out, then sign in with the old password",{customer_a} / old password,Rejected with 'Thông tin đăng nhập không chính xác'
+LINEA-117,Verify reset is rejected when the new password has 5 characters,"US-M1-03-AC3, BR-04",Boundary value analysis,Medium,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-117,,,,,,Setup,Valid unused reset link.,,
+LINEA-117,,,,,,1,Open the reset link,,
+LINEA-117,,,,,,2,Enter new password and confirmation,Abc12 / Abc12,Error under new password; password not changed
+LINEA-118,Verify reset is rejected when the confirmation does not match,US-M1-03-AC3,Equivalence partitioning,Medium,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-118,,,,,,Setup,Valid unused reset link.,,
+LINEA-118,,,,,,1,Open the reset link,,
+LINEA-118,,,,,,2,Enter new password and a different confirmation,NewPass123 / NewPass124,Error under confirmation; password not changed
+LINEA-119,Verify reset link that is expired (older than 1 h) is rejected,"US-M1-03-AC4, BR-13",Boundary value analysis,Medium,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-119,,,,,,Setup,Reset link whose expiry is in the past (W1 §4).,,
+LINEA-119,,,,,,1,Open the link and try to save a new password,NewPass123 / NewPass123,'Link không hợp lệ' message; button to request a new link; password not changed
+LINEA-120,Verify reset link that is already used is rejected,"US-M1-03-AC4, BR-13",State transition,High,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-120,,,,,,Setup,Password already reset once with this link.,,
+LINEA-120,,,,,,1,Open the link and try to save a new password,NewPass123 / NewPass123,'Link không hợp lệ' message; button to request a new link; password not changed
+LINEA-121,Verify reset link that is replaced by a newer request is rejected,"US-M1-03-AC4, BR-13",State transition,High,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-121,,,,,,Setup,Two reset requests made; use the OLDER link.,,
+LINEA-121,,,,,,1,Open the link and try to save a new password,NewPass123 / NewPass123,'Link không hợp lệ' message; button to request a new link; password not changed
+LINEA-122,Verify the 4th reset request within 1 hour is blocked,"US-M1-03-AC5, BR-14",Boundary value analysis,Medium,Negative,Setup,RATE_LIMIT_ENABLED=true. 3 reset requests already sent from this IP within the last hour.,,
+LINEA-122,,,,,,Setup,Signed out.,,
+LINEA-122,,,,,,Setup,"""Quên mật khẩu"" page is open.",,
+LINEA-122,,,,,,Setup,Chrome DevTools > Network tab is open (to read the HTTP status code).,,
+LINEA-122,,,,,,1,Enter an email and click 'Gửi',{customer_a_email},HTTP 429; 'thử lại sau' message; no email sent
+LINEA-123,Verify a successful reset signs out other devices,BR-15,State transition,High,Negative,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-123,,,,,,Setup,Signed in as {customer_a} in browser A.,,
+LINEA-123,,,,,,Setup,Valid reset link opened in browser B.,,
+LINEA-123,,,,,,1,"In browser B, reset the password",NewPass123 / NewPass123,
+LINEA-123,,,,,,2,"In browser A, open any page that needs sign-in",,Browser A is redirected to the sign-in page
+LINEA-124,Verify reset request accepts the email typed with different case and surrounding spaces,BR-11,Error guessing,Medium,Positive,Setup,"A verified, active customer account {customer_a} exists (see W1 §4 test data).",,
+LINEA-124,,,,,,Setup,Signed out.,,
+LINEA-124,,,,,,Setup,"""Quên mật khẩu"" page is open.",,
+LINEA-124,,,,,,1,Enter the registered email in UPPER CASE with spaces around it and click 'Gửi','  ' + {customer_a_email} in UPPER CASE + '  ',Confirmation message shown; reset email arrives at {customer_a_email}

@@ -1,129 +1,117 @@
-# Performance Test Plan: Linea (LQ-85)
+# Performance test plan (LQ-85)
 
-> **Trạng thái:** 7 tiêu chí ở §3 đã được Thong duyệt 24/12/2026 (D63). Đã đo 25/12/2026: [báo cáo](performance-report.md).
-> **Nguồn gộp:** ISTQB CT-PT Syllabus 2018 (**PT**, kèm số trang) · sách *Full Stack Testing* chương 8 (**FST**) · tài liệu Google, k6, W3C (link cuối file) · code thật của Linea.
-> **Nhãn:** **[QƯ]** = quy ước của dự án, không phải chuẩn ngành.
+**Status:** the 7 criteria in section 3 were approved on 24/12/2026, before any measurement (D63). Measured on 25/12/2026: [report](performance-report.md).
 
-## 1. Khung chung trong 1 bảng
+**Sources:** ISTQB CT-PT Syllabus 2018 (**PT**, with page numbers) · *Full Stack Testing*, chapter 8 (**FST**) · Google, k6 and W3C documentation (links at the end) · the code of the app. **[Project]** marks a limit chosen for this project, not an industry standard.
 
-| Câu hỏi | Trả lời cho Linea | Nguồn |
+## 1. Approach
+
+| Question | Answer for Linea | Source |
 |---|---|---|
-| Đo để làm gì? | Tìm vấn đề lớn và có số gốc (baseline) để so sau khi sửa | PT tr. 34 |
-| Đo ở đâu? | Cả hai tầng: trang web và API. API nhanh chưa chắc trang đã nhanh, vì trình duyệt còn phải tải ảnh và chạy JavaScript | FST ch. 8 |
-| Đo bằng gì? | Lighthouse cho trang web, k6 cho API | §6 |
-| Loại test? | **Load testing thu nhỏ**, thường gọi là smoke | PT tr. 12 |
-| Khi nào tin được số? | Khi qua đủ 5 điều kiện hợp lệ ở §4 | PT tr. 11, thử nghiệm k6 |
-| Không trả lời được gì? | Production chịu bao nhiêu khách | PT tr. 48 |
+| Why measure? | Find large problems and get a baseline to compare with after a fix | PT p. 34 |
+| Where? | Web pages and API. A fast API does not mean a fast page, because the browser still loads images and runs JavaScript | FST ch. 8 |
+| With what? | Lighthouse for pages, k6 for the API | Section 6 |
+| Which test type? | A small load test, often called a performance smoke test | PT p. 12 |
+| When is a number trusted? | When all 5 checks in section 4 pass | PT p. 11, own trial with k6 |
+| What can it not tell? | How many customers a production server can handle | PT p. 48 |
 
-## 2. Chọn luồng theo rủi ro e-commerce
+## 2. What to measure first, by risk
 
-| Lớp | Luồng | Rủi ro với shop | Lúc nào |
+| Layer | Flow | Risk for the shop | When |
 |---|---|---|---|
-| 1 | Trang chủ → danh sách → chi tiết sản phẩm | Trang chậm, khách bỏ đi trước khi mua | **Làm ngay (LQ-85)** |
-| 2 | Nhiều người dùng lượt cuối của một voucher cùng lúc; nhiều người mua món cuối cùng | Sai tiền, sai kho | Để sau, việc riêng. Chấm theo **đúng/sai**, không theo tốc độ |
-| 3 | Tìm kiếm, giỏ hàng, checkout có tải | Đơn hàng chậm hoặc lỗi lúc đông khách | Để sau, cần tài khoản test và cách khôi phục dữ liệu |
-| 4 | Stress (quá tải), spike (tăng đột ngột), endurance (chạy lâu) | Sập khi có sale lớn | Khi có máy chủ riêng |
+| 1 | Home, product list, product detail | Slow pages, customers leave before they buy | Now (LQ-85) |
+| 2 | Several customers use the last voucher or buy the last item at the same time | Wrong money, wrong stock | Later, as a separate task. Judged by right or wrong, not by speed |
+| 3 | Search, cart and checkout under load | Slow or failed orders at busy times | Later, needs test accounts and a way to restore the data |
+| 4 | Stress, spike and endurance tests | The shop goes down during a sale | When there is a separate server |
 
-**Lớp 2, đọc từ code (chưa tái hiện, chưa phải bug):**
-- **Kho:** database có luật chặn tồn kho âm, nên khó bán quá số lượng. Cần xem người đến sau nhận thông báo gì.
-- **Voucher:** API kiểm tra số lượt trước rồi mới cộng, không thấy khoá ở giữa. Hai đơn cùng lúc có thể cùng dùng lượt cuối.
+Layer 2, seen in the code but not reproduced, so not a bug yet:
+- **Stock:** the database refuses negative stock, so overselling is unlikely. The message for the second customer must be checked.
+- **Voucher:** the API checks the usage count first and adds to it later, with no lock in between. Two orders at the same time might both use the last one.
 
-## 3. Tiêu chí đạt (đã duyệt, D63)
+## 3. Pass criteria (D63)
 
-| # | Đo gì | Đạt khi | Điều kiện đo | Nguồn của mốc |
+| # | What | Pass when | How | Limit from |
 |---|---|---|---|---|
-| 1 | LCP: nội dung lớn nhất hiện ra | ≤ 2,5 giây | Lighthouse mobile, 5 lần/trang, lấy median | Google |
-| 2 | CLS: bố cục bị nhảy | ≤ 0,1 | như trên | Google |
-| 3 | TBT: trang bị "đơ" khi tải | ≤ 200 ms | như trên | Google |
-| 4 | Điểm Accessibility | ≥ 90/100 | như trên | [QƯ] |
-| 5 | p95 của `GET /api/products?limit=24` | < 500 ms | 10 người dùng ảo, nghỉ 1 giây giữa 2 lần gọi, 3 lượt, **cả 3 đều đạt** | [QƯ], Test Plan §5.2.5 |
-| 6 | Request hỏng | < 1% | Hỏng = không phải HTTP 200, **hoặc** 200 mà danh sách rỗng | [QƯ] |
-| 7 | Thêm vào giỏ chỉ bằng bàn phím | Làm được | Thử tay: luôn thấy đang đứng ở đâu, không bị kẹt, thứ tự Tab hợp lý | WCAG 2.2 |
+| 1 | LCP: the largest content is shown | ≤ 2.5 s | Lighthouse mobile, 5 runs per page, median | Google |
+| 2 | CLS: the layout moves while loading | ≤ 0.1 | Same | Google |
+| 3 | TBT: the page is blocked while loading | ≤ 200 ms | Same | Google |
+| 4 | Accessibility score | ≥ 90 of 100 | Same | [Project] |
+| 5 | p95 of `GET /api/products?limit=24` | < 500 ms | 10 virtual users, 1 s pause between calls, 3 runs, all 3 must pass | [Project], Test Plan §5.2.5 |
+| 6 | Bad requests | < 1% | Bad = not HTTP 200, or HTTP 200 with an empty list | [Project] |
+| 7 | Add to cart with the keyboard only | Possible | By hand: focus is always visible, no trap, logical Tab order | WCAG 2.2 |
 
-- **3 trang của dòng 1–4:** `/`, `/danh-muc/cua-hang`, `/san-pham/lac-tay-bac-dinh-da-060275`.
-- Mốc của Google vốn dành cho người dùng thật. Dùng cho Lighthouse trên máy local là [QƯ].
-- **Không đổi mốc sau khi thấy số.** Không đạt thì ghi bug.
+- Pages for criteria 1 to 4: `/`, `/danh-muc/cua-hang`, `/san-pham/lac-tay-bac-dinh-da-060275`.
+- Google sets its limits for real users. Using them for Lighthouse on a local computer is a project choice.
+- The limits do not change after the numbers are known. A failed criterion becomes a bug report.
 
-**4 từ cần nhớ**
-- **p95:** 95% request nhanh hơn số này. Không dùng trung bình, vì vài request rất chậm sẽ bị che mất.
-- **Think time:** thời gian khách dừng lại xem, trước khi bấm tiếp.
-- **Throughput:** số request hệ thống xử lý mỗi giây.
-- **Steady state:** lúc đủ 10 người dùng và tải đã ổn định. Chỉ chấm điểm đoạn này.
+**Terms**
+- **p95:** 95% of the requests are faster than this value. An average would hide a few very slow requests.
+- **Think time:** the pause of a customer between two actions.
+- **Throughput:** requests handled per second.
+- **Steady state:** the period when all 10 users are active and the load is stable. Only this period is judged.
 
-## 4. Kiểm tra số có tin được không, trước khi xem đạt hay không
+## 4. Are the numbers valid?
 
-Lý do: khi nghiên cứu, k6 được thử với một server giả đã tắt, và dòng p95 **vẫn báo xanh** với giá trị 0.
+During preparation, k6 was run against a mock server that was switched off. The p95 line was still green, with the value 0. So validity is checked before pass or fail.
 
-| | Điều kiện | Nếu sai |
+| | Check | If not |
 |---|---|---|
-| A | Ảnh chụp trong báo cáo Lighthouse có sản phẩm thật | Bỏ lượt, sửa môi trường |
-| B | Mỗi lượt k6 có trên 400 request ở steady state [QƯ] | Server tắt, script sai, hoặc API quá chậm |
-| C | CPU của máy không quá 80% | Tắt bớt app, chạy lại |
-| D | p95 của 3 lượt lệch nhau không quá 20% (so với median), hoặc không quá 20 ms [QƯ] | Ghi "chưa ổn định", tìm nguyên nhân |
-| E | Ghi lại mọi lỗi accessibility, kể cả khi điểm ≥ 90 | Bổ sung vào báo cáo |
+| A | The Lighthouse screenshots show real products | Drop the run, fix the environment |
+| B | Each k6 run has more than 400 requests in the steady state [Project] | The server is off, the script is wrong, or the API is too slow |
+| C | The CPU stays below 80% | Close other apps, run again |
+| D | The p95 of the 3 runs differs from the median by at most 20%, or at most 20 ms [Project] | Report "not stable" and look for the cause |
+| E | Every accessibility issue is recorded, even with a score of 90 or more | Add it to the report |
 
-Lượt không hợp lệ thì chạy lại và **ghi lý do**, không âm thầm xoá.
+An invalid run is repeated and the reason is written down. It is never removed silently.
 
-## 5. Thiết kế tải cho k6
+## 5. Load design for k6
 
-**Một khách làm gì** (operational profile): khách vãng lai mở danh sách sản phẩm (tối đa 24 món một trang, hiện `linea_test` có 8 món đang bán), xem khoảng 1 giây, rồi đổi cách sắp xếp.
+- **One customer** (operational profile): a guest opens the product list (at most 24 items per page, 8 active products in `linea_test`), looks at it for about 1 second, then changes the sort order.
+- **All customers** (load profile): 10 s to reach 10 users (not judged), then 60 s steady state (judged). Repeated 3 times.
+- **Expected throughput** (PT p. 44): users ÷ (response time + think time). With 0.1 s per response: 10 ÷ (0.1 + 1) ≈ 9 requests per second, about 540 per run.
+- **Sort orders used in turn:** default, `newest`, `price_asc`, `price_desc`. Calling one address again and again would mostly measure the cache (PT p. 47).
 
-**Bao nhiêu khách, bao lâu** (load profile): khởi động 10 giây để lên đủ 10 người (không chấm) → steady state 60 giây (chấm) → lặp lại 3 lượt.
+## 6. Tools (selection criteria: PT p. 56–57)
 
-**Ước tính throughput** (PT tr. 44): số người dùng ÷ (thời gian xử lý + think time). Nếu API trả lời trong 0,1 giây: 10 ÷ (0,1 + 1) ≈ **9 request/giây**, tức khoảng 540 request mỗi lượt.
-
-**4 kiểu sắp xếp xoay vòng:** nổi bật (không gửi `sort`), `newest`, `price_asc`, `price_desc`. Gọi mãi một địa chỉ thì dữ liệu nằm sẵn trong bộ nhớ đệm, số sẽ đẹp giả (PT tr. 47).
-
-## 6. Tool
-
-Theo tiêu chí chọn tool ở PT tr. 56–57.
-
-| | Lighthouse (chạy qua Lighthouse CI) | k6 |
+| | Lighthouse (with Lighthouse CI) | k6 |
 |---|---|---|
-| Hợp với | Trang web trong Chrome | REST API |
-| Ưu điểm | Tự chạy 5 lần, tự tìm lượt median, đo cả accessibility | Script JavaScript ngắn, tự chấm theo mốc |
-| Nhược điểm | Mạng chậm là mô phỏng, chỉ bắt được một phần lỗi accessibility | Không đo giao diện và CPU |
-| Bù lại bằng | Dòng 7 thử tay | Lighthouse và Activity Monitor |
-| Dễ sai | Mặc định chạy 3 lần và lấy số dễ đạt nhất, phải đặt lại 5 lần và median | `check` chỉ ghi nhận, `threshold` mới quyết định đạt hay không |
+| Good for | Web pages in Chrome | REST API |
+| Strong points | Runs 5 times, finds the median run, also checks accessibility | Short JavaScript script, judges the limits by itself |
+| Weak points | The slow network is simulated, only some accessibility issues are found | Does not measure the page or the CPU |
+| Covered by | Criterion 7, by hand | Lighthouse and the system monitor |
+| Easy mistake | The default is 3 runs and the best value: set 5 runs and the median | A `check` only records, a `threshold` decides pass or fail |
 
-## 7. Học và làm: 5 bước
+## 7. Process
 
-| Bước | Đọc | Làm trên Linea | Đầu ra |
+| Step | Source | Work | Output |
 |---|---|---|---|
-| 1. Lập kế hoạch (xong) | PT tr. 33–37 | Duyệt §3 | D63 |
-| 2. Thiết kế tải | PT tr. 40–45 | Hiểu §5 | Load profile |
-| 3. Chuẩn bị | PT tr. 45–49 | Cài tool, build app, kiểm dữ liệu, chạy thử 1 người dùng | Môi trường sẵn sàng, script |
-| 4. Chạy | PT tr. 50–51 | k6 × 3 lượt, Lighthouse 3 trang × 5 lần, **không chạy cùng lúc**; thử bàn phím | Số liệu thô |
-| 5. Phân tích, báo cáo | PT tr. 51–54 | Đọc theo thứ tự: hợp lệ (§4) → lỗi → p95 → max | Báo cáo 1 trang, bug nếu có |
+| 1. Plan | PT p. 33–37 | Agree on section 3 | D63 |
+| 2. Design the load | PT p. 40–45 | Section 5 | Load profile |
+| 3. Prepare | PT p. 45–49 | Install the tools, build the app, check the data, try with 1 user | Environment and scripts |
+| 4. Run | PT p. 50–51 | k6 3 times, then Lighthouse on 3 pages 5 times, never together. Keyboard check by hand | Raw results |
+| 5. Analyse and report | PT p. 51–54 | Read in this order: valid, errors, p95, maximum | One-page report, bugs |
 
-**Vì sao luôn xem thêm max?** Trong lần thử với server giả bị treo 5 giây, p95 vẫn chỉ 23 ms, chỉ có max (4,3 giây) cho thấy sự cố.
+The maximum is always read too. In a trial with a mock server that froze for 5 seconds, the p95 was only 23 ms. Only the maximum (4.3 s) showed the problem.
 
-**Báo cáo 1 trang gồm 5 phần** (rút gọn từ PT tr. 53–54): kết luận · bảng kết quả so với §3 · môi trường và phiên bản · vấn đề kèm bằng chứng · giới hạn và đề xuất.
+## 8. Risks seen in the code before the run (static testing, PT p. 13)
 
-## 8. Rủi ro đã thấy khi đọc code (static testing, PT tr. 13)
+These were predictions. They became bugs only after the measurement.
 
-Đây là **dự đoán**, chỉ thành bug khi đo thật và Thong xác nhận.
-
-| Rủi ro | Dấu hiệu | Dòng KPI |
+| Risk | Sign | Criterion |
 |---|---|---|
-| Trang chủ hiện chậm trên mobile | Ảnh hero 2,8 MB. Ở tốc độ mạng Lighthouse giả lập (1,6 Mbps), riêng ảnh này cần khoảng 14 giây để tải | 1 |
-| Mọi trang tải nặng | Toàn bộ JavaScript nằm trong 1 file khoảng 2 MB | 1, 3 |
-| API chậm dần khi shop lớn lên | Mỗi lần xem danh sách, API lấy hết ảnh và mọi điểm đánh giá của từng sản phẩm | 5 (dữ liệu ít nên có thể **chưa lộ ra**) |
+| Slow home page on mobile | The banner image is 2.8 MB, about 14 s on the simulated network (1.6 Mbps) | 1 |
+| Every page is heavy | All JavaScript is in one file of about 2 MB | 1, 3 |
+| The API gets slower as the shop grows | The list reads all images and ratings of every product | 5, may not show with little data |
 
-## 9. Môi trường và giới hạn
+## 9. Environment and limits
 
-- **Frontend:** bản build mới nhất, mở ở cổng 8080 (API chỉ cho phép cổng này). Không đo `npm run dev`.
-- **Database:** `linea_test` trên máy. **Cấm chạy vào Neon.**
-- **Backend** chạy chế độ development và ghi log từng câu SQL, nên có thể chậm hơn thật.
-- **k6, app và database chung một máy**, giành CPU của nhau.
-- **Dữ liệu ít:** 8 sản phẩm đang bán (SQL 25/12), chưa đầy một trang 24 món. Không thêm sản phẩm giả để khỏi ảnh hưởng Run #9, nên KPI 5 chỉ đúng cho lượng dữ liệu này.
-- **Không có mạng thật.** Báo cáo ghi "10 người dùng ảo, khoảng 9 request/giây", không ghi "hệ thống chịu được 10 khách".
-- **INP** (độ trễ khi bấm) không đo được bằng cách này, ghi "chưa đo".
-
-## 10. Câu hỏi phỏng vấn
-
-**"Hệ thống chịu được 500 user" có phải là một yêu cầu performance tốt không?**
-Chưa. Thiếu 3 thứ: mỗi user làm gì và nhanh cỡ nào, thời gian phản hồi tối đa là bao nhiêu, và đo trong môi trường nào. PT tr. 44 có ví dụ: cùng 500 user nhưng tải có thể chênh nhau 60 lần.
+- **Frontend:** production build on port 8080, the only port the API accepts. Not the development server.
+- **Database:** local `linea_test`. Never the hosted database.
+- **Backend:** development mode, logs every SQL query, so it may be slower than in production.
+- k6, the app and the database share one computer and its CPU.
+- **Little data:** 8 active products. No fake products were added, so criterion 5 is only true for this amount of data.
+- **No real network:** the report says "10 virtual users, about 10 requests per second", not "the system handles 10 customers".
+- **INP** (delay after a click) is not measured.
 
 ---
-**Nguồn:** ISTQB CT-PT Syllabus, Version 2018, © ISTQB · Gayathri Mohan, *Full Stack Testing*, ch. 8 · [Core Web Vitals](https://web.dev/articles/vitals) · [TBT](https://web.dev/articles/tbt) · [Lighthouse: độ dao động](https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md) · [Lighthouse: mạng giả lập](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md) · [k6: checks](https://grafana.com/docs/k6/latest/using-k6/checks/) · [k6: ngưỡng CPU](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+**References:** ISTQB CT-PT Syllabus 2018, © ISTQB · Gayathri Mohan, *Full Stack Testing*, ch. 8 · [Core Web Vitals](https://web.dev/articles/vitals) · [TBT](https://web.dev/articles/tbt) · [Lighthouse variability](https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md) · [Lighthouse throttling](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md) · [k6 checks](https://grafana.com/docs/k6/latest/using-k6/checks/) · [k6 CPU limits](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

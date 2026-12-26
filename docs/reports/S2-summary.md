@@ -36,7 +36,7 @@ Every failed assertion is a known bug (100% as predicted). Layer found: **BE** =
 | M6 Checkout | 7/7 | 7/7 | 2 |
 | M8 Voucher | 7/7 | 7/7 | 4 |
 
-Gaps: LQ-31 AC7 has no case (accepted for S2, case in S3) · critical bug LQ-30 was found by a case that traces to a business rule, not to any AC · 10 of 31 bugs were found outside Qase cases (charters, GUI checklist, Postman). Matrices: `test-cases/*_traceability.csv`, `test-cases/defect_traceability.csv`.
+Gaps: LQ-31 AC7 has no case (accepted for S2, case in S3) · critical bug LQ-30 was found by a case that traces to a business rule, not to any AC · 10 of 31 bugs were found outside Qase cases (charters, GUI checklist, Postman). Matrices: `test-cases/traceability.csv`, `test-cases/bugs-to-cases.csv`.
 
 ## Defects (Jira, 17 new, 31 open)
 

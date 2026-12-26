@@ -7,7 +7,7 @@ refuses to render a file whose rows differ in column count.
 Only appends commas at the end of short records; every other byte (quoting,
 escapes, line endings) stays exactly as Qase wrote it.
 
-Usage: python3 tools/normalize-qase-csv.py test-cases/<module>_qase-export.csv [...]
+Usage: python3 tools/normalize-qase-csv.py evidence/qase-export/<module>_qase-export.csv [...]
 """
 import csv
 import sys

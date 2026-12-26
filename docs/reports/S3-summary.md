@@ -19,7 +19,7 @@
 - Run #6: every case of a fixed bug passed (LQ-61, 55, 56, 35, 30, 65); the 3 failures are bugs not fixed yet, as expected (LINEA-161 → LQ-47, 164 → LQ-51, 165 → LQ-52). LINEA-162, 163 skipped on purpose (they change admin data, D34).
 - Run #7: 216 → LQ-74, 221 → new LQ-81, 226 → LQ-76 + LQ-79, 228 → LQ-78. LINEA-222 first failed on a wrong expected result (mentor error), passed on retest.
 - Newman rerun (18/12, `evidence/LQ-68/`): fixed bugs stay green, every red assertion is a known open bug, no regression.
-- Traceability M9 (`test-cases/M9-order_traceability.csv`): LQ-80 AC 7/7 covered and executed, 5 AC failed.
+- Traceability M9 (`test-cases/traceability.csv`): LQ-80 AC 7/7 covered and executed, 5 AC failed.
 - Qase repository: 137 cases (19 added in S3).
 
 ## Automation (LQ-69, LQ-70)

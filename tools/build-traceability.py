@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Build the traceability matrices (LQ-43) from the Qase exports in test-cases/.
+"""Build the traceability matrices (LQ-43) from the Qase exports in evidence/qase-export/.
 
-Forward  (requirement -> test): test-cases/<module>_traceability.csv
+Forward  (requirement -> test): test-cases/traceability.csv
          one row per acceptance criterion: cases, last result, bugs, Covered.
-Backward (bug -> source):        test-cases/defect_traceability.csv
-         one row per Jira bug: which case, run, charter or API request found it.
+Backward (bug -> source):        test-cases/bugs-to-cases.csv
+         one row per Jira bug: severity, status, and which case, run, charter or API request found it.
 
 Inputs (all already in the repo, never edited by hand):
-  test-cases/<module>_qase-export.csv        Qase repository export (tags = AC ids)
-  test-cases/<module>_run<n>_qase-export.csv Qase run exports (last result per case)
-  test-cases/case-defect-links.csv           case -> Jira bug links (copied from Qase defects)
+  evidence/qase-export/<module>_qase-export.csv        Qase repository export (tags = AC ids)
+  evidence/qase-export/<module>_run<n>_qase-export.csv Qase run exports (last result per case)
+  tools/data/case-defect-links.csv                     case -> Jira bug links (copied from Qase defects)
+  bug-reports/jira-export_S<n>.csv                     newest Jira export: title, severity, status
 
 Re-run after any new export:  python3 tools/build-traceability.py
 """
@@ -19,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TC = ROOT / "test-cases"
+RAW = ROOT / "evidence" / "qase-export"
+LINKS = ROOT / "tools" / "data" / "case-defect-links.csv"
 
 # Acceptance criteria per story (source: docs/stories/M1-auth.md, Jira stories LQ-31/33/34/45/54/80/99).
 MODULES = {
@@ -54,7 +57,7 @@ def last_results(module):
     Regression runs (S3 Run #6, S4 Run #9) hold cases of every module, so they are read too.
     """
     res = {}
-    files = list(TC.glob(f"{module}_run*_qase-export.csv")) + list(TC.glob("S*-regression_run*_qase-export.csv"))
+    files = list(RAW.glob(f"{module}_run*_qase-export.csv")) + list(RAW.glob("S*-regression_run*_qase-export.csv"))
     for f in sorted(files):
         run = re.search(r"_run(\d+)_", f.name).group(1)
         for r in read(f):
@@ -68,16 +71,16 @@ def last_results(module):
 
 def links():
     out = {}
-    for r in read(TC / "case-defect-links.csv"):
+    for r in read(LINKS):
         out.setdefault(r["case_id"], []).append(r["jira_bug"])
     return out
 
 
 def build_module(module, stories, case_bugs):
-    cases = [r for r in read(TC / f"{module}_qase-export.csv") if r.get("v2.id")]
+    cases = [r for r in read(RAW / f"{module}_qase-export.csv") if r.get("v2.id")]
     # Regression cases kept in their own suite still trace to an AC of this module (e.g. LINEA-248).
     own = tuple(f"{st}-AC" for st in stories)
-    for f in sorted(TC.glob("S*-regression_qase-export.csv")):
+    for f in sorted(RAW.glob("S*-regression_qase-export.csv")):
         cases += [r for r in read(f) if r.get("v2.id")
                   and any(t.strip().startswith(own) for t in r["tags"].split(","))]
     results = last_results(module)
@@ -101,7 +104,7 @@ def build_module(module, stories, case_bugs):
             else:
                 verdict = "Passed"
             rows.append({
-                "Story": story,
+                "Module": module, "Story": story,
                 "AC": ac,
                 "Covered": "Yes" if ids else "No",
                 "Cases": " ".join(f"LINEA-{i}" for i in ids),
@@ -121,7 +124,7 @@ def build_module(module, stories, case_bugs):
             i = c["v2.id"]
             s = results[i][0] if i in results else "Not run"
             rows.append({
-                "Story": "(no AC tag)",
+                "Module": module, "Story": "(no AC tag)",
                 "AC": next((t for t in tags if t.startswith("BR-")), ""),
                 "Covered": "Yes", "Cases": f"LINEA-{i}", "Case count": 1,
                 "Run": results[i][1] if i in results else "",
@@ -130,16 +133,12 @@ def build_module(module, stories, case_bugs):
                 "Bugs": " ".join(case_bugs.get(i, [])),
                 "Note": "Traces to a business rule, not an AC",
             })
-    out = TC / f"{module}_traceability.csv"
-    with open(out, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
     acs = [r for r in rows if r["Story"] != "(no AC tag)"]
     cov = sum(r["Covered"] == "Yes" for r in acs)
     run = sum(r["AC result"] in ("Passed", "Failed", "Passed (partly run)") for r in acs)
     print(f"{module}: {len(cases)} cases, AC {cov}/{len(acs)} covered, {run}/{len(acs)} AC executed, "
-          f"{sum(r['AC result'] == 'Failed' for r in acs)} AC failed -> {out.name}")
+          f"{sum(r['AC result'] == 'Failed' for r in acs)} AC failed")
+    return rows
 
 
 # Bugs found outside a Qase test case (charter, checklist, API request).
@@ -185,30 +184,50 @@ OTHER_SOURCES = {
 }
 
 
-def build_defects():
-    by_bug = {}
-    for r in read(TC / "case-defect-links.csv"):
-        by_bug.setdefault(r["jira_bug"], []).append(r)
-    rows = []
-    for bug in sorted(set(by_bug) | set(OTHER_SOURCES), key=lambda b: int(b[3:])):
-        cases = by_bug.get(bug, [])
-        found = OTHER_SOURCES.get(bug, ("", ""))
-        rows.append({
-            "Jira bug": bug,
-            "Found by": found[1] or "; ".join(sorted({c["source"] for c in cases})),
-            "Test cases": " ".join(f"LINEA-{c['case_id']}" for c in cases),
-            "Has test case": "Yes" if cases else "No",
-        })
-    out = TC / "defect_traceability.csv"
-    with open(out, "w", encoding="utf-8", newline="") as f:
+def write(path, rows):
+    with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    print(f"defects: {len(rows)} bugs, {sum(r['Has test case'] == 'No' for r in rows)} with no test case -> {out.name}")
+
+
+def jira_bugs():
+    """Bug key -> title, severity (label sev-*) and status, from the newest Jira export."""
+    newest = sorted((ROOT / "bug-reports").glob("jira-export_S*.csv"))[-1]
+    with open(newest, encoding="utf-8-sig", newline="") as f:
+        header, *rows = csv.reader(f)
+    out = {}
+    for r in rows:
+        severity = [v[4:].capitalize() for h, v in zip(header, r) if h == "Labels" and v.startswith("sev-")]
+        out[r[header.index("Issue key")]] = {
+            "Title": r[header.index("Summary")],
+            "Severity": severity[0] if severity else "",
+            "Status": "Fixed" if r[header.index("Status")] == "Done" else "Open",
+        }
+    return out
+
+
+def build_defects():
+    by_bug, jira = {}, jira_bugs()
+    for r in read(LINKS):
+        by_bug.setdefault(r["jira_bug"], []).append(r)
+    known = set(by_bug) | set(OTHER_SOURCES)
+    assert known == set(jira), f"bugs without a source or not in Jira: {known ^ set(jira)}"
+    rows = []
+    for bug in sorted(known, key=lambda b: int(b[3:])):
+        cases = by_bug.get(bug, [])
+        found = OTHER_SOURCES.get(bug, ("", ""))
+        rows.append({
+            "Bug": bug,
+            **jira[bug],
+            "Found by": found[1] or "; ".join(sorted({c["source"] for c in cases})),
+            "Test cases": " ".join(f"LINEA-{c['case_id']}" for c in cases) or "None",
+        })
+    write(TC / "bugs-to-cases.csv", rows)
+    print(f"bugs: {len(rows)}, {sum(r['Test cases'] == 'None' for r in rows)} with no test case")
 
 
 if __name__ == "__main__":
     cb = links()
-    for m, s in MODULES.items():
-        build_module(m, s, cb)
+    write(TC / "traceability.csv", [row for m, s in MODULES.items() for row in build_module(m, s, cb)])
     build_defects()
