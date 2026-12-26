@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A **QA portfolio** (public) for black-box testing of the Linea Jewelry e-commerce app, which lives in a separate repo: `nthxxg/linea-accessorize-jewelry` (React+Vite `frontend/` on :8080 · Express+Prisma `backend/` on :3001/api · PostgreSQL). To work with the app from here: `/add-dir ../linea-accessorize-jewelry`.
 
-It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test Manager + PO (Mentor)**, the user (Thong) is the **Intern Tester**. Currently mostly Markdown docs; the test folders (`api/`, `e2e/`, `sql/`, `perf/`, `test-cases/`, `bug-reports/`, `exploratory/`) are placeholders filled sprint by sprint. No build, lint or test commands exist yet (Postman/Newman arrive in Sprint 2, Playwright TS + GitHub Actions in Sprint 3).
+It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test Manager + PO (Mentor)**, the user (Thong) is the **Intern Tester**. Test assets: `test-cases/` (Qase exports), `bug-reports/` (Jira exports), `api/` (Postman), `e2e/` (Playwright), `perf/` (k6, Lighthouse), `sql/`; CI in `.github/workflows/` (`e2e.yml`, `api.yml`). Commands: `e2e/README.md`, `perf/performance-test-plan.md`.
 
 ## Source-of-truth docs (read before acting)
 
@@ -40,6 +40,12 @@ It is a 30-day learning project (01–31/12/2026): Claude acts as **Senior Test 
     - **Test data per step, in the step's Data field (added 20/12, corrected 20/12, Thong):** every step's Data says exactly what to use in that step: real order code, product + size + quantity, voucher code, reason text, account, URL + body, or the full SQL. Pick concrete records from the DB before writing the cases (one record per case, plus spares) and write their codes in. Preconditions = only the starting state in 1–3 lines (app, who is signed in, setup that already exists). No long data block in Preconditions; no placeholders like {order} unless the value is created during the run (then the step says "order code from step N").
     - **Reused cases (added 25/12, Thong):** before an old case goes into a new run, update the case itself in the test tool: order codes, SQL and expected values must be the current ones. Never leave old codes in the case and put the right ones in a separate guide. Order of work: readiness SQL → intern agrees → cases updated → run created → execution.
     - **Step 1 of every case is a data check (added 20/12, Thong):** run the SQL in Input data and compare with the expected values written in the step result (e.g. status PENDING, stock ≥ 1, voucher active). If anything does not match: mark the case Blocked, tell Claude, do not change data to make it fit.
+
+13. **Explore first, then the feature map, then test cases (rule set 26/12, Thong, D69):** before writing test cases for any module:
+    - The intern explores the real app first (45 minutes, charter). Claude gives the goal and the accounts, not the expected findings.
+    - Claude reads the FE, BE and DB and fills one **feature map** table per function: what the FE shows and limits · what the BE checks · what the DB stores · gaps between them · edge cases (template: playbook §2.1).
+    - Both go through the map together. A gap is a question for the PO, not yet a bug.
+    - Every edge case gets a test case or a written reason why not. No CSV is written before the intern agrees on the map.
 
 ## File formats (rule, set 02/12/2026)
 

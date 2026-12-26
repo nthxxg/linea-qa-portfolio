@@ -190,3 +190,10 @@
 - Corrected by Thong: the report called 69% a result of the whole project, but it only covers the cases we wrote. Counted from the app code: 6 of 13 modules have test cases, 23 of 55 pages were used in a test. A report must say what was not tested
 - Decided (D68): No-Go for a real release, Go for a local portfolio demo
 - Next: Sprint Review and retrospective (LQ-89)
+
+## D24 · 26/12/2026
+- Done: Sprint Review 4 and retrospective (LQ-89), `docs/reports/S4-planning.md` §8 and §9. The testing part of the sprint is finished one day early (13 of 23 points). Test Plan v1.5
+- Retrospective (Thong): most time was lost on unclear test data and on test cases that missed edge cases. Next time: explore the web app and make every requirement clear before designing test cases
+- Checked with the data: only 23 of 61 bugs were found by a planned case; exploring, API and performance checks and retests found the rest
+- Decided (D69): explore first, then a feature map (FE, BE, DB, gaps, edge cases) that both agree on, then test cases
+- Next: README and readable CSV files (LQ-83)

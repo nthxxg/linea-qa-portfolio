@@ -1,7 +1,7 @@
-| **Linea Jewelry** | Version: **1.4.1** |
+| **Linea Jewelry** | Version: **1.5** |
 |---|---|
-| **Master Test Plan** | Date: **21/Dec/26** |
-| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.4.1 (Sprint 4 planning), waiting for Tester review |
+| **Master Test Plan** | Date: **26/Dec/26** |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5 (Sprint Review 4), waiting for Tester review |
 
 # Linea Jewelry — Master Test Plan
 
@@ -21,7 +21,7 @@
 | 17/Dec/26 | 1.3 | Sprint Review 2 (LQ-44), plan aligned with how Sprint 2 was really run: API layer check with Postman + Newman and test-data readiness in the approach and module loop (§1.2, §5); S2 results and S3 scope, M9 moved to S3 (§4.1); results of data, function, business cycle and security testing (§5.2.1–§5.2.3, §5.2.9); Run #4/#5 and S3 run numbering (§6.2); S2 export files, API assets, traceability matrices (§7.6.1, §7.6.2, §7.6.4); Qase on Free plan, Postman v12 Git + Newman, accounts (§9.3, §9.4); tester capacity 5 h/day (§10.1); actual S2 dates (§11); risks that happened and new risks (§12); S2 results reference (§1.5) | Test Manager / PO (Mentor) |
 | 21/Dec/26 | 1.4 | Sprint Review 3 (LQ-71), sprint closed 4 days early (D46): automation of fixed flows in the approach and module loop (§1.2, §5); S3 results, S4 scope incl. Newman in CI (D45) and M10 (§4.1, §4.2); S3 results of function and business cycle testing (§5.2.2, §5.2.3); Run #6/#7 and S4 run numbering, CI runs (§6.2); S3 exports, Playwright `e2e/`, CI workflow and fixture, M9 traceability (§7.6.1, §7.6.2, §7.6.4); Node 22, Playwright 1.57, GitHub Actions, ci environment (§9.2–§9.4); actual S3 dates and S4 start 22/12 (§11); risks that happened and new risks (§12); S3 results reference (§1.5) | Test Manager / PO (Mentor) |
 | 22/Dec/26 | 1.4.1 | Sprint 4 planning: M10 Returns P1 moves from candidate to S4 scope (D47), rules D48–D50 (§4.1, §4.2) | Test Manager / PO (Mentor) |
-| | | *Next: v1.5 at Sprint Review 4 (31/Dec/26)* | |
+| 26/Dec/26 | 1.5 | Sprint Review 4 (LQ-89), plan aligned with how Sprint 4 was really run: feature map agreed before test design (D69; §1.2, §5, §8, §13.2); S4 results and the parts never tested (§4.1, §4.2); results per test type, performance and accessibility (§5.2); exit criteria result, Run #8/#9 and API runs in CI (§6); no separate smoke suite (§7.5), S4 exports, Newman and performance assets, traceability with M10 (§7.4, §7.6); tool versions, CI jobs (§9); actual S4 dates (§11); risks that happened and new risks (§12); S4 references (§1.5) | Test Manager / PO (Mentor) |
 
 ## Table of Contents
 1. Introduction · 2. Evaluation Mission and Test Motivation · 3. Target Test Items · 4. Outline of Planned Tests · 5. Test Approach · 6. Entry and Exit Criteria · 7. Deliverables · 8. Testing Workflow · 9. Environmental Needs · 10. Responsibilities, Staffing and Training Needs · 11. Iteration Milestones · 12. Risks, Dependencies, Assumptions and Constraints · 13. Management Process and Procedures
@@ -31,7 +31,7 @@
 # 1. Introduction
 
 ## 1.1 Purpose
-This Master Test Plan gathers the information needed to plan and control testing of **Linea Jewelry v1.0** from 02/12 to 31/12/2026. It:
+This Master Test Plan gathers the information needed to plan and control testing of **Linea Jewelry v1.0** from 02/12 to 30/12/2026. It:
 - identifies the items and features targeted by the tests (§3, §4);
 - explains why these areas are tested first, based on business risk (§2.3);
 - describes the test approach, techniques and tools (§5, §9);
@@ -42,7 +42,7 @@ This Master Test Plan gathers the information needed to plan and control testing
 |---|---|
 | **Test levels** | System testing (UI + API), system integration with database; acceptance testing against user story AC |
 | **Test types** | Functional (main focus) · Data integrity (SQL) · Security/access control (RBAC, IDOR) · UI/usability checklist · Regression (manual + automated) · Performance and accessibility (**smoke demo only**) |
-| **Approach** | **Gray-box, multi-oracle** (since M5, 06/12): test basis = user stories + AC (PO), the real app (exploratory), the database (SQL), app docs and code read by the Test Lead, and PO decisions. App docs match only ~40% of real behaviour (written after the code), so no single source is trusted alone. A code/docs mismatch is a clarifying question, not a bug, and expected results are never copied from code. M1 was designed black-box (before 06/12). **From Sprint 2:** API tests (Postman + Newman) call the backend directly to tell whether a defect lives in the FE or the BE, and every run starts with a test-data readiness check (CLAUDE.md rule 12). **From Sprint 3:** a bug fix is confirmed in a Qase run first, then its flow is automated with Playwright (POM) and runs in GitHub Actions on every push/PR against a new database, so each fixed critical bug has a regression test |
+| **Approach** | **Gray-box, multi-oracle** (since M5, 06/12): test basis = user stories + AC (PO), the real app (exploratory), the database (SQL), app docs and code read by the Test Lead, and PO decisions. App docs match only ~40% of real behaviour (written after the code), so no single source is trusted alone. A code/docs mismatch is a clarifying question, not a bug, and expected results are never copied from code. M1 was designed black-box (before 06/12). **From Sprint 2:** API tests (Postman + Newman) call the backend directly to tell whether a defect lives in the FE or the BE, and every run starts with a test-data readiness check (CLAUDE.md rule 12). **From Sprint 3:** a bug fix is confirmed in a Qase run first, then its flow is automated with Playwright (POM) and runs in GitHub Actions on every push/PR against a new database, so each fixed critical bug has a regression test. **From Sprint 4:** Newman also runs in CI and is red only for a failure that is not a known open bug (D64). **For the next module (D69):** the tester explores the app first, then a feature map (what the FE, the BE and the DB really do) is agreed before any test case is written |
 | **Not in scope** (summary) | Unit testing, mobile apps, load/stress at scale, payment gateway production. Details in §4.3 |
 
 ## 1.3 Intended Audience
@@ -85,6 +85,8 @@ This Master Test Plan gathers the information needed to plan and control testing
 | R12 | Sprint 2 planning record, decisions D1–D25, Sprint Review 2; results | `docs/reports/S2-planning.md`, `docs/reports/S2_*.csv`, `docs/reports/S2-summary.md` |
 | R13 | E2E testing playbook (living process doc, 6 STLC phases, lessons) | `docs/02-e2e-testing-playbook.md` |
 | R14 | Sprint 3 planning record, decisions D27–D46, Sprint Review 3; results | `docs/reports/S3-planning.md`, `docs/reports/S3_*.csv`, `docs/reports/S3-summary.md` |
+| R15 | Sprint 4 planning record, decisions D47–D69, Sprint Review 4, retrospective; final Test Summary | `docs/reports/S4-planning.md`, `docs/reports/S4_*.csv`, `docs/reports/S4-summary.md` |
+| R16 | Performance and accessibility plan and report | `perf/performance-test-plan.md`, `perf/performance-report.md` |
 
 ## 1.6 Document Structure
 Same as the Table of Contents above (template numbering kept).
@@ -129,7 +131,7 @@ Linea is a B2C web store selling jewelry (React + Vite frontend, Express + Prism
 # 4. Outline of Planned Tests
 
 ## 4.1 Outline of Test Inclusions
-Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5 Cart (P1 + P2 run) and the GUI checklist were done. M6, M8, M9 (LQ-17/18/19) moved to Sprint 2 at the 08/12 re-plan, because M1 took 4 days and M5 took 3. Sprint 2 runs **P1 cases only** for M6/M8/M9; P2 only if time allows. **Sprint 2 actual (17/12):** M6 Checkout (Run #4) and M8 Voucher (Run #5) P1 done, API tests for M1/M5/M6/M8 with RBAC/IDOR done, traceability for M1/M5/M6/M8 done; M9 Order status moved to Sprint 3 at planning (D1), because the API work and the moved modules did not fit in one sprint. Sprint 3 scope was planned on 18/12: `docs/reports/S3-planning.md` (Run #6 confirmation + regression after the D26 fixes, M9 P1, Playwright on the 5 fixed flows, CI in GitHub Actions; performance smoke moved to S4, D29). **Sprint 3 actual (21/12, closed 4 days early, D46):** 5 critical bugs fixed in the Dev role (D26), Run #6 confirmation + regression, M9 Order status P1 (Run #7), Playwright on the 5 fixed flows and CI in GitHub Actions all done; Newman in CI moved to S4 (D45, the collections are red by design while their bugs are open). Sprint 4 (22–31/12): portfolio, performance smoke, Newman in CI, M10 Return exploratory if time allows.
+Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5 Cart (P1 + P2 run) and the GUI checklist were done. M6, M8, M9 (LQ-17/18/19) moved to Sprint 2 at the 08/12 re-plan, because M1 took 4 days and M5 took 3. Sprint 2 runs **P1 cases only** for M6/M8/M9; P2 only if time allows. **Sprint 2 actual (17/12):** M6 Checkout (Run #4) and M8 Voucher (Run #5) P1 done, API tests for M1/M5/M6/M8 with RBAC/IDOR done, traceability for M1/M5/M6/M8 done; M9 Order status moved to Sprint 3 at planning (D1), because the API work and the moved modules did not fit in one sprint. Sprint 3 scope was planned on 18/12: `docs/reports/S3-planning.md` (Run #6 confirmation + regression after the D26 fixes, M9 P1, Playwright on the 5 fixed flows, CI in GitHub Actions; performance smoke moved to S4, D29). **Sprint 3 actual (21/12, closed 4 days early, D46):** 5 critical bugs fixed in the Dev role (D26), Run #6 confirmation + regression, M9 Order status P1 (Run #7), Playwright on the 5 fixed flows and CI in GitHub Actions all done; Newman in CI moved to S4 (D45, the collections are red by design while their bugs are open). **Sprint 4 actual, testing part (26/12):** M10 Returns P1 (Run #8), performance and accessibility smoke, Newman in CI, 4 more bugs fixed in the Dev role, final regression (Run #9) and the Go/No-Go (D68) are done. The portfolio work (README, public repo, CV) runs until 30/12. In total 6 of 13 modules have test cases; the parts never tested are listed in `docs/reports/S4-summary.md` §3.
 
 | Sprint | Module / area | Test types | Main technique |
 |---|---|---|---|
@@ -143,12 +145,16 @@ Ordered by risk (Compass §3). **Sprint 1 actual (10/12):** M1 Auth (P1 run), M5
 | S2 | Data integrity after order / voucher use | Data & DB integrity | SQL reconciliation |
 | S3 | 5 critical E2E flows (one per fixed critical bug), done 21/12: 8 tests | Automated regression (Playwright) + CI (GitHub Actions) | Derived from the fixed bugs and their Run #6 cases |
 | S4 | **M10 Returns & refunds**, P1 only (D47); 7-day window, refund capped at the goods paid, shipping fee not refunded (D48–D50) | Functional, data integrity | Exploratory charter, State Transition, BVA, SQL reconciliation |
-| ~~S3~~ S4 | API suite (Newman) in CI, report-only (D45) | Automated API regression | Existing Postman collections |
-| ~~S3~~ S4 | Product list page | Performance + accessibility **smoke** (moved to S4, D29) | Lighthouse, k6 smoke with pre-set KPI |
+| ~~S3~~ S4 | API suite (Newman: Cart, Checkout, Voucher) in CI, red only for new failures (D64), done 25/12 | Automated API regression | Existing Postman collections |
+| ~~S3~~ S4 | Home, product list and product detail pages, product list API; done 25/12 | Performance + accessibility **smoke** (moved to S4, D29) | Lighthouse, k6 smoke with 7 pre-set KPIs (D63), keyboard check |
+| S4 | 14 cases chosen by risk: fixed bugs, main path, open bugs; Run #9, done 25/12 | Confirmation + final regression | Reused and new cases |
 
 ## 4.2 Outline of Other Candidates for Potential Inclusion
-- **M7 VNPay callbacks**: high risk; not reached in S1–S3. **M10 Returns & refunds** is in the S4 scope since 22/12 (§4.1, D47).
-- **M11 Inventory / GRN** and **M12 Reports**: SQL reconciliation in S2 if time allows.
+Not reached in this project. Order if testing continues:
+- **M7 VNPay callbacks** (sandbox): high risk.
+- **M2 Roles and permissions**: full role × endpoint matrix; only spot checks were done.
+- **M11 Inventory / GRN**, **M3 Products** (admin forms), **M12 Reports**.
+- Search, account pages, and the low-risk group (M13).
 - Cross-browser check (Firefox, Safari) on checkout.
 
 ## 4.3 Outline of Test Exclusions
@@ -169,7 +175,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 
 | # | Step | Who | Output |
 |---|---|---|---|
-| 0 | Risk table (docs vs code) + exploratory charter on the real app, UI checked against DB with SQL | AI drafts, **Tester explores** | Bug candidates, questions for the PO |
+| 0 | Exploratory charter on the real app, UI checked against DB with SQL; then the **feature map** (D69): for each function, what the FE shows and limits, what the BE checks, what the DB stores, and the gaps between them. No test case is written before both agree on the map | **Tester explores**, AI fills the map from code and DB | Feature map, edge-case list, bug candidates, questions for the PO |
 | 1 | Story + AC + clarifying questions (≤ 5 A/B questions per function) + PO answers → story baseline | AI (Claude) | Jira Story (from M5); `docs/stories/` for M1 |
 | 2 | Test cases with technique + traceability | AI (Claude) | Qase import CSV |
 | 3 | Review of the test cases against the checklist | **Tester** | ≥ 3 findings recorded in the walkthrough |
@@ -205,7 +211,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 | **Oracles** | Business rules: order total = Σ(item price × qty) − discount + shipping · stock never negative · voucher `usedCount` = number of usage rows |
 | **Required Tools** | DBeaver / psql, PostgreSQL 16, `npx prisma migrate reset` for a known state |
 | **Success Criteria** | Every SQL check has a comment naming the rule it verifies; all S2 checks executed |
-| **Special Considerations** | Local DB only. Sprint 1 used targeted clean-up SQL (e.g. empty the test accounts' carts) before each run instead of a full reset, to keep seed data and IDs stable. **UI vs DB check** (gray-box): UI empty but DB has data → FE defect; DB wrong → BE defect (used for LQ-37, LQ-38). **S2 result:** money and stock checked with SQL after every M6/M8 order (orders, order_items, product_variants); found stored discount larger than the subtotal (LQ-56), shipping fee 0 accepted (LQ-61), names and phones saved untrimmed (LQ-48), orphan cart rows after a variant delete (LQ-50). Test data changes are logged in the learning log (rule 12) |
+| **Special Considerations** | Local DB only. Sprint 1 used targeted clean-up SQL (e.g. empty the test accounts' carts) before each run instead of a full reset, to keep seed data and IDs stable. **UI vs DB check** (gray-box): UI empty but DB has data → FE defect; DB wrong → BE defect (used for LQ-37, LQ-38). **S2 result:** money and stock checked with SQL after every M6/M8 order (orders, order_items, product_variants); found stored discount larger than the subtotal (LQ-56), shipping fee 0 accepted (LQ-61), names and phones saved untrimmed (LQ-48), orphan cart rows after a variant delete (LQ-50). Test data changes are logged in the learning log (rule 12). **S4 result:** stock, voucher use and refund amounts checked with SQL in M10 and Run #9; found damaged goods put back in stock (LQ-92) |
 
 ### 5.2.2 Function Testing
 | | |
@@ -215,7 +221,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 | **Oracles** | AC + PO decisions (`docs/clarifications/` for M1, the Jira Story for M5+); API spec status codes and error codes; real app and DB behaviour; user expectations and comparable shops (Shopee, Tiki) |
 | **Required Tools** | Qase (test cases, runs), Chrome DevTools, Postman (S2) |
 | **Success Criteria** | Every AC covered by ≥ 1 test case (traceability §13.5); each case names its technique |
-| **Special Considerations** | Test cases and defects written in **English**. Test cases are delivered as a **Qase CSV import** (v2 format) with tags for technique (`tech-<technique>`), AC (`<story>-AC<n>`) and business rule (BR), reviewed by the tester before import. **S2 result:** 26 P1 cases run (M6 + M8), 19 passed, 7 failed; AC coverage M6 7/7, M8 7/7 (§7.6.4). **S3 result:** Run #6 (18 cases) 13 passed, 3 failed (bugs not fixed yet), 2 skipped on purpose; Run #7 M9 (17 cases) 13 passed, 4 failed; M9 AC 7/7 covered, 5 failed |
+| **Special Considerations** | Test cases and defects written in **English**. Test cases are delivered as a **Qase CSV import** (v2 format) with tags for technique (`tech-<technique>`), AC (`<story>-AC<n>`) and business rule (BR), reviewed by the tester before import. **S2 result:** 26 P1 cases run (M6 + M8), 19 passed, 7 failed; AC coverage M6 7/7, M8 7/7 (§7.6.4). **S3 result:** Run #6 (18 cases) 13 passed, 3 failed (bugs not fixed yet), 2 skipped on purpose; Run #7 M9 (17 cases) 13 passed, 4 failed; M9 AC 7/7 covered, 5 failed. **S4 result:** Run #8 M10 (16 cases) 5 passed, 11 failed; Run #9 (14 cases) 12 passed, 2 failed (open bugs LQ-58, LQ-59); M10 AC 8/8 covered, 7 failed |
 
 ### 5.2.3 Business Cycle Testing
 | | |
@@ -225,7 +231,7 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 | **Oracles** | Order state machine (Compass §3), stock and voucher counters |
 | **Required Tools** | Qase, DBeaver |
 | **Success Criteria** | All 5 critical business flows (Compass §1.1) executed at least once |
-| **Special Considerations** | Time-based rules (voucher validity dates, token expiry) tested by preparing data, not by waiting. **S2 result:** customer side done (register → cart → voucher → COD order, member and guest); the admin part of the order life moves to S3 with M9. **S3 result:** admin part done (PENDING → … → DELIVERED, cancel at each allowed status, stock and voucher returned, race check); return/refund (M10) not reached |
+| **Special Considerations** | Time-based rules (voucher validity dates, token expiry) tested by preparing data, not by waiting. **S2 result:** customer side done (register → cart → voucher → COD order, member and guest); the admin part of the order life moves to S3 with M9. **S3 result:** admin part done (PENDING → … → DELIVERED, cancel at each allowed status, stock and voucher returned, race check); return/refund (M10) not reached. **S4 result:** return and refund done (request → approve or reject → refund, stock and payment checked), so the COD order life is complete; VNPay payment was never executed |
 
 ### 5.2.4 User Interface Testing
 | | |
@@ -237,15 +243,15 @@ Gray-box (multi-oracle, §1.2), risk-based, **AI-first** (working model v4, Road
 | **Success Criteria** | Checklist completed for 3 pages + M1 forms; each "No" either linked to a defect or explained in Remarks; each N/A has a reason. Questions of the form "… allowed?" are facts, not pass/fail. **S1 result:** done 10/12, bugs LQ-39, LQ-40, LQ-41 |
 | **Special Considerations** | Purely visual issues are S4 (cosmetic). Issues that slow the user down (missing required marks, no autofocus, link not clickable) are S3 (`sev-minor`). Priority decided by PO |
 
-### 5.2.5 Performance Profiling
+### 5.2.5 Performance Profiling (and accessibility smoke)
 | | |
 |---|---|
-| **Technique Objective** | Get a baseline for the product list page and API |
-| **Technique** | Lighthouse on 3 pages; k6 smoke on `GET /api/products` |
-| **Oracles** | KPI set **before** the run: p95 < 500 ms at 10 virtual users (PO assumption, to be reviewed) |
+| **Technique Objective** | Get a baseline for the main pages and the product list API |
+| **Technique** | Lighthouse on 3 pages (5 runs each, median); k6 smoke on `GET /api/products` (10 virtual users, 3 runs of 60 s); add to cart with the keyboard only |
+| **Oracles** | 7 KPIs approved **before** the run (D63), for example p95 < 500 ms at 10 virtual users; list in `perf/performance-test-plan.md` §3 |
 | **Required Tools** | Lighthouse, k6 |
 | **Success Criteria** | Report compares results with KPI |
-| **Special Considerations** | Half-day demo (D23), local environment only |
+| **Special Considerations** | Local environment only. **S4 result (25/12):** 5 of 7 KPIs passed. API p95 about 15 ms; failed: page loading (LCP) on 3 pages (LQ-104) and the accessibility score on 2 of 3 pages (LQ-105, LQ-106). Reading the responses also showed the cost price (LQ-103) and hidden products (LQ-107) in public APIs; both fixed. Report: `perf/performance-report.md` |
 
 ### 5.2.6 Load Testing — **N/A**
 Excluded (§4.3): no resources for realistic workload modelling in this phase.
@@ -264,7 +270,7 @@ Excluded (§4.3). Seed data is small by design (fast reset).
 | **Oracles** | Expected 401/403/404 per spec; identical error message for wrong username vs wrong password |
 | **Required Tools** | Postman (environments per role), DevTools |
 | **Success Criteria** | Every cell of the RBAC matrix tested for M5, M6, M9 endpoints |
-| **Special Considerations** | Rate-limit cases need `RATE_LIMIT_ENABLED=true`; never run against Neon. **S2 result:** RBAC spot checks passed (customer → admin order list 403, customer → create voucher 403), IDOR passed (another user's order → 404); parameter tampering found LQ-61 (shipping fee from the client, critical); guest checkout bypasses the per-customer voucher limit (LQ-63). The full role × endpoint matrix for M5/M6/M9 is not done → S3 with M9. Observation not logged yet: error bodies include `stack` with local paths (NODE_ENV=development) |
+| **Special Considerations** | Rate-limit cases need `RATE_LIMIT_ENABLED=true`; never run against Neon. **S2 result:** RBAC spot checks passed (customer → admin order list 403, customer → create voucher 403), IDOR passed (another user's order → 404); parameter tampering found LQ-61 (shipping fee from the client, critical); guest checkout bypasses the per-customer voucher limit (LQ-63). The full role × endpoint matrix for M5/M6/M9 was never done; only spot checks (success criterion **not met**). Observation not logged yet: error bodies include `stack` with local paths (NODE_ENV=development). **S3–S4 result:** a locked customer keeps access for up to 15 minutes (LQ-73, open); a STAFF user can refund (LQ-100, open); public APIs showed the cost price and hidden products (LQ-103, LQ-107, fixed), one still shows hidden products (LQ-108, open) |
 
 ### 5.2.10 Failover and Recovery Testing — **N/A**
 Single local environment, no infrastructure redundancy to test. One related check is kept as an exploratory idea: VNPay callback arriving twice.
@@ -290,7 +296,9 @@ Web application, no installation by end users. Environment setup is covered by `
 - 100% of **P1** test cases executed; pass rate ≥ 95%.
 - **0 open S1/S2 defects** in the 5 critical flows.
 - API collection and E2E suite green on CI.
-- Test Summary Report with Go/No-Go recommendation approved by PO (26/12).
+- Test Summary Report with Go/No-Go recommendation, decided by the Tester (26/12).
+
+**Result (25/12):** the first two criteria are not met (P1 pass rate 69% of the written cases; 23 major bugs open), the other two are met. Decision D68: No-Go for a real release, Go for a local demo. Details: `docs/reports/S4-summary.md` §2.
 
 ### 6.1.3 Suspension and Resumption Criteria
 | Suspend when | Resume when |
@@ -300,7 +308,7 @@ Web application, no installation by end users. Environment setup is covered by `
 | > 30% of test cases in a run blocked by the same defect | Defect fixed or workaround agreed with PO |
 
 ## 6.2 Test Cycles
-One **Test Run** in Qase = one cycle, **one run per module × priority**, numbered in order across sprints: title `Run #<n> – <module> – P<x>`. Sprint 1 actual: Run #1 M1 Auth P1 (23 cases), Run #2 M5 Cart P1 (14), Run #3 M5 Cart P2 (11). Sprint 2 actual: Run #4 M6 Checkout P1 (11 cases), Run #5 M8 Voucher P1 (15). Sprint 3 actual: Run #6 confirmation + regression (18 cases), Run #7 M9 Order status P1 (17). Sprint 4 continues at Run #8. Automated runs are GitHub Actions runs of the *E2E (Playwright)* workflow (evidence: Actions tab + `playwright-report` artifact, 14 days). API runs are not Qase runs: they are Newman reports in `evidence/LQ-<n>/`. A retest is a new result in the same run, never a deleted result. Final status of a case = its latest result.
+One **Test Run** in Qase = one cycle, **one run per module × priority**, numbered in order across sprints: title `Run #<n> – <module> – P<x>`. Sprint 1 actual: Run #1 M1 Auth P1 (23 cases), Run #2 M5 Cart P1 (14), Run #3 M5 Cart P2 (11). Sprint 2 actual: Run #4 M6 Checkout P1 (11 cases), Run #5 M8 Voucher P1 (15). Sprint 3 actual: Run #6 confirmation + regression (18 cases), Run #7 M9 Order status P1 (17). Sprint 4 actual: Run #8 M10 Returns P1 (16 cases), Run #9 final regression (14). Automated runs are GitHub Actions runs of the workflows *E2E (Playwright)* (evidence: Actions tab + `playwright-report` artifact, 14 days) and *API (Newman)*. API runs are not Qase runs: local ones are Newman reports in `evidence/LQ-<n>/`, CI ones are in the Actions tab. A retest is a new result in the same run, never a deleted result. Final status of a case = its latest result.
 
 ### 6.2.1 Test Cycle Entry Criteria
 - Build identified by app **commit hash**, recorded in the Qase run description.
@@ -333,43 +341,45 @@ Reported at every Sprint Review.
 Defect counts by severity and module (defect clustering), open vs closed trend from Jira, at every Sprint Review.
 
 ## 7.4 Incident Logs and Change Requests
-- **Defects:** Jira project `LQ`, issue type *Bug*, workflow in PROJECT-PLAN §4.2. Mandatory fields follow the extended bug template (`docs/TEMPLATES.md` §2.2). The Jira space is team-managed and has no Priority field: severity is a label (`sev-critical` = S1, `sev-major` = S2, `sev-minor` = S3, `sev-cosmetic` = S4; S4 not used in Sprint 1) and priority is written in the Description. Jira is the master; a CSV export is saved to `bug-reports/jira-export_S<n>.csv` at each Sprint Review. Notable bugs may be written up as `bug-reports/BUG-xxx.md` in Sprint 4 (portfolio), not before.
+- **Defects:** Jira project `LQ`, issue type *Bug*, workflow in PROJECT-PLAN §4.2. Mandatory fields follow the extended bug template (`docs/TEMPLATES.md` §2.2). The Jira space is team-managed and has no Priority field: severity is a label (`sev-critical` = S1, `sev-major` = S2, `sev-minor` = S3, `sev-cosmetic` = S4; S4 not used in Sprint 1) and priority is written in the Description. Jira is the master; a CSV export is saved to `bug-reports/jira-export_S<n>.csv` at each Sprint Review. Three notable bugs are written up in `docs/bug-stories.md` (LQ-83, portfolio).
 - **Change requests:** spec changes decided by PO are recorded in `docs/clarifications/M*.md` and the story version is bumped (v1.0 → v1.1).
 
 ## 7.5 Smoke Test Suite and Supporting Test Scripts
-Smoke suite (≤ 10 cases, tag `smoke` in Qase): open home, search, view product, add to cart, guest checkout COD, register, login, admin login, admin confirms order. Automated in Playwright in S3.
+The separate smoke suite planned here (≤ 10 cases, tag `smoke` in Qase) was **not built**. The 8 Playwright tests and the Newman collections in CI do this job for sign-in, cart, checkout and voucher; search, registration and the admin order steps have no automated smoke check.
 
 ## 7.6 Additional Work Products
 
 ### 7.6.1 Detailed Test Results
-Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs are exported right after each run to `test-cases/<module>_run<n>_qase-export.csv` (S1: `M1-auth_run1`, `M5-cart_run2`, `M5-cart_run3`; S2: `M6-checkout_run4`, `M8-voucher_run5`, repository exports `M6-checkout`, `M8-voucher`, `S2-regression`; S3: `S3-regression_run6`, `M9-order_run7`, repository export `M9-order`). The raw export first lands in the gitignored `qase-export/` folder; the committed copy has real emails masked and short rows padded (`tools/normalize-qase-csv.py`). Qase moved to the Free plan after the trial (~15/12): runs are deleted about 30 days after creation, so the repo export is the long-term evidence. The AI-drafted **Qase import CSV** lives in `qase-import/`: transport only, gitignored, never a deliverable.
+Qase test cases exported to `test-cases/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs are exported right after each run to `test-cases/<module>_run<n>_qase-export.csv` (S1: `M1-auth_run1`, `M5-cart_run2`, `M5-cart_run3`; S2: `M6-checkout_run4`, `M8-voucher_run5`, repository exports `M6-checkout`, `M8-voucher`, `S2-regression`; S3: `S3-regression_run6`, `M9-order_run7`, repository export `M9-order`; S4: `M10-return_run8`, `S4-regression_run9`, repository exports `M10-return`, `S4-regression`). The raw export first lands in the gitignored `qase-export/` folder; the committed copy has real emails masked and short rows padded (`tools/normalize-qase-csv.py`). Qase moved to the Free plan after the trial (~15/12): runs are deleted about 30 days after creation, so the repo export is the long-term evidence. The AI-drafted **Qase import CSV** lives in `qase-import/`: transport only, gitignored, never a deliverable.
 
 ### 7.6.2 Additional Automated Functional Test Scripts
-`api/` (Postman v12 collections Auth, Cart, Checkout, Voucher, stored as Git YAML `api/<Collection>/*.request.yaml`; `tools/postman-yaml-to-v21.py` converts them to v2.1 JSON in the gitignored `newman/`; Newman HTML reports with sensitive data hidden in `evidence/LQ-42/`), `e2e/` (Playwright 1.57 TypeScript, POM: 8 tests on the 5 fixed flows; projects setup → chromium → session-killers so the password-change test runs last; evidence `evidence/LQ-69/README.md`, the HTML report is not committed because it shows typed values), `.github/workflows/e2e.yml` + `ci/e2e-fixture.sql` (CI: new Postgres 16, app repo checked out with a read-only token, CI test data + readiness check, Playwright on every push/PR), `sql/` (reconciliation queries). **AI QA harness**: moved to S4, optional (D33).
+`api/` (Postman v12 collections Auth, Cart, Checkout, Voucher, stored as Git YAML `api/<Collection>/*.request.yaml`; `tools/postman-yaml-to-v21.py` converts them to v2.1 JSON in the gitignored `newman/`; Newman HTML reports with sensitive data hidden in `evidence/LQ-42/`), `e2e/` (Playwright 1.57 TypeScript, POM: 8 tests on the 5 fixed flows; projects setup → chromium → session-killers so the password-change test runs last; evidence `evidence/LQ-69/README.md`, the HTML report is not committed because it shows typed values), `.github/workflows/e2e.yml` + `ci/e2e-fixture.sql` (CI: new Postgres 16, app repo checked out with a read-only token, CI test data + readiness check, Playwright on every push/PR), `.github/workflows/api.yml` + `ci/newman-check.py` + `ci/newman-known-failures.csv` (Newman in CI, compared with the known open bugs, D64), `perf/` (k6 script, Lighthouse CI configuration, plan and report), `sql/` (readiness and reconciliation queries). **AI QA harness** (optional, D33): not done.
 
 ### 7.6.3 Test Guidelines
 `docs/knowledge/K*.md` (short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
 **Walkthroughs** `docs/walkthroughs/W<n>-*.md`: one per AI-produced artefact (context → steps → why → real-project insight → what the tester must check → one interview question); the tester's review findings are recorded in it.
 
 ### 7.6.4 Traceability Matrices
-Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase exports by `python3 tools/build-traceability.py` → `test-cases/<module>_traceability.csv` (one row per AC: cases, last run result, bugs, *Covered*). Case → bug links come from the Qase defects and live in `test-cases/case-defect-links.csv`; the backward matrix (bug → case, charter or API request that found it) is `test-cases/defect_traceability.csv`. Produced 17/12 (LQ-43) for M1, M5, M6, M8.
+Every Qase case carries an AC tag (e.g. `US-M1-02-AC2`); the AC × test case matrix is generated from the Qase exports by `python3 tools/build-traceability.py` → `test-cases/<module>_traceability.csv` (one row per AC: cases, last run result, bugs, *Covered*). Case → bug links come from the Qase defects and live in `test-cases/case-defect-links.csv`; the backward matrix (bug → case, charter or API request that found it) is `test-cases/defect_traceability.csv`. Produced 17/12 (LQ-43), rebuilt 25/12 with M9, M10 and the regression runs. "AC failed" = at least one case of the AC failed in its last run.
 
 | Module | AC with ≥ 1 case | AC executed | AC failed |
 |---|---|---|---|
 | M1 Auth | 20/20 | 16/20 | 6 |
-| M5 Cart | 20/21 (LQ-31 AC7 has no case) | 20/21 | 6 |
+| M5 Cart | 21/21 | 21/21 | 3 |
 | M6 Checkout | 7/7 | 7/7 | 2 |
-| M8 Voucher | 7/7 | 7/7 | 4 |
-| M9 Order status (S3) | 7/7 | 7/7 | 5 |
+| M8 Voucher | 7/7 | 7/7 | 2 |
+| M9 Order status | 7/7 | 7/7 | 5 |
+| M10 Returns | 8/8 | 8/8 | 7 |
+| **Total** | **70/70** | **66/70** | **25** |
 
-Gaps found: LQ-31 AC7 has no case; the critical bug LQ-30 was found by LINEA-123, which traces to BR-15 only (no AC); 10 of 31 bugs were found outside Qase cases (charters, GUI checklist, Postman) and have no case yet; regression cases LINEA-161..165 are designed but not run.
+Gaps found: 4 AC of M1 were never executed; 21 of 61 bugs have no Qase case (some of them are checked by Postman or Playwright); only 23 of 61 bugs were found by a planned case in a run, the others by exploring, API and performance checks and retests. 100% AC coverage therefore does not mean that enough was tested: it says nothing about the modules without a story (§4.2).
 
 ---
 
 # 8. Testing Workflow
 
 ```
-[Both]   Risk table (docs vs code) + exploratory charter (UI vs DB) ─► bug candidates
+[Both]   Exploratory charter (UI vs DB) ─► feature map FE/BE/DB, agreed ─► bug candidates
               │
 [AI]     Story + AC + clarifications ─► Story baseline ─► Test cases (Qase import CSV)
                                                                 │
@@ -413,19 +423,18 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 | Defect Tracking / Project Management | Jira Software | Atlassian (Free) | SaaS |
 | API testing | Postman (v12, connected to the repo with Git) + Newman CLI + newman-reporter-htmlextra | Postman | 12.37 / latest |
 | Functional automation | Playwright (TypeScript), Chromium only (decision 5A) | Microsoft | 1.57 |
-| Performance | k6, Lighthouse | Grafana Labs, Google | latest |
+| Performance | k6, Lighthouse (Lighthouse CI 0.18.0) | Grafana Labs, Google | 2.4.0, 13.9.0 |
 | DBMS tools | DBeaver, psql | DBeaver / PostgreSQL | latest |
-| Version control / CI | Git, GitHub, GitHub Actions (workflow *E2E (Playwright)*, secret `APP_REPO_TOKEN` = fine-grained token, app repo Contents read-only, expires 20/01/2027) | GitHub | — |
+| Version control / CI | Git, GitHub, GitHub Actions (workflows *E2E (Playwright)* and *API (Newman)*, secret `APP_REPO_TOKEN` = fine-grained token, app repo Contents read-only, expires 20/01/2027) | GitHub | — |
 | AI test engineer | Claude Code + skill `testcase-design-from-ac` | Anthropic | latest |
 | CSV editing | VS Code + Edit CSV (`janisdd.vscode-edit-csv`) + Rainbow CSV (`mechatroner.rainbow-csv`) | Microsoft / extension authors | latest |
-| Test management integration | Qase API (S4, optional AI QA harness, D33) | Qase | SaaS |
 
 ## 9.4 Test Environment Configurations
 | Configuration | Description | Implemented in |
 |---|---|---|
 | **local-test** (default) | FE + API + DB `linea_test`, test accounts `qa_*` with one Gmail + `+alias` addresses (real email needed for verify/reset), cleaned with SQL before each run; from S2 also `qa_a` (customer), `qa_b` (unverified), `qa_05` (disabled only during auth tests) and an admin account for API setup. Real values only in the local Postman environment, never committed | Tester laptop (`.env.test.local`) |
 | **demo** | Neon cloud DB, kept clean for demos | **No automation / performance / security runs allowed** |
-| **ci** | New Postgres 16 service per run; app `main` migrated + seeded (`admin`/`admin123`) + `ci/e2e-fixture.sql` (`qa_pw`, product VTB-001-36-SILV stock 100); backend :3001 (rate limit off, Ethereal mail), frontend :8080; passwords are throwaway CI values | GitHub Actions (since 21/12, LQ-70) |
+| **ci** | New Postgres 16 service per run; app `main` migrated + seeded (`admin`/`admin123`) + `ci/e2e-fixture.sql` (`qa_pw`, product VTB-001-36-SILV stock 100); backend :3001 (rate limit off, Ethereal mail), frontend :8080; passwords are throwaway CI values | GitHub Actions (Playwright since 21/12, LQ-70; Newman in its own job and database since 25/12, LQ-86) |
 | Responsive | DevTools device toolbar (iPhone 12, 390 px) + desktop | Tester laptop |
 
 ---
@@ -438,7 +447,7 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 | **Test Lead + Product Owner + AI test engineer** | Mentor (Claude) | Drafts user stories, AC, clarifying questions and PO answers; drafts test cases (Qase import CSV), Postman, SQL, Playwright, CI, bug drafts, this plan and reports; explains every artefact (walkthrough file only for a new technique); guides execution step by step; updates this plan at every Sprint Review (§13.4) |
 | **QA orchestrating AI** (Test Analyst / Tester) | Thong, full-time (~6 h/day in S1, 5 h/day Mon–Thu from 13/12) | Reviews AI output against the checklist (≥ 3 findings) and imports it into Qase; executes tests on the real app with evidence; confirms (reproduces) every defect and decides severity before logging in Jira; runs and reads API/SQL/E2E assets and fixes one error per exercise; approves report figures and **signs the Go/No-Go decision** |
 | Test System Administrator / DBA | Thong | Keeps local environment and `linea_test` resettable |
-| Developer | Thong (in "Dev role", S3 only) | Fixes selected defects in a `bugfix/` branch for confirmation testing practice |
+| Developer | Thong (in "Dev role", S3 and S4, with Claude Code) | Fixes selected defects in a `bugfix/` branch for confirmation testing practice |
 
 ## 10.2 Staffing and Training Needs
 Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`docs/knowledge/`), mapped to ISTQB CTFL v4.0.1, *Full Stack Testing* and course lectures 02–11 (Roadmap §5).
@@ -474,7 +483,13 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`doc
 | CI GitHub Actions (LQ-70) | 24/12 | 21/12 | 24/12 | 21/12 (PR #29) |
 | Sprint Review 3 + Test Summary S3 (LQ-71) | 25/12 | 21/12 | 25/12 | 21/12 (PR #30) |
 | Go/No-Go recommendation | ~~26/12~~ 27/12 | 25/12 | 27/12 | 25/12 (No-Go for release, Go for demo, D68) |
-| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | | ~~31/12~~ 30/12 | |
+| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | 22/12 | ~~31/12~~ 30/12 | |
+| M10 Returns: story LQ-99, Run #8 P1 (LQ-82) | 22/12 | 22/12 | 24/12 | 24/12 (PR #32) |
+| Fixes in the Dev role: LQ-90, 91, 103, 107 (D60, D65) | 25/12 | 24/12 | 26/12 | 25/12 (app PR #4, #5) |
+| Performance + accessibility smoke (LQ-85) | 25/12 | 24/12 | 25/12 | 25/12 (PR #33) |
+| Newman in CI (LQ-86) | 25/12 | 25/12 | 26/12 | 25/12 (PR #34) |
+| Final regression Run #9 + Test Summary (LQ-87) | 26/12 | 25/12 | 27/12 | 25/12 (PR #35) |
+| Sprint Review 4 + retrospective (LQ-89) | 27/12 | 26/12 | 27/12 | |
 
 **Status 04/12:** Sprint 1 is about **1.5 days behind** the day plan (Compass §7). **M10 Returns** is added to S1 only if time allows (Roadmap §0.5).
 
@@ -483,6 +498,8 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`doc
 **Status 17/12 (Sprint Review 2):** Sprint 2 closed on time with 24/24 points: M6 Checkout, M8 Voucher, API tests, traceability. M9 Order status (LQ-19) moves to Sprint 3. 31 bugs open (5 critical). Results: `docs/reports/S2-summary.md`.
 
 **Status 21/12 (Sprint Review 3):** Sprint 3 closed 4 days early with 20/20 points: 5 critical bugs fixed and confirmed, M9 Order status, Playwright on the 5 fixed flows running in GitHub Actions. No critical bug open. Sprint 4 starts 22/12 (D46). Results: `docs/reports/S3-summary.md`.
+
+**Status 26/12 (Sprint Review 4):** the testing work of Sprint 4 is finished, one day early: 13 of 23 points. 61 bugs found in the project, 11 fixed, 50 open, none critical. Left until 30/12: README (LQ-83), public repo (LQ-84), CV and mock interviews (LQ-88), release `v1.0.0`. Results: `docs/reports/S4-summary.md`.
 
 ---
 
@@ -509,6 +526,12 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (`doc
 | A correct fix wakes dormant code (regression) | M / M | **Happened 19/12:** LQ-55 fix returned `minOrderValue` and caused LQ-72; regression cases are chosen around the changed code (D34) | Log the regression bug, link it to the fix |
 | CI depends on a token to the private app repo (expires 20/01/2027) and on the app lock file | M / H | Token Contents read-only, app repo only; frontend installed with `npm install` until the app lock file is regenerated | Renew the token, update secret `APP_REPO_TOKEN` |
 | Local E2E runs use up stock of VTB-001-36-SILV (−3 per run) | H / L | CI uses its own database; local stock refilled through admin Kho hàng and logged | Refill, rerun |
+| Test cases miss edge cases or do not match the app | H / H | **Happened S1–S4:** only 23 of 61 bugs were found by a planned case. Feature map and edge-case list agreed before test design (D69) | Charter after the run; add a case for each bug found outside the cases |
+| Reused cases carry old data (order codes, expired vouchers) | H / M | **Happened 25/12** (Run #9, 7 cases): the case itself is updated in Qase before the run is created (rule 12) | Mark the case Blocked, fix the case, run it again |
+| Pass rate read as the quality of the whole app | M / H | **Happened 25/12:** 69% covers only the written cases. Every report lists what was not tested | Correct the report, tell the reader |
+| 4 modules and 32 of 55 pages never tested | H / H | Listed in `docs/reports/S4-summary.md` §3; no real release (D68) | Test them in the order of §4.2 |
+| Vulnerable packages in the app (`npm audit` 25/12: 1 critical in the backend, 4 in the frontend) | M / H | Reported in the Test Summary; not checked yet whether they can be attacked | Update the packages, run the regression again |
+| Fixed end date (30/12) without a buffer day | M / M | Work moved forward, cut order in `S4-planning.md` §7 | Drop the landing page, then the second mock interview |
 
 | Dependency between | Potential Impact | Owners |
 |---|---|---|
@@ -538,6 +561,7 @@ Metrics: AC coverage, execution coverage, pass rate, defects by severity/module,
 ## 13.2 Assessing the Deliverables of this Test Plan
 Every deliverable goes through a Pull Request reviewed against **Definition of Done** (Compass §8) before squash merge into `main`.
 - **AI-output review gate:** no AI-drafted artefact enters Qase, Jira or `main` before the tester has reviewed it (§5: checklist, ≥ 10 high-risk cases sampled, ≥ 3 findings). From M5 the review is done in the chat, ≤ 10 cases at a time, and findings go to the learning log.
+- **Feature map gate (D69):** no test case is written before the tester has explored the function and both have agreed on its feature map (§5 step 0).
 - **Document twins:** a change to a `.md` that has a `.docx` twin (this plan) is Done only when the `.docx` is rebuilt and `--check` passes in the same commit.
 
 ## 13.3 Problem Reporting, Escalation, and Issue Resolution
