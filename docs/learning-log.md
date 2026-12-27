@@ -194,4 +194,9 @@
 - GUI checklist 1.4.2 and 1.4.3 (image size) changed from Yes to No on Home, Category and Product detail: the check of 10/12 did not measure the images, LQ-104 did
 - The handover shows the result of 25/12/2026. LQ-110 and LQ-111 were found on 27/12, so they are in Jira only
 - Learned (LQ-83): a bug text written from memory of a run can differ from the ticket; compare it with the ticket before the report is handed over
+- Found (product form, by Thong): the variant table has no price field, so gold and silver have the same price. A new base price (1,900,000 to 2,100,000) appears in the admin list, but the product page keeps the old one. Reported as LQ-112 and LQ-113, accepted for the demo (D75)
+- Test data changed for this check: base price of "Nhẫn 09123123" set to 2,100,000, then back to 1,900,000
+- Done (LQ-84, first check): text files in the history of all 48 commits searched for tokens, keys and database passwords, and the 5 screenshots in `evidence/d0` opened: no real secret found. gitleaks reports 1 finding, `Wrong-Pass-123`: an invented wrong password in the Postman request A02
+- Test Plan: tool versions filled in, approved; no header, footer and page number on the table of contents pages
+- Learned: ask what changes with each option of a product (price, sale price, weight, cost) before writing cases for it
 - Next: publish both repositories (LQ-84)
