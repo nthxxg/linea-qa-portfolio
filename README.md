@@ -89,5 +89,6 @@ AI made mistakes too. For example, 4 API checks were green although the API gave
 - Everything ran on a local or CI database with a small amount of data, never on production.
 - Performance was a small check with 10 virtual users, not a full load test.
 - Playwright covers 5 critical flows in Chromium only.
+- Known limitation: one product in two materials cannot have a separate price and weight in the admin form (LQ-112, [decision D75](docs/reports/S4-planning.md#3-discussion-and-decisions)).
 - Jira and Qase are private. Their exports are in this repository.
 

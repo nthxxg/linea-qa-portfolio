@@ -1,7 +1,7 @@
 | **Linea Jewelry** | Version: **1.5.1** |
 |---|---|
 | **Master Test Plan** | Date: **26/Dec/26** |
-| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5.1 (Sprint Review 4), waiting for Tester review |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5.1 (Sprint Review 4), approved 27/12/2026 |
 
 # Linea Jewelry — Master Test Plan
 
@@ -414,10 +414,11 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 ## 9.2 Base Software Elements in the Test Environment
 | Software Element | Version | Notes |
 |---|---|---|
-| macOS | current | Tester OS |
-| Google Chrome | latest | Primary browser |
+| macOS | 27.2.1 (26B131) | Tester OS |
+| Google Chrome | 159.0.8154.113 (Official Build) (arm64) | Primary browser |
+| Safari | 27.2.1 (26B131) | Second browser |
 | Node.js | 22 (local and CI) | Runs FE + API, Playwright |
-| PostgreSQL | 16.x | Local test DB |
+| PostgreSQL | 16.16 | Local test DB |
 | Linea app | commit hash per run | `nthxxg/linea-accessorize-jewelry` |
 
 ## 9.3 Productivity and Support Tools
@@ -425,13 +426,13 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 |---|---|---|---|
 | Test Management | Qase | Qase (Teams trial until ~15/12, now Free: runs kept ~30 days, exports in repo) | SaaS |
 | Defect Tracking / Project Management | Jira Software | Atlassian (Free) | SaaS |
-| API testing | Postman (v12, connected to the repo with Git) + Newman CLI + newman-reporter-htmlextra | Postman | 12.37 / latest |
+| API testing | Postman (v12, connected to the repo with Git) + Newman CLI + newman-reporter-htmlextra | Postman | 12.42.3 |
 | Functional automation | Playwright (TypeScript), Chromium only (decision 5A) | Microsoft | 1.57 |
 | Performance | k6, Lighthouse (Lighthouse CI 0.18.0) | Grafana Labs, Google | 2.4.0, 13.9.0 |
-| DBMS tools | DBeaver, psql | DBeaver / PostgreSQL | latest |
-| Version control / CI | Git, GitHub, GitHub Actions (workflows *E2E (Playwright)* and *API (Newman)*, secret `APP_REPO_TOKEN` = fine-grained token, app repo Contents read-only, expires 20/01/2027) | GitHub | — |
+| DBMS tools | DBeaver, psql | DBeaver / PostgreSQL | 26.3.0 |
+| Version control / CI | Git, GitHub, GitHub Actions (workflows *E2E (Playwright)* and *API (Newman)*, secret `APP_REPO_TOKEN` = fine-grained token, app repo Contents read-only, expires 20/01/2027) | GitHub | 2.51.0 |
 | AI test engineer | Claude Code + skill `testcase-design-from-ac` | Anthropic | latest |
-| CSV editing | VS Code + Edit CSV (`janisdd.vscode-edit-csv`) + Rainbow CSV (`mechatroner.rainbow-csv`) | Microsoft / extension authors | latest |
+| CSV editing | VS Code + Edit CSV (`janisdd.vscode-edit-csv`) + Rainbow CSV (`mechatroner.rainbow-csv`) | Microsoft / extension authors | 1.151.1 |
 
 ## 9.4 Test Environment Configurations
 | Configuration | Description | Implemented in |
@@ -594,5 +595,5 @@ Story (`US-M1-02`) → AC (`AC2`) → Qase case (`LINEA-12`, tag `US-M1-02-AC2`)
 ## 13.6 Approval and Signoff
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Test Manager / PO | Mentor | ☐ Approved | |
-| Tester (reviewer) | Thong | ☐ Reviewed, comments sent | |
+| Test Manager / PO | Mentor | Approved | 27/12/26 |
+| Tester (reviewer) | Thong | Reviewed | 27/12/26 |

@@ -55,6 +55,7 @@
 | D72 | 26/12 | Contact in the README | (A) LinkedIn · (B) email · (C) none | **(C)**: the contact is in the CV | Thong |
 | D73 | 26/12 | Handover documents | (A) only `.md` and `.csv` files · (B) also a handover set in Word and PDF | **(B)**: Test Closure Report, Bug Report and Test Cases in `deliverables/`, with document control and a table of contents. The headings follow published templates (UKHSA Test Exit Report, OWASP and Trail of Bits reports, Georgia Technology Authority test case template) | Thong |
 | D74 | 26/12 | Format of the handed-over test cases and bug report | (A) Word and PDF · (B) Excel with the sheets and columns of the course templates | **(B)**: a tester shares, filters and updates these lists in Excel. Only the Test Closure Report stays in Word and PDF. Replaces the Word versions of D73 | Thong |
+| D75 | 27/12 | One product in two materials (gold, silver) cannot have its own price and weight in the admin form (LQ-112, LQ-113) | (A) accept for the local demo and record it as a known limitation · (B) fix it before 30/12 | **(A)**: the gap comes from the first design of the web app. Staff can create one product per material. No new story or acceptance criteria. It must be solved before a real shop uses the app | Thong |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 
@@ -152,8 +153,8 @@ Cut order if late (updated 25/12, the first items are done): landing page → se
 | LQ-86 Newman in CI | 3 | Done 25/12, one day early: red only for new failures (D64) | #34 |
 | LQ-87 Final regression + Test Summary + Go/No-Go | 3 | Done 25/12, one day early: Run #9 12P/2F, No-Go for a release, Go for a demo (D68) | #35 |
 | LQ-89 Planning, retrospective, `v1.0.0` | 2 | In progress: review and retrospective done, release on 30/12 | |
-| LQ-83 README, bug stories, readable CSV files | 3 | In review 26/12: README, 3 bug stories, 11 readable CSV files (D70), documents in English only (D71) | |
-| LQ-84 Go public | 2 | Not started | |
+| LQ-83 README, bug stories, readable CSV files | 3 | Done 27/12: handover documents (D73, D74), README, 3 bug stories, 11 readable CSV files (D70), documents in English only (D71) | |
+| LQ-84 Go public | 2 | In progress 27/12: first check of the history and the screenshots | |
 | LQ-88 CV + 2 mock interviews | 3 | Not started | |
 | **Total** | **23** | **13 done on day 5 of 9** | |
 
