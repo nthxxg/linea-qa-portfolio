@@ -1,6 +1,6 @@
-# M1 Auth: user stories and acceptance criteria (v1.2)
+# M1 Auth: user stories and acceptance criteria (v1.3)
 
-**Jira:** LQ-14 · **Status:** baselined 03/12/2026, used for test design.
+**Jira:** LQ-14 · **Status:** baselined 03/12/2026, used for test design. Last change 27/12/2026.
 The rules come from the PO answers in [the clarification log](../clarifications/M1-auth.md). `[Q4]` points to question 4 there. `[O1]` to `[O3]` are three questions that came up during test design.
 
 | Version | Date | Change |
@@ -8,6 +8,7 @@ The rules come from the PO answers in [the clarification log](../clarifications/
 | 1.0 | 02/12/2026 | Draft, sent for review |
 | 1.1 | 03/12/2026 | 12 answers applied (Q0 to Q11): rate limits, link lifetime, error codes, rules per field. Added BR-16 to BR-19 and AC3b |
 | 1.2 | 03/12/2026 | 3 more answers (O1 to O3): username case at sign-in, email clean-up at reset, empty sign-in form |
+| 1.3 | 27/12/2026 | Q2 changed: the reset link is valid for 15 minutes, not 1 hour (BR-13, US-M1-03 AC4) |
 
 **Business context.** An account holds the order history, the delivery address and the phone number, so losing an account means losing money and trust. Guests can buy without an account (M6), so sign-up must be quick but must not let fake accounts in.
 
@@ -134,7 +135,7 @@ The rules come from the PO answers in [the clarification log](../clarifications/
 |---|---|
 | BR-11 | The reset is requested by email. The email is cleaned as in BR-03 [O2] |
 | BR-12 | The app always says that an email was sent, even if the address has no account |
-| BR-13 | The reset link is valid for 1 hour and works once. A new request cancels all older unused links [Q2] |
+| BR-13 | The reset link is valid for 15 minutes and works once. A new request cancels all older unused links [Q2] |
 | BR-14 | At most 3 reset requests per hour per IP [Q3] |
 | BR-15 | After a successful reset, all sessions on all devices are signed out |
 
@@ -154,7 +155,7 @@ The rules come from the PO answers in [the clarification log](../clarifications/
 - Then the password is changed and I go to the sign-in page. The new password works and the old one does not
 
 **AC4: expired, used or replaced link** [Q2]
-- Given the link is older than 1 hour, already used, or I asked for a newer one
+- Given the link is older than 15 minutes, already used, or I asked for a newer one
 - When I open the link or save the form
 - Then I see that the link is not valid, and I can ask for a new one
 
