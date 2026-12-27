@@ -184,4 +184,14 @@
 - Decided (D69): explore first, then a feature map (FE, BE, DB, gaps, edge cases) that both agree on, then test cases
 - Done (LQ-83): README and 3 bug stories with the final numbers; test case files rebuilt for readers (11 files instead of 27, one row per step); documents in English only, learning notes moved to a private folder (D70 to D72)
 - Learned (LQ-83): GitHub ignores line breaks inside a CSV cell, so each step needs its own row; a file made for a tool is not a file made for a reader
+- Done (LQ-83): handover set in `deliverables/`: Test Closure Report in Word, and Test Cases (158), Bug Report (61 bugs), Test Summary Report and GUI Checklist in Excel (D73, D74)
+- Learned (format): reports are read from top to bottom, so Word or PDF fits. Test cases and bugs are lists that people filter, sort and update, so they are handed over in Excel
+- Learned (handover): a project with a No-Go decision still hands over a result: what was tested, what is broken, what was not tested and what to do next. Published templates give the headings; the project data gives the content
+- Next: publish both repositories (LQ-84)
+
+## D25 · 27/12/2026
+- Done (LQ-83): all 61 bugs of the handover Bug Report compared with the full Jira export. Title, severity, status and report date match. 36 missing priorities filled in (LQ-51 and LQ-52 set to P2 by Thong today), 9 descriptions corrected (LQ-25, 27, 35, 38, 46, 47, 51, 57, 64)
+- GUI checklist 1.4.2 and 1.4.3 (image size) changed from Yes to No on Home, Category and Product detail: the check of 10/12 did not measure the images, LQ-104 did
+- The handover shows the result of 25/12/2026. LQ-110 and LQ-111 were found on 27/12, so they are in Jira only
+- Learned (LQ-83): a bug text written from memory of a run can differ from the ticket; compare it with the ticket before the report is handed over
 - Next: publish both repositories (LQ-84)

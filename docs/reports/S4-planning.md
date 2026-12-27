@@ -53,6 +53,8 @@
 | D70 | 26/12 | Test case files in the repo | (A) readable files, generated from the raw exports: 11 instead of 27, one row per step · (B) keep the raw exports and explain them | **(A)**: a reader must understand a file without knowing Qase. The raw exports stay as evidence in `evidence/qase-export/` | Thong |
 | D71 | 26/12 | Vietnamese documents in the repo | (A) English documents only, learning notes move to a private folder · (B) keep everything and label it | **(A)**: the M1 story, the clarification log, the performance plan and the learning log are now in English. Playbook, Compass, Roadmap, templates and other notes are private | Thong |
 | D72 | 26/12 | Contact in the README | (A) LinkedIn · (B) email · (C) none | **(C)**: the contact is in the CV | Thong |
+| D73 | 26/12 | Handover documents | (A) only `.md` and `.csv` files · (B) also a handover set in Word and PDF | **(B)**: Test Closure Report, Bug Report and Test Cases in `deliverables/`, with document control and a table of contents. The headings follow published templates (UKHSA Test Exit Report, OWASP and Trail of Bits reports, Georgia Technology Authority test case template) | Thong |
+| D74 | 26/12 | Format of the handed-over test cases and bug report | (A) Word and PDF · (B) Excel with the sheets and columns of the course templates | **(B)**: a tester shares, filters and updates these lists in Excel. Only the Test Closure Report stays in Word and PDF. Replaces the Word versions of D73 | Thong |
 
 ## 4. M10 Returns — first risks (read from code, not reproduced yet, not bugs yet)
 

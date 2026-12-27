@@ -5,13 +5,25 @@
 
 I am Thong, an intern tester. In December 2026 I tested [**Linea Jewelry**](https://github.com/nthxxg/linea-accessorize-jewelry), a full-stack online jewelry shop (React, Express, PostgreSQL), from requirements to a test report: manual, API, SQL, automation and CI.
 
-> **Final result (25/12/2026):** No-Go for a real release, Go for a local demo. No critical bug is open, but 23 major bugs are, and a large part of the app was not tested. [Read the final report](docs/reports/S4-summary.md).
+> **Final result (25/12/2026):** No-Go for a real release, Go for a local demo. No critical bug is open, but 23 major bugs are, and a large part of the app was not tested. [Read the Test Closure Report (PDF)](deliverables/01_Linea_Test-Closure-Report.pdf).
+
+## Handover documents
+
+| Document | Content |
+|---|---|
+| [Test Closure Report (PDF)](deliverables/01_Linea_Test-Closure-Report.pdf) | Release decision, results by module, exit criteria, risks and next steps |
+| [Bug Report (Excel)](deliverables/02_Linea_Bug-Report.xlsx) | 61 bugs with steps, expected result, actual result, severity and status |
+| [Test Cases (Excel)](deliverables/03_Linea_Test-Cases.xlsx) | 158 test cases with steps, test data and last result |
+| [Test Summary Report (Excel)](deliverables/04_Linea_Test-Summary-Report.xlsx) | Results and bug severity by function |
+| [GUI Checklist (Excel)](deliverables/05_Linea_GUI-Checklist.xlsx) | 100 checks on 4 page types |
+
+GitHub does not show Excel files in the browser. Click the download button, or read the same data as CSV in [test-cases/](test-cases/README.md).
 
 ## Start here
 
 | If you have | Open |
 |---|---|
-| 1 minute | The results and the 3 bugs below |
+| 1 minute | Section 1 of the [Test Closure Report](deliverables/01_Linea_Test-Closure-Report.pdf) |
 | 5 minutes | [3 bug stories](docs/bug-stories.md): how each bug was found, fixed and retested |
 | 10 minutes | [Final test summary](docs/reports/S4-summary.md) and [performance report](perf/performance-report.md) |
 
@@ -32,7 +44,7 @@ I am Thong, an intern tester. In December 2026 I tested [**Linea Jewelry**](http
 | Test cases | 158 written, 117 run in 9 test runs |
 | Last result of each case | 80 passed, 37 failed (68% of the cases run, not of the whole app) |
 | Acceptance criteria | 70 of 70 have a test case, 66 were run |
-| Bugs reported | 61: 6 critical, 27 major, 27 minor, 1 cosmetic |
+| Bugs reported until 25/12/2026 | 61: 6 critical, 27 major, 27 minor, 1 cosmetic |
 | Bugs fixed and retested | 11, including all 6 critical ones. 50 are open: 23 major, 26 minor, 1 cosmetic |
 | Automated tests in CI | 8 Playwright tests, and 56 API checks with Newman |
 | Performance and accessibility | 5 of 7 criteria passed |
