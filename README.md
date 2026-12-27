@@ -79,6 +79,3 @@ AI made mistakes too. For example, 4 API checks were green although the API gave
 - Playwright covers 5 critical flows in Chromium only.
 - Jira and Qase are private. Their exports are in this repository.
 
-## Tóm tắt tiếng Việt
-
-Dự án kiểm thử một web bán trang sức fullstack trong 30 ngày: viết kế hoạch, thiết kế và chạy test case, kiểm tra API và database, tự động hóa bằng Playwright và Newman trong CI. Kết quả ngày 25/12/2026: 158 test case cho 6 trên 13 module, 61 bug (6 nghiêm trọng, đều đã sửa và kiểm tra lại). Kết luận: chưa đủ điều kiện phát hành, đủ để demo trên máy local. AI hỗ trợ soạn tài liệu và script; mình chạy test, xác nhận từng bug và ra quyết định cuối.
