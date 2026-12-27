@@ -14,7 +14,7 @@ This first log was written with the AI mentor as a worked example. The mentor al
 |---|---|---|---|---|---|
 | Q0 | US-M1-01 BR-04 | Missing, boundary | The story gives a minimum password length only. Is there a maximum, and are some character types required? | 6 to 64 characters, not only spaces, no required types | BR-04 |
 | Q1 | US-M1-02 BR-09 | Conflict | The sign-in limit is 5 per minute in the API specification but 10 per 15 minutes in the design document. Which one, and which attempts count? | 5 per minute per IP. Every attempt counts. The 6th gets HTTP 429 | BR-09, AC4 |
-| Q2 | US-M1-03 BR-13 | Conflict, unclear | Is the reset link valid for 1 hour or 15 minutes? Does an old link still work after a new request? | 1 hour, one use. A new request cancels the older links | BR-13, AC4 |
+| Q2 | US-M1-03 BR-13 | Conflict, unclear | Is the reset link valid for 1 hour or 15 minutes? Does an old link still work after a new request? | 15 minutes, one use. A new request cancels the older links. **Changed on 27/12/2026**, see below | BR-13, AC4 |
 | Q3 | US-M1-03 BR-14 | Conflict | Is the reset limit 3 per hour or 3 per 15 minutes? | 3 per hour per IP | BR-14, AC5 |
 | Q4 | US-M1-01 AC2 | Conflict, unclear | Does a used email or username return 409 or 400? One message, or one per field? | 409, one message per field, shown under that field. Both if both are used | AC2 |
 | Q5 | US-M1-01 AC2 and US-M1-03 BR-12 | Security | The reset page hides whether an email has an account, but the sign-up page shows it. Is this accepted? | Accepted risk: customers must know why sign-up failed. A limit of 5 sign-ups per hour per IP was added | AC2, BR-17, Test Plan §12 |
@@ -24,6 +24,10 @@ This first log was written with the AI mentor as a worked example. The mentor al
 | Q9 | US-M1-01 BR-02, AC6 | Missing, boundary | "Wrong format" is not defined. What are the rules for each field? | A rule for every field: length, allowed characters, upper and lower case, spaces, phone optional | BR-01, BR-02, BR-03, BR-18, AC6 |
 | Q10 | US-M1-02 AC1 | Unclear | Is "the previous page" the page that asked for sign-in, or the last page in the browser history? | The page that asked for sign-in. Otherwise the home page | AC1 |
 | Q11 | US-M1-01 AC5 | Missing | How many times can the verification email be sent again? Does the old link still work? | 3 times per 15 minutes per IP. A new link cancels the old one | BR-06, BR-19, AC5 |
+
+## Decision changed later
+
+**Q2, 27/12/2026: the reset link is valid for 15 minutes, not 1 hour.** The first decision (03/12/2026) followed the API specification. A test on 27/12 showed that the app refuses the link after 16 minutes, and that the email tells the customer "15 phút". The app and the email agree, a short link is safer, and the customer can ask for a new one. So the story was changed and no bug was logged. The API specification of the app still needs the same correction.
 
 ## What this changed in testing
 
