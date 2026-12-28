@@ -1,5 +1,5 @@
 # LQ-70 · Run the Playwright E2E suite on every push / PR, against a brand-new database.
-# Decision D28 (S3 planning): this QA repo checks out the private app repo with a token,
+# Decision D28 (S3 planning): this QA repo checks out the public app repo,
 # starts Postgres + backend + frontend inside the runner, then runs e2e/.
 name: E2E (Playwright)
 
@@ -48,12 +48,11 @@ jobs:
       - name: Checkout QA repo
         uses: actions/checkout@v4
 
-      - name: Checkout app repo (private, read-only token)
+      - name: Checkout app repo
         uses: actions/checkout@v4
         with:
           repository: nthxxg/linea-accessorize-jewelry
           ref: main
-          token: ${{ secrets.APP_REPO_TOKEN }}
           path: app
 
       - uses: actions/setup-node@v4
@@ -68,10 +67,7 @@ jobs:
       - name: Install app
         run: |
           npm ci --prefix app/backend
-          # Frontend lock file is out of sync with package.json in the app repo
-          # (npm ci refuses: missing baseline-browser-mapping, old caniuse-lite).
-          # Until the app repo regenerates it, install without the strict lock check.
-          npm install --prefix app/frontend --no-audit --no-fund
+          npm ci --prefix app/frontend
 
       - name: Database — migrate, app seed, E2E test data
         working-directory: app/backend

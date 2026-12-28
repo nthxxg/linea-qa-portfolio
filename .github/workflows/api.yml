@@ -49,12 +49,11 @@ jobs:
       - name: Checkout QA repo
         uses: actions/checkout@v4
 
-      - name: Checkout app repo (private, read-only token)
+      - name: Checkout app repo
         uses: actions/checkout@v4
         with:
           repository: nthxxg/linea-accessorize-jewelry
           ref: main
-          token: ${{ secrets.APP_REPO_TOKEN }}
           path: app
 
       - uses: actions/setup-node@v4
