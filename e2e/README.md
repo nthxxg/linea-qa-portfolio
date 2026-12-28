@@ -22,7 +22,7 @@ npx playwright show-report                        # HTML report
 ```
 App must run locally on `linea_test` (never Neon). Layout: `pages/` Page Objects · `fixtures.ts` · `utils/` API helpers, test data, network mock.
 
-## Test data (CLAUDE.md rule 12)
+## Test data
 One full run uses 3 units of the variant in `utils/test-data.ts` (orders in flows 3, 4, 5) and 2 vouchers it creates and switches off itself. Readiness SQL:
 ```sql
 SELECT p.slug, p.name, pv.sku, pv."stockQuantity", pv.price, pv."discountPrice", pv."isActive",

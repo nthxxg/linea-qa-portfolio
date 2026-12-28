@@ -104,4 +104,4 @@ M10 Returns has 12 of the 19 new bugs. Its rules (time limit, highest refund, wh
 - LQ-37 is still open in Jira, but its case LINEA-144 passed in Run #6. It needs one more check before it is closed.
 - In LINEA-235, order ORD-20261225-002 was first approved with 160,000 by a typing error. The case was repeated with 1,600,000 on ORD-20261225-010.
 
-**Data:** [S4_test-summary.csv](S4_test-summary.csv) · [S4_defect-severity.csv](S4_defect-severity.csv) · Jira export `bug-reports/jira-export_S4.csv` · results and traceability in [test-cases/](../../test-cases/README.md) · raw run exports in `evidence/qase-export/`
+**Data:** [S4_test-summary.csv](S4_test-summary.csv) · [S4_defect-severity.csv](S4_defect-severity.csv) · Jira export `evidence/jira-export/jira-export_S4.csv` · results and traceability in [test-cases/](../../test-cases/README.md) · raw run exports in `evidence/qase-export/`

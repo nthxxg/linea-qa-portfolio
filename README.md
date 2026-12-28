@@ -7,6 +7,10 @@ I am Thong, an intern tester. In December 2026 I tested [**Linea Jewelry**](http
 
 > **Final result (25/12/2026):** No-Go for a real release, Go for a local demo. No critical bug is open, but 23 major bugs are, and a large part of the app was not tested. [Read the Test Closure Report (PDF)](deliverables/01_Linea_Test-Closure-Report.pdf).
 
+![Bug LQ-90: an order of 430,000 VND was refunded 600,000 VND](docs/images/lq-90-refund.svg)
+
+One of the 6 critical bugs, all fixed. [Read how it was found, fixed and retested](docs/bug-stories.md#1-a-refund-larger-than-the-payment).
+
 ## Handover documents
 
 | Document | Content |
@@ -16,8 +20,9 @@ I am Thong, an intern tester. In December 2026 I tested [**Linea Jewelry**](http
 | [Test Cases (Excel)](deliverables/03_Linea_Test-Cases.xlsx) | 158 test cases with steps, test data and last result |
 | [Test Summary Report (Excel)](deliverables/04_Linea_Test-Summary-Report.xlsx) | Results and bug severity by function |
 | [GUI Checklist (Excel)](deliverables/05_Linea_GUI-Checklist.xlsx) | 100 checks on 4 page types |
+| [Test Plan (PDF)](deliverables/06_Linea_Test-Plan.pdf) | Scope, risks, test approach, entry and exit criteria, schedule |
 
-GitHub does not show Excel files in the browser. Click the download button, or read the same data as CSV in [test-cases/](test-cases/README.md).
+GitHub does not show Excel files in the browser. [Open them on Google Drive](https://drive.google.com/drive/folders/1m7610NxAglcF6TmIIHtEUuVRA5An9vbN), or read the test cases and results as CSV in [test-cases/](test-cases/README.md).
 
 ## Start here
 
@@ -29,11 +34,12 @@ GitHub does not show Excel files in the browser. Click the download button, or r
 
 | Looking for | Where |
 |---|---|
-| Test plan | [docs/01-test-plan.md](docs/01-test-plan.md) |
+| Test plan, readable on GitHub | [docs/01-test-plan.md](docs/01-test-plan.md) |
+| Requirements: user stories and acceptance criteria | [docs/stories/](docs/stories/), one file per module |
 | Test cases, results, traceability | [test-cases/](test-cases/README.md) |
-| Bug list | [bug-reports/](bug-reports/) (exports from Jira) |
+| Raw evidence: Jira and Qase exports, SQL checks, API reports | [evidence/](evidence/README.md) |
 | Playwright tests | [e2e/](e2e/README.md) |
-| API tests (Postman, Newman) | [api/](api/) and [Newman reports](evidence/LQ-68/) |
+| API tests (Postman, Newman) | [api/](api/README.md) |
 | Decisions, sprint by sprint | [docs/reports/](docs/reports/) |
 
 ## Results
@@ -64,11 +70,11 @@ GitHub does not show Excel files in the browser. Click the download button, or r
 | Step | Evidence |
 |---|---|
 | 1. Rule | The highest refund is the amount paid minus the shipping fee ([decisions D49, D50](docs/reports/S4-planning.md#3-discussion-and-decisions)) |
-| 2. Requirement | Story LQ-99, acceptance criteria AC3 and AC5 |
+| 2. Requirement | [Story LQ-99](docs/stories/M10-return.md), acceptance criteria AC3 and AC5 |
 | 3. Test case | LINEA-235: try 1 VND above the maximum ([M10 cases](test-cases/M10-return_cases.csv)) |
 | 4. Run | Run 8: failed, 750,001 was accepted when the maximum was 750,000 ([all results](test-cases/test-results.csv)) |
 | 5. Bug | LQ-90, critical |
-| 6. Fix and retest | Fixed on 24/12, 8 manual checks passed ([log, D22](docs/learning-log.md)). Run 9: passed ([all results](test-cases/test-results.csv)) |
+| 6. Fix and retest | Fixed on 24/12, 8 manual checks passed ([bug story 1](docs/bug-stories.md#1-a-refund-larger-than-the-payment)). Run 9: passed ([all results](test-cases/test-results.csv)) |
 
 ## Tools
 

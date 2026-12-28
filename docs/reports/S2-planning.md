@@ -5,7 +5,7 @@
 **Purpose of this file:** evidence of what we planned, discussed and decided. The "Sprint Review" section at the end is filled on 17/12 (planned vs actual).
 
 ## 1. Inputs checked before planning
-- Repo: `main` at `6544f80` (PR #16), only `main` left locally and on remote; `docs/learning-log.md` edited, not committed.
+- Repo: `main` at `6544f80` (PR #16), only `main` left locally and on remote; learning log edited, not committed.
 - Qase: 87 cases (M1 62, M5 25); suites M8/M9/M10 empty, no M6 suite; Run #1 14P/9F, Run #2 7P/7F, Run #3 9P/2F. Trial ends ~15/12.
 - Jira: Sprint 2 had LQ-17/18/19, no estimates, not started; 14 open bugs in Backlog.
 - Sprint 1 results: `docs/reports/S1-summary.md` (48/87 run = 55%, 30 passed / 18 failed, 14 bugs: 2 critical, 6 major, 6 minor).
@@ -38,7 +38,7 @@
 | D13 | 13/12 | LQ-47 scope | Names only (sev-minor) vs every required field with only spaces | **Every required field** (names, phone, address), sev-major, relates to LQ-48 | Thong agreed to PO proposal |
 | D14 | 13/12 | Parent and label of bugs | Epic LQ-10 + session label vs no parent + module label | **No parent** for bugs (epics group sprint work; bugs live in Backlog); label = module where the bug lives; add "Found in: <session>" to the Description | Thong |
 | D15 | 13/12 | Day plan after M6 finished early | Keep plan vs re-plan | Day plan v2 below (§6.1) | PO, Thong to confirm |
-| D16 | 13/12 | Process documentation | Chat only vs living repo doc | **`docs/02-e2e-testing-playbook.md`** on the 6 STLC phases, new task LQ-53 (1 pt) in Sprint 2, updated in the last PR of every module (CLAUDE.md rule 11) | Thong (1A 2A 3A) |
+| D16 | 13/12 | Process documentation | Chat only vs living repo doc | **`docs/02-e2e-testing-playbook.md`** on the 6 STLC phases, new task LQ-53 (1 pt) in Sprint 2, updated in the last PR of every module (project rule 11) | Thong (1A 2A 3A) |
 | D17 | 14/12 | Rule 11 timing | Update playbook only in the module's last PR vs during every task | **During every task** that teaches something important; tell the intern what was added | Thong |
 | D18 | 14/12 | Fixed voucher larger than the item total | (A) cap the discount at the subtotal, shipping still paid · (B) discount shipping too, total 0 | **(A)** like Shopee; the saved discount equals the real reduction | Thong (1A) |
 | D19 | 14/12 | Voucher code letter case | (A) case-insensitive · (B) exact match | **(A)** | Thong (2A) |
@@ -46,7 +46,7 @@
 | D21 | 14/12 | Empty "Giá trị đơn tối thiểu" / "Số lần sử dụng tối đa" in the admin form | Required vs optional | **Optional, empty = no limit** (UI has no `*` and says "0 = không giới hạn"); the 400 error is a bug, not a missing `*` | PO |
 | D22 | 14/12 | Severity scale names | Compass S1 Blocker…S4 Minor vs Jira labels sev-critical…sev-cosmetic | **Names follow the labels**: S1 Critical, S2 Major, S3 Minor, S4 Cosmetic; wrong money = S1. Glossary in Test Plan §1.4 (v1.2.1) | PO, after Thong asked for a full field check |
 | D23 | 17/12 | LQ-31 AC7 has no test case (found by the traceability matrix) | Add a case now vs accept the gap | **Accept for Sprint 2**, add the case in Sprint 3; the matrix shows the reason | PO, Thong confirmed AC7 exists in Jira |
-| D24 | 17/12 | Jira labels differ from the decisions (10 bugs: missing module label, LQ-39/40/41 major instead of minor) | Edit the export vs fix Jira | **Fix in Jira and export again** (CLAUDE.md rule 4: never edit an export by hand) | PO, Thong |
+| D24 | 17/12 | Jira labels differ from the decisions (10 bugs: missing module label, LQ-39/40/41 major instead of minor) | Edit the export vs fix Jira | **Fix in Jira and export again** (project rule 4: never edit an export by hand) | PO, Thong |
 | D25 | 17/12 | Regression cases LINEA-161..165 | Run in Sprint 2 vs after fixes | **Run after the first fixes** (Sprint 3): with no app fix they can only fail again | PO |
 | D26 | 17/12 | Direction for Sprint 3–4 after the No-Go | (A) keep the plan, no app fix · (B) hybrid: about 2 days in the Dev role fixing the 5 critical bugs (LQ-61, 55, 56, 30, 35) on a `bugfix/` branch, then confirmation + regression testing (Newman, LINEA-161..165) and Playwright on those flows · (C) switch to fixing code | **(B)**, hard limit 5 bugs, at most half a day each; M9 may run P1 only (Test Plan §10.1 Dev role) | Thong (decision card) |
 
