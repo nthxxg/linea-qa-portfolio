@@ -95,7 +95,7 @@ Markdown and CSV stay the source files: GitHub shows them as pages and tables. W
 |---|---|---|---|
 | 1. README (English) | One-sentence intro, CI badge, quick links, numbers, 3 notable bugs with a screenshot, one full trace (requirement → case → run → bug → retest), limits, how AI was used, short Vietnamese summary | LQ-83 | 27–28/12, after Run #9 (D67) |
 | 2. GitHub Release `v1.0.0` | Test Plan and Test Summary as PDF, sanitized test reports as a zip; notes say it is the QA deliverables at that date, not a release of the app | LQ-89 | 30/12 |
-| 3. Landing page on GitHub Pages | One page with its own link for the CV; opens the sanitized HTML reports | LQ-84 | built 28/12, online after the repo is public (29/12) |
+| 3. Landing page on GitHub Pages | One page with its own link for the CV; opens the sanitized HTML reports | LQ-84 | 28/12 |
 
 Checks before going public (LQ-84):
 - Internal notes (mentor handoff, learning notes) decided one by one: keep, tidy or move out. Deleting a file does not remove it from old commits.
@@ -145,7 +145,7 @@ Cut order if late (updated 25/12, the first items are done): landing page → se
 
 ## 8. Sprint Review (testing part, 26/12)
 
-**Held:** Sat 26/12/2026, Thong + Claude, one day before the plan. Results: [S4-summary.md](S4-summary.md). The rows still open are filled on 30/12, when the sprint is closed.
+**Held:** Sat 26/12/2026, Thong + Claude, one day before the plan. Results: [S4-summary.md](S4-summary.md). Updated on 28/12 for the release.
 
 | Planned | Points | Actual | PR |
 |---|---|---|---|
@@ -153,17 +153,17 @@ Cut order if late (updated 25/12, the first items are done): landing page → se
 | LQ-85 Performance + accessibility smoke | 2 | Done 25/12: 5 of 7 criteria passed, bugs LQ-103..107 | #33 |
 | LQ-86 Newman in CI | 3 | Done 25/12, one day early: red only for new failures (D64) | #34 |
 | LQ-87 Final regression + Test Summary + Go/No-Go | 3 | Done 25/12, one day early: Run #9 12P/2F, No-Go for a release, Go for a demo (D68) | #35 |
-| LQ-89 Planning, retrospective, `v1.0.0` | 2 | In progress: review and retrospective done, release on 30/12 | |
+| LQ-89 Planning, retrospective, `v1.0.0` | 2 | Done 28/12: review and retrospective 26/12, release `v1.0.0` 28/12 | #36 |
 | LQ-83 README, bug stories, readable CSV files | 3 | Done 27/12: handover documents (D73, D74), README, 3 bug stories, 11 readable CSV files (D70), documents in English only (D71) | #37, #39 |
-| LQ-84 Go public | 2 | In progress: history and screenshots checked 27/12, landing page built 28/12 (D51) | #40 |
-| LQ-88 CV + 2 mock interviews | 3 | Not started | |
-| **Total** | **23** | **13 done on day 5 of 9** | |
+| LQ-84 Go public | 2 | Done 28/12, one day early: history checked, folders reduced (D76), both repositories public, landing page (D51) | #40, #41 |
+| LQ-88 CV + 2 mock interviews | 3 | In progress: first version of the CV 28/12, interviews 29/12 and 30/12 | |
+| **Total** | **23** | **20 done on day 7 of 9** | |
 
 Not planned, but done: 4 bugs fixed in the Dev role (LQ-90, LQ-91, LQ-103, LQ-107; app PR #4 and #5) and confirmed in Run #9.
 
-**Update 28/12:** 16 of 23 points are done in Jira. LQ-84 and LQ-89 are in progress, LQ-88 is not started. The Backlog has 54 open bugs: the 50 of the final report, and LQ-110 to LQ-113 found on 27/12.
+**Backlog on 28/12:** it has 54 open bugs: the 50 of the final report, and LQ-110 to LQ-113 found on 27/12.
 
-**Sprint goal:** "M10 Returns P1 is tested" is met. "A recruiter can open the public repo" is not met yet (LQ-83, LQ-84).
+**Sprint goal:** "M10 Returns P1 is tested" is met. "A recruiter can open the public repo" is met since 28/12.
 
 ## 9. Retrospective (26/12)
 

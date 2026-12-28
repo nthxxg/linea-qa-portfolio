@@ -1,7 +1,7 @@
-| **Linea Jewelry** | Version: **1.5.1** |
+| **Linea Jewelry** | Version: **1.6** |
 |---|---|
-| **Master Test Plan** | Date: **26/Dec/26** |
-| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.5.1 (Sprint Review 4), approved 27/12/2026 |
+| **Master Test Plan** | Date: **28/Dec/26** |
+| Document ID: `LQ-TP-001` · Jira: LQ-15 | Status: v1.6 (release `v1.0.0`), final |
 
 # Linea Jewelry — Master Test Plan
 
@@ -23,6 +23,7 @@
 | 22/Dec/26 | 1.4.1 | Sprint 4 planning: M10 Returns P1 moves from candidate to S4 scope (D47), rules D48–D50 (§4.1, §4.2) | Test Manager / PO (Mentor) |
 | 26/Dec/26 | 1.5 | Sprint Review 4 (LQ-89), plan aligned with how Sprint 4 was really run: feature map agreed before test design (D69; §1.2, §5, §8, §13.2); S4 results and the parts never tested (§4.1, §4.2); results per test type, performance and accessibility (§5.2); exit criteria result, Run #8/#9 and API runs in CI (§6); no separate smoke suite (§7.5), S4 exports, Newman and performance assets, traceability with M10 (§7.4, §7.6); tool versions, CI jobs (§9); actual S4 dates (§11); risks that happened and new risks (§12); S4 references (§1.5) | Test Manager / PO (Mentor) |
 | 26/Dec/26 | 1.5.1 | Repository prepared for readers (LQ-83, D70, D71): readable CSV files in `test-cases/`, raw Qase exports in `evidence/qase-export/` (§1.4, §7.6.1, §7.6.4); the Vietnamese learning notes are no longer in this repository (§1.4, §1.5); API documents of the app repository (§1.5) | Test Manager / PO (Mentor) |
+| 28/Dec/26 | 1.6 | Final version for the release `v1.0.0` (LQ-84, LQ-89, D76): both repositories public and CI without a token (§8, §12), evidence folders in one place (§7), end dates of Sprint 4 (§11) | Test Manager / PO (Mentor) |
 
 ## Table of Contents
 1. Introduction · 2. Evaluation Mission and Test Motivation · 3. Target Test Items · 4. Outline of Planned Tests · 5. Test Approach · 6. Entry and Exit Criteria · 7. Deliverables · 8. Testing Workflow · 9. Environmental Needs · 10. Responsibilities, Staffing and Training Needs · 11. Iteration Milestones · 12. Risks, Dependencies, Assumptions and Constraints · 13. Management Process and Procedures
@@ -357,7 +358,7 @@ The separate smoke suite planned here (≤ 10 cases, tag `smoke` in Qase) was **
 **Raw exports:** Qase test cases are exported to `evidence/qase-export/<module>_qase-export.csv` when a module is done (overwritten on re-export; Git keeps the history). Qase runs are exported right after each run to `evidence/qase-export/<module>_run<n>_qase-export.csv` (S1: `M1-auth_run1`, `M5-cart_run2`, `M5-cart_run3`; S2: `M6-checkout_run4`, `M8-voucher_run5`, repository exports `M6-checkout`, `M8-voucher`, `S2-regression`; S3: `S3-regression_run6`, `M9-order_run7`, repository export `M9-order`; S4: `M10-return_run8`, `S4-regression_run9`, repository exports `M10-return`, `S4-regression`). The raw export first lands in the gitignored `qase-export/` folder; the committed copy has real emails masked and short rows padded (`tools/normalize-qase-csv.py`). Qase moved to the Free plan after the trial (~15/12): runs are deleted about 30 days after creation, so the repo export is the long-term evidence. The AI-drafted **Qase import CSV** lives in `qase-import/`: transport only, gitignored, never a deliverable.
 
 ### 7.6.2 Additional Automated Functional Test Scripts
-`api/` (Postman v12 collections Auth, Cart, Checkout, Voucher, stored as Git YAML `api/<Collection>/*.request.yaml`; `tools/postman-yaml-to-v21.py` converts them to v2.1 JSON in the gitignored `newman/`; Newman HTML reports with sensitive data hidden in `evidence/LQ-68/`), `e2e/` (Playwright 1.57 TypeScript, POM: 8 tests on the 5 fixed flows; projects setup → chromium → session-killers so the password-change test runs last; evidence `evidence/LQ-69/README.md`, the HTML report is not committed because it shows typed values), `.github/workflows/e2e.yml` + `ci/e2e-fixture.sql` (CI: new Postgres 16, app repo checked out with a read-only token, CI test data + readiness check, Playwright on every push/PR), `.github/workflows/api.yml` + `ci/newman-check.py` + `ci/newman-known-failures.csv` (Newman in CI, compared with the known open bugs, D64), `perf/` (k6 script, Lighthouse CI configuration, plan and report), `evidence/sql/` (readiness and reconciliation queries). **AI QA harness** (optional, D33): not done.
+`api/` (Postman v12 collections Auth, Cart, Checkout, Voucher, stored as Git YAML `api/<Collection>/*.request.yaml`; `tools/postman-yaml-to-v21.py` converts them to v2.1 JSON in the gitignored `newman/`; Newman HTML reports with sensitive data hidden in `evidence/LQ-68/`), `e2e/` (Playwright 1.57 TypeScript, POM: 8 tests on the 5 fixed flows; projects setup → chromium → session-killers so the password-change test runs last; evidence `evidence/LQ-69/README.md`, the HTML report is not committed because it shows typed values), `.github/workflows/e2e.yml` + `ci/e2e-fixture.sql` (CI: new Postgres 16, app repo checked out, CI test data + readiness check, Playwright on every push/PR), `.github/workflows/api.yml` + `ci/newman-check.py` + `ci/newman-known-failures.csv` (Newman in CI, compared with the known open bugs, D64), `perf/` (k6 script, Lighthouse CI configuration, plan and report), `evidence/sql/` (readiness and reconciliation queries). **AI QA harness** (optional, D33): not done.
 
 ### 7.6.3 Test Guidelines
 Knowledge guides (K, short technique guides), Compass §5.2 naming conventions, §8 Definition of Done.
@@ -408,7 +409,7 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 |---|---|---|
 | Test machine (also runs app + DB) | 1 | macOS laptop of the Tester |
 | Database server | 1 | Local PostgreSQL, DB `linea_test` |
-| Test repository | 1 | GitHub `nthxxg/linea-qa-portfolio` (private until the CV is updated in Sprint 4, then public) |
+| Test repository | 1 | GitHub `nthxxg/linea-qa-portfolio` (public since 28/12/2026) |
 | CI runner | 1 | GitHub Actions `ubuntu-latest` (S3) |
 
 ## 9.2 Base Software Elements in the Test Environment
@@ -430,7 +431,7 @@ Detailed day-by-day tasks live in **Compass §7** and Jira (master source). This
 | Functional automation | Playwright (TypeScript), Chromium only (decision 5A) | Microsoft | 1.57 |
 | Performance | k6, Lighthouse (Lighthouse CI 0.18.0) | Grafana Labs, Google | 2.4.0, 13.9.0 |
 | DBMS tools | DBeaver, psql | DBeaver / PostgreSQL | 26.3.0 |
-| Version control / CI | Git, GitHub, GitHub Actions (workflows *E2E (Playwright)* and *API (Newman)*, secret `APP_REPO_TOKEN` = fine-grained token, app repo Contents read-only, expires 20/01/2027) | GitHub | 2.51.0 |
+| Version control / CI | Git, GitHub, GitHub Actions (workflows *E2E (Playwright)* and *API (Newman)*, no token needed since the app repository is public, 28/12/2026) | GitHub | 2.51.0 |
 | AI test engineer | Claude Code + skill `testcase-design-from-ac` | Anthropic | latest |
 | CSV editing | VS Code + Edit CSV (`janisdd.vscode-edit-csv`) + Rainbow CSV (`mechatroner.rainbow-csv`) | Microsoft / extension authors | 1.151.1 |
 
@@ -488,13 +489,13 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (priv
 | CI GitHub Actions (LQ-70) | 24/12 | 21/12 | 24/12 | 21/12 (PR #29) |
 | Sprint Review 3 + Test Summary S3 (LQ-71) | 25/12 | 21/12 | 25/12 | 21/12 (PR #30) |
 | Go/No-Go recommendation | ~~26/12~~ 27/12 | 25/12 | 27/12 | 25/12 (No-Go for release, Go for demo, D68) |
-| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | 22/12 | ~~31/12~~ 30/12 | |
+| Sprint 4 — Portfolio · `v1.0.0` | ~~26/12~~ 22/12 | 22/12 | ~~31/12~~ 30/12 | 28/12 (without the interview practice, LQ-88) |
 | M10 Returns: story LQ-99, Run #8 P1 (LQ-82) | 22/12 | 22/12 | 24/12 | 24/12 (PR #32) |
 | Fixes in the Dev role: LQ-90, 91, 103, 107 (D60, D65) | 25/12 | 24/12 | 26/12 | 25/12 (app PR #4, #5) |
 | Performance + accessibility smoke (LQ-85) | 25/12 | 24/12 | 25/12 | 25/12 (PR #33) |
 | Newman in CI (LQ-86) | 25/12 | 25/12 | 26/12 | 25/12 (PR #34) |
 | Final regression Run #9 + Test Summary (LQ-87) | 26/12 | 25/12 | 27/12 | 25/12 (PR #35) |
-| Sprint Review 4 + retrospective (LQ-89) | 27/12 | 26/12 | 27/12 | |
+| Sprint Review 4 + retrospective (LQ-89) | 27/12 | 26/12 | 27/12 | 26/12 (PR #36) |
 
 **Status 04/12:** Sprint 1 is about **1.5 days behind** the day plan (Compass §7). **M10 Returns** is added to S1 only if time allows (Roadmap §0.5).
 
@@ -505,6 +506,8 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (priv
 **Status 21/12 (Sprint Review 3):** Sprint 3 closed 4 days early with 20/20 points: 5 critical bugs fixed and confirmed, M9 Order status, Playwright on the 5 fixed flows running in GitHub Actions. No critical bug open. Sprint 4 starts 22/12 (D46). Results: `docs/reports/S3-summary.md`.
 
 **Status 26/12 (Sprint Review 4):** the testing work of Sprint 4 is finished, one day early: 13 of 23 points. 61 bugs found in the project, 11 fixed, 50 open, none critical. Left until 30/12: README (LQ-83), public repo (LQ-84), CV and mock interviews (LQ-88), release `v1.0.0`. Results: `docs/reports/S4-summary.md`.
+
+**Status 28/12 (release):** both repositories are public, the landing page is online and the project is released as `v1.0.0`. The test results did not change after 25/12. Left: CV and interview practice (LQ-88).
 
 ---
 
@@ -529,7 +532,7 @@ Just-in-time training: a ≤ 15-minute knowledge doc before each technique (priv
 | Regression cases never run while bugs stay unfixed | M / M | **Handled 19/12:** Run #6 ran LINEA-161, 164, 165 as "still open" checks (162, 163 skipped, D34) | Postman collections act as API regression for LQ-61..64 |
 | AI/mentor writes a wrong expected result or hands over unfinished data | M / M | **Happened S3:** 2 wrong expected results in M9 (cancel banner, note limit 300 vs 200), Playwright slug not filled before the first run; expected results now come from the screen under test and the FE limit | Retest with spare data; record the miss in the learning log |
 | A correct fix wakes dormant code (regression) | M / M | **Happened 19/12:** LQ-55 fix returned `minOrderValue` and caused LQ-72; regression cases are chosen around the changed code (D34) | Log the regression bug, link it to the fix |
-| CI depends on a token to the private app repo (expires 20/01/2027) and on the app lock file | M / H | Token Contents read-only, app repo only; frontend installed with `npm install` until the app lock file is regenerated | Renew the token, update secret `APP_REPO_TOKEN` |
+| CI depends on the app repository | L / M | **Reduced 28/12:** the app repo is public, so no token can expire; both parts are installed from their lock files | Use the tag `qa-tested-2026-12-25` in the workflow |
 | Local E2E runs use up stock of VTB-001-36-SILV (−3 per run) | H / L | CI uses its own database; local stock refilled through admin Kho hàng and logged | Refill, rerun |
 | Test cases miss edge cases or do not match the app | H / H | **Happened S1–S4:** only 23 of 61 bugs were found by a planned case. Feature map and edge-case list agreed before test design (D69) | Charter after the run; add a case for each bug found outside the cases |
 | Reused cases carry old data (order codes, expired vouchers) | H / M | **Happened 25/12** (Run #9, 7 cases): the case itself is updated in Qase before the run is created (rule 12) | Mark the case Blocked, fix the case, run it again |

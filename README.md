@@ -5,6 +5,8 @@
 
 I am Thong, an intern tester. In December 2026 I tested [**Linea Jewelry**](https://github.com/nthxxg/linea-accessorize-jewelry), a full-stack online jewelry shop (React, Express, PostgreSQL), from requirements to a test report: manual, API, SQL, automation and CI.
 
+**[Open the landing page](https://nthxxg.github.io/linea-qa-portfolio/)** for a one-page summary, where you can try the refund bug yourself.
+
 > **Final result (25/12/2026):** No-Go for a real release, Go for a local demo. No critical bug is open, but 23 major bugs are, and a large part of the app was not tested. [Read the Test Closure Report (PDF)](deliverables/01_Linea_Test-Closure-Report.pdf).
 
 ![Bug LQ-90: an order of 430,000 VND was refunded 600,000 VND](docs/images/lq-90-refund.svg)

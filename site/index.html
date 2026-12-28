@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linea Jewelry QA portfolio by Thong</title>
+<meta name="description" content="How an QA intern tester tested a full-stack online jewelry shop: 158 test cases, 61 bugs, API and browser tests in CI, and a release decision.">
+<meta property="og:title" content="Linea Jewelry QA portfolio">
+<meta property="og:description" content="158 test cases, 61 bugs, API and browser tests in CI, and a release decision.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nthxxg.github.io/linea-qa-portfolio/">
+<meta property="og:image" content="https://nthxxg.github.io/linea-qa-portfolio/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 5h14l6 8-13 15L3 13z' fill='%234a1238'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url(fonts/be-vietnam-pro-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+:root{--velvet:#3d0f2e;--velvet-soft:#d9c3d1;--ink:#24131e;--muted:#66545f;--silver:#e9e8ec;--line:#cfcbd3;--brass:#e3b95b;--pass:#17643f;--fail:#a61b2b;--link:#7a1b58}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+p{margin:0;max-width:66ch;text-wrap:pretty}
+
+.top{background:var(--velvet);color:#fff}
+.top a{color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding-block:1.25rem;font-size:.95rem}
+.bar a{padding-block:.35rem;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar a:first-child{font-weight:700;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:4rem;align-items:center;padding-block:3.5rem 5rem}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.35rem);line-height:1.12;letter-spacing:-.035em}
+.hero .lead{margin-top:1.5rem;color:var(--velvet-soft);font-size:1.125rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}
+.actions .main{background:var(--brass);color:var(--ink);font-weight:700;text-decoration:none;padding:.8rem 1.25rem;border-radius:4px}
+.actions .main:hover{background:#efcb79}
+
+.demo{background:#fff;color:var(--ink);border-radius:6px;padding:1.75rem}
+.demo h2{font-size:1.3rem}
+.demo p{font-size:.95rem;margin-top:.5rem;color:var(--muted)}
+.demo dl{display:grid;grid-template-columns:1fr auto;gap:.2rem 0;margin:1.1rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+.demo dt{color:var(--muted)}
+.demo dd{margin:0;text-align:right}
+.demo .max{font-weight:700;color:var(--ink);border-top:1px solid var(--line);padding-top:.35rem;margin-top:.2rem}
+.demo label{font-weight:500;display:block}
+.demo input{width:100%;margin-top:.35rem;font-family:inherit;font-size:1.5rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);padding:.6rem .8rem;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.picks button{font-family:inherit;font-size:.9rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--silver);border:0;border-radius:4px;padding:.65rem .75rem;cursor:pointer}
+.picks button:hover{background:var(--line)}
+.verdict{display:grid;grid-template-columns:7.5rem 1fr;gap:.15rem 1rem;margin-top:1.2rem;font-size:.95rem;line-height:1.5}
+.verdict div{display:contents}
+.verdict span{color:var(--muted);padding-top:.5rem}
+.verdict output{padding-top:.5rem;min-height:3.6em}
+.verdict b{display:block}
+.wrong b{color:var(--fail)} .right b{color:var(--pass)}
+
+section{padding-block:4.5rem}
+.tint{background:var(--silver)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4rem;align-items:start}
+.stack>*+*{margin-top:1.1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;padding-bottom:.6rem}
+th,td{text-align:right;padding:.65rem 0 .65rem 1rem;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:500;color:var(--muted)}
+tbody th{font-weight:400}
+tfoot th,tfoot td{font-weight:700;border-bottom:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;margin-top:2.25rem}
+.cols ul,.plain{list-style:none;margin:.75rem 0 0;padding:0}
+.cols li{padding:.4rem 0;border-top:1px solid var(--line)}
+.intro{margin-top:.9rem}
+.bugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem;margin-top:2.25rem}
+.docs{margin-top:1.75rem;list-style:none;padding:0}
+.docs li{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:.1rem 2rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.docs a{font-weight:500}
+footer{background:var(--velvet);color:var(--velvet-soft);padding-block:2.5rem;font-size:.95rem}
+footer a{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+@media (max-width:56rem){
+ .hero,.split,.bugs{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .hero{padding-block:1.75rem 3.5rem}
+ .cols{grid-template-columns:minmax(0,1fr);gap:2rem}
+ section{padding-block:3.25rem}
+ .docs li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:30rem){.demo{padding:1.25rem;margin-inline:-.5rem}.verdict{grid-template-columns:minmax(0,1fr)}.verdict output{padding-top:0}.bar a:first-child{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <nav class="wrap bar" aria-label="Page">
+  <a href="#top">Linea QA portfolio</a>
+  <a href="#result">Result</a><a href="#bugs">Bugs</a><a href="#documents">Documents</a><a href="https://github.com/nthxxg/linea-qa-portfolio">GitHub</a>
+ </nav>
+ <div class="wrap hero" id="top">
+  <div>
+   <h1>An online jewelry shop, tested from the requirements to the release decision</h1>
+   <p class="lead">I am Thong, a QA intern tester. In December 2026 I tested Linea Jewelry, a full-stack shop built with React, Express and PostgreSQL. I used manual, API and SQL testing, and automated the main flows in CI.</p>
+   <div class="actions"><a class="main" href="https://docs.google.com/document/d/1QyYmw4hfy06fSJ82Qn8FXnhCVzPTLV0109TizssnVtg/preview">Read the test report</a><a href="https://github.com/nthxxg/linea-qa-portfolio">Open the repository</a></div>
+  </div>
+  <div class="demo">
+   <h2>Try the refund bug</h2>
+   <p>The shop let an admin refund more than the customer paid. Type an amount to see the difference.</p>
+   <dl><dt>Goods</dt><dd>800,000</dd><dt>Voucher</dt><dd>−400,000</dd><dt>Shipping</dt><dd>30,000</dd><dt>Customer paid</dt><dd>430,000</dd><dt class="max">Highest refund, without shipping</dt><dd class="max">400,000</dd></dl>
+   <label for="amount">Refund amount (VND)</label>
+   <input id="amount" inputmode="numeric" autocomplete="off" value="600,000" maxlength="13">
+   <div class="picks" role="group" aria-label="Example amounts"><button type="button">400,000</button><button type="button">400,001</button><button type="button">600,000</button><button type="button">5,000,000</button></div>
+   <div class="verdict" aria-live="polite">
+    <div><span>Before the fix</span><output id="before" for="amount" class="wrong"><b>Accepted</b>200,000 above the highest refund.</output></div>
+    <div><span>After the fix</span><output id="after" for="amount" class="right"><b>Refused</b>The amount is above 400,000.</output></div>
+   </div>
+   <p>A re-creation of bug LQ-90. In the real test, 600,000 was saved in the database. <a style="color:var(--link)" href="https://github.com/nthxxg/linea-qa-portfolio/blob/main/docs/bug-stories.md#1-a-refund-larger-than-the-payment">Read the bug story</a></p>
+  </div>
+ </div>
+</header>
+<main>
+<section id="result"><div class="wrap split">
+ <div class="stack">
+  <h2>No-Go for a real release, Go for a local demo</h2>
+  <p>All 6 critical bugs are fixed and retested. I still decided against a release, because 23 major bugs are open and a large part of the app was not tested.</p>
+  <p>The project has 158 test cases, and I ran 117 of them in 9 test runs. In the last run of each case, 80 passed and 37 failed. These numbers describe the written cases, not the whole app.</p>
+  <p><a href="https://github.com/nthxxg/linea-qa-portfolio/blob/main/docs/reports/S4-summary.md">Read the final test summary</a></p>
+ </div>
+ <table><caption>Bugs found until 25/12/2026</caption>
+  <thead><tr><th scope="col">Severity</th><th scope="col">Found</th><th scope="col">Fixed</th><th scope="col">Open</th></tr></thead>
+  <tbody><tr><th scope="row">Critical</th><td>6</td><td>6</td><td>0</td></tr><tr><th scope="row">Major</th><td>27</td><td>4</td><td>23</td></tr><tr><th scope="row">Minor</th><td>27</td><td>1</td><td>26</td></tr><tr><th scope="row">Cosmetic</th><td>1</td><td>0</td><td>1</td></tr></tbody>
+  <tfoot><tr><th scope="row">Total</th><td>61</td><td>11</td><td>50</td></tr></tfoot></table>
+</div></section>
+<section class="tint" id="scope"><div class="wrap">
+ <h2>What was tested, and what was not</h2>
+ <p class="intro">The project had 30 days and one tester, so I started with the modules where a failure costs money, stock or trust.</p>
+ <div class="cols">
+  <div><h3>Tested with test cases</h3><ul><li>Sign-in and account</li><li>Cart</li><li>Checkout</li><li>Vouchers</li><li>Order status</li><li>Returns and refunds</li></ul></div>
+  <div><h3>Checked in part</h3><ul><li>Roles and permissions</li><li>Products and variants</li><li>Categories and search</li></ul></div>
+  <div><h3>Not tested</h3><ul><li>VNPay payment</li><li>Stock, suppliers and goods receipt</li><li>Reports</li><li>Low-risk modules, such as blog and wishlist</li></ul></div>
+ </div>
+</div></section>
+<section id="bugs"><div class="wrap">
+ <h2>Two more bugs worth reading</h2>
+ <div class="bugs">
+  <article class="stack"><h3>The public API showed the shop’s cost price</h3><p>A speed test said the product API was fast and healthy. The response itself showed that a bracelet sold for 800,000 VND had cost the shop 400,000. Anyone could read it without signing in.</p><p>After the fix, I checked 6 public addresses. None of them returns the cost price.</p><p><a href="https://github.com/nthxxg/linea-qa-portfolio/blob/main/docs/bug-stories.md#2-the-shops-cost-price-in-a-public-api">Read the cost price story</a></p></article>
+  <article class="stack"><h3>One cart bug was hiding three more</h3><p>The cart stayed on the screen after sign-out. The first fix looked right, but repeating each step showed that every page reload doubled the quantity: 1, 2, 4, 8.</p><p>All of them are fixed. A Playwright test now signs in and reloads 3 times on every push, and the quantity must stay at 1.</p><p><a href="https://github.com/nthxxg/linea-qa-portfolio/blob/main/docs/bug-stories.md#3-one-cart-bug-hiding-three-more">Read the cart story</a></p></article>
+ </div>
+</div></section>
+<section class="tint" id="documents"><div class="wrap">
+ <h2>Documents and reports</h2>
+ <p class="intro">The first six documents open on Google Drive. <a href="https://drive.google.com/drive/folders/1m7610NxAglcF6TmIIHtEUuVRA5An9vbN">Open the whole folder</a></p>
+ <ul class="docs">
+  <li><a href="https://docs.google.com/document/d/1QyYmw4hfy06fSJ82Qn8FXnhCVzPTLV0109TizssnVtg/preview">Test closure report</a><span>Release decision, results by module, risks and next steps</span></li>
+  <li><a href="https://docs.google.com/spreadsheets/d/1MJhjCEjhEeRz2sAxqOo8lQ9kzFqLiu8Vok2GpXC5BcQ/view">Bug report</a><span>61 bugs with steps, expected and actual results</span></li>
+  <li><a href="https://docs.google.com/spreadsheets/d/13xCkggtD3QnUUrYDtNJViAPfeW9Gpxu_-Qoh6KoIT9M/view">Test cases</a><span>158 cases with steps, test data and last result</span></li>
+  <li><a href="https://docs.google.com/spreadsheets/d/1TzYJavDLbMIeAMlXqmURp4LorboiazgfoIR3NmcHHYM/view">Test summary</a><span>Results and bug severity by function</span></li>
+  <li><a href="https://docs.google.com/spreadsheets/d/1K6exUyPmIRNAQsw0pb9jQEhaH25no9V9_oyTmy2d9LI/view">GUI checklist</a><span>100 checks on 4 page types</span></li>
+  <li><a href="https://drive.google.com/file/d/1EavtN4QKFxbVqD57Ay81jQZpBn_czNa0/view">Test plan</a><span>Scope, approach, entry and exit criteria, risks</span></li>
+  <li><a href="https://github.com/nthxxg/linea-qa-portfolio/tree/main/docs/stories">User stories</a><span>Requirements and acceptance criteria of the 6 tested modules</span></li>
+  <li><a href="https://github.com/nthxxg/linea-qa-portfolio/blob/main/evidence/README.md">Raw evidence</a><span>Exports from Jira and Qase, SQL checks, API and Playwright results</span></li>
+  <li><span>API reports (Newman): <a href="reports/newman-Cart.html">cart</a>, <a href="reports/newman-Checkout.html">checkout</a>, <a href="reports/newman-Voucher.html">voucher</a></span><span>From Sprint 3. The failed checks belong to bugs that were already reported</span></li>
+  <li><span>Page speed reports (Lighthouse): <a href="reports/lighthouse-home.html">home</a>, <a href="reports/lighthouse-product-list.html">product list</a>, <a href="reports/lighthouse-product-detail.html">product detail</a></span><span>Mobile loading is too slow on all 3 pages (LQ-104)</span></li>
+  <li><a href="https://github.com/nthxxg/linea-qa-portfolio/actions">CI runs on GitHub Actions</a><span>8 Playwright tests and 56 API checks. 16 API checks fail because of 8 known open bugs</span></li>
+ </ul>
+</div></section>
+<section id="work"><div class="wrap split">
+ <h2>How I worked, and how AI was used</h2>
+ <div class="stack">
+  <p>This was a learning project, with Claude (AI) as my mentor. It proposed business rules and drafted most of the documents, test cases and test scripts.</p>
+  <p>I ran the manual tests on the real app, checked the results in the database and confirmed each bug before reporting it. I decided the business rules and the final Go/No-Go. I also fixed some bugs with Claude Code, then retested them.</p>
+  <p>Tools: Qase, Jira, Postman, Newman, Playwright (TypeScript), SQL on PostgreSQL, k6, Lighthouse and GitHub Actions.</p>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Results are for the app version of 25/12/2026.</span><span><a href="https://github.com/nthxxg/linea-qa-portfolio">QA repository</a> and <a href="https://github.com/nthxxg/linea-accessorize-jewelry">web app repository</a></span></div></footer>
+<script>
+// Re-creation of bug LQ-90. Before: only "above 0" was checked. After: the highest refund is checked too.
+const MAX = 400000, input = document.getElementById('amount');
+const show = (id, good, title, text) => {
+  const o = document.getElementById(id);
+  o.className = good ? 'right' : 'wrong';
+  o.innerHTML = '<b></b>'; o.firstChild.textContent = title; o.append(text);
+};
+const update = () => {
+  const digits = input.value.replace(/\D/g, '').slice(0, 10), n = Number(digits);
+  input.value = digits ? n.toLocaleString('en-US') : '';
+  if (n <= 0) { for (const id of ['before', 'after']) show(id, true, 'Refused', 'The amount must be above 0.'); return; }
+  const over = n - MAX;
+  show('before', over <= 0, 'Accepted', over > 0 ? over.toLocaleString('en-US') + ' above the highest refund.' : 'The amount is within the limit.');
+  show('after', true, over > 0 ? 'Refused' : 'Accepted', over > 0 ? 'The amount is above 400,000.' : 'The amount is within the limit.');
+};
+input.addEventListener('input', update);
+document.querySelectorAll('.picks button').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; update(); }));
+</script>
+</body>
+</html>
