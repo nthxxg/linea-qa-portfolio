@@ -61,7 +61,7 @@ def convert(coll_name):
 
 
 def convert_env():
-    src = ROOT / "postman" / "environments" / "Line_local.environment.yaml"
+    src = ROOT / "api" / "environments" / "Line_local.environment.yaml"
     out = OUT / "Line_local.postman_environment.json"
     if out.exists():
         print(f"{out.relative_to(ROOT)} exists, kept (it holds your values)")

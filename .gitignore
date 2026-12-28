@@ -12,7 +12,15 @@ node_modules/
 test-results/
 playwright-report/
 newman/
+_site/
 .DS_Store
+
+# Working notes and tool settings, kept on my machine only
+/private/
+/CLAUDE.md
+/.claude/
+/.postman/
+/postman/
 
 # Qase import files (Qase is the master; repo keeps only exports)
 /qase-import/

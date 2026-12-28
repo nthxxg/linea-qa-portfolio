@@ -10,7 +10,7 @@ Inputs (all already in the repo, never edited by hand):
   evidence/qase-export/<module>_qase-export.csv        Qase repository export (tags = AC ids)
   evidence/qase-export/<module>_run<n>_qase-export.csv Qase run exports (last result per case)
   tools/data/case-defect-links.csv                     case -> Jira bug links (copied from Qase defects)
-  bug-reports/jira-export_S<n>.csv                     newest Jira export: title, severity, status
+  evidence/jira-export/jira-export_S<n>.csv            newest Jira export: title, severity, status
 
 Re-run after any new export:  python3 tools/build-traceability.py
 """
@@ -23,7 +23,7 @@ TC = ROOT / "test-cases"
 RAW = ROOT / "evidence" / "qase-export"
 LINKS = ROOT / "tools" / "data" / "case-defect-links.csv"
 
-# Acceptance criteria per story (source: docs/stories/M1-auth.md, Jira stories LQ-31/33/34/45/54/80/99).
+# Acceptance criteria per story (source: docs/stories/).
 MODULES = {
     "M1-auth": {
         "US-M1-01": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6"],
@@ -193,7 +193,7 @@ def write(path, rows):
 
 def jira_bugs():
     """Bug key -> title, severity (label sev-*) and status, from the newest Jira export."""
-    newest = sorted((ROOT / "bug-reports").glob("jira-export_S*.csv"))[-1]
+    newest = sorted((ROOT / "evidence" / "jira-export").glob("jira-export_S*.csv"))[-1]
     with open(newest, encoding="utf-8-sig", newline="") as f:
         header, *rows = csv.reader(f)
     out = {}

@@ -1,4 +1,4 @@
-// Test data agreed with the intern before running (CLAUDE.md rule 12). Values come from the readiness SQL
+// Test data agreed with the intern before running. Values come from the readiness SQL
 // in e2e/README.md. One product is used by flows 2–5: one variant, price 110,000–990,000 so that
 //  - 50% voucher (cap 50,000) is capped: 50% of the price > 50,000
 //  - fixed 1,000,000 voucher is larger than the subtotal

@@ -25,7 +25,7 @@ Status = latest result per case. The 5 regression cases (one per bug found outsi
 | Checkout | 9 | 17 | 6 | LQ-46, 47, 48 (BE) + new LQ-61, 62 |
 | Voucher | 15 | 23 | 8 | LQ-55, 56, 57 (BE) + new LQ-63, 64 |
 
-Every failed assertion is a known bug (100% as predicted). Layer found: **BE** = LQ-25, 27, 28, 30, 38, 46, 47, 48, 55, 56, 57 · **FE** = LQ-26, 32, 36, 37, 60. Security checks passed: RBAC (customer gets 403 on admin order list and voucher create), IDOR (another user's order gives 404). Reports: `evidence/LQ-42/`.
+Every failed assertion is a known bug (100% as predicted). Layer found: **BE** = LQ-25, 27, 28, 30, 38, 46, 47, 48, 55, 56, 57 · **FE** = LQ-26, 32, 36, 37, 60. Security checks passed: RBAC (customer gets 403 on admin order list and voucher create), IDOR (another user's order gives 404). Reports: the later rerun is in `evidence/LQ-68/`.
 
 ## Traceability (LQ-43)
 
@@ -48,7 +48,7 @@ Gaps: LQ-31 AC7 has no case (accepted for S2, case in S3) · critical bug LQ-30 
 
 **Defect clustering:** all 3 new critical bugs are **wrong money** (voucher cap ignored, fixed voucher larger than the subtotal, shipping fee taken from the client). Most S2 bugs are in input validation and server-side trust of client data, not in the main flow, which works. M8 Voucher has the most bugs (8): the voucher check API returns neither the maximum discount nor the minimum order, so one design gap produced several bugs.
 
-Jira data quality: at the review, 10 bugs had a missing module label or a severity label different from the decision; fixed in Jira before the export `bug-reports/jira-export_S2.csv`.
+Jira data quality: at the review, 10 bugs had a missing module label or a severity label different from the decision; fixed in Jira before the export `evidence/jira-export/jira-export_S2.csv`.
 
 ## Key lessons
 - API tests split FE from BE bugs in minutes and found 4 bugs the UI cannot reach (parameter tampering, guest limits, voucher scope).

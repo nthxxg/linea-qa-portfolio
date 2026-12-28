@@ -35,7 +35,7 @@ Findings from automation: the order API drops `subtotal` and both order pages pr
 
 ## Defects (Jira)
 
-Export: `bug-reports/jira-export_S3.csv` (42 bugs, labels checked: every bug has one module label and one `sev-*` label).
+Export: `evidence/jira-export/jira-export_S3.csv` (42 bugs, labels checked: every bug has one module label and one `sev-*` label).
 
 | Severity | M1 Auth | M5 Cart | M6 Checkout | M8 Voucher | M9 Order | New in S3 | Fixed in S3 | All open |
 |---|---|---|---|---|---|---|---|---|
